@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080910">
+<title>BoomUp</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<div class="app">
+<header class="header">
+  <div class="logo">BOOM<span>UP</span></div>
+  <div class="user">
+    <div class="avatar" id="avatar">B</div>
+    <span id="username">@user</span>
+  </div>
+</header>
+
+<main>
+<section class="balance-card">
+  <div class="label">ВАШ БАЛАНС</div>
+  <div class="balance"><span id="balance">5</span> <span class="star">★</span></div>
+  <div class="balance-buttons">
+    <button class="primary" onclick="navigate('deposit')">＋ Пополнить</button>
+    <button class="secondary" onclick="navigate('withdraw')">Вывод</button>
+  </div>
+</section>
+
+<section id="upgrade" class="screen active">
+  <h2>UPGRADE</h2>
+  <p class="muted">Улучшай свои предметы</p>
+  <div class="item-box">
+    <div class="item-icon">💎</div>
+    <div>Выбранный предмет<br><small>Стоимость: 5 ★</small></div>
+  </div>
+  <div class="wheel-area">
+    <div class="wheel" id="wheel">
+      <div class="wheel-segment loss">ПРОИГРЫШ</div>
+      <div class="wheel-segment win">ВЫИГРЫШ</div>
+      <div class="wheel-center">BU</div>
+    </div>
+    <div class="pointer" id="pointer">➤</div>
+  </div>
+  <div class="chance-row">Шанс улучшения: <strong id="chance">50%</strong></div>
+  <div class="result" id="result">Выбери предмет</div>
+  <button class="upgrade-button" id="upgradeButton" onclick="upgradeItem()">УЛУЧШИТЬ</button>
+</section>
+
+<section id="deposit" class="screen">
+  <h2>Пополнение</h2>
+  <p class="muted">Оплата товаров и услуг</p>
+  <div class="amounts">
+    <button onclick="selectAmount(100)">100 ₴</button>
+    <button onclick="selectAmount(200)">200 ₴</button>
+    <button onclick="selectAmount(500)">500 ₴</button>
+    <button onclick="selectAmount(1000)">1000 ₴</button>
+  </div>
+  <div id="selectedAmount">Сумма не выбрана</div>
+  <button class="primary full" onclick="createPayment()">Перейти к оплате</button>
+</section>
+
+<section id="withdraw" class="screen">
+  <h2>Вывод</h2>
+  <p class="muted">Информация о возвратах</p>
+  <div id="withdrawInfo" class="item-box">Нет доступных заявок.</div>
+</section>
+
+<section id="gifts" class="screen">
+  <h2>Подарки</h2>
+  <div class="item-box">
+    <div class="item-icon">🎁</div>
+    <div>Telegram Gifts<br><small>@Boomupcom</small></div>
+  </div>
+</section>
+
+<section id="profile" class="screen">
+  <h2>Профиль</h2>
+  <div class="item-box">
+    <div class="avatar large" id="profileAvatar">B</div>
+    <div>
+      <div id="profileName">Пользователь</div>
+      <small id="profileUsername">@user</small>
+    </div>
+  </div>
+  <h3>История операций</h3>
+  <div id="transactions">Операций пока нет.</div>
+</section>
+</main>
+
+<nav class="bottom-nav">
+  <button onclick="navigate('upgrade')">⚡<span>Upgrade</span></button>
+  <button onclick="navigate('deposit')">＋<span>Оплата</span></button>
+  <button onclick="navigate('gifts')">🎁<span>Подарки</span></button>
+  <button onclick="navigate('profile')">👤<span>Профиль</span></button>
+</nav>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
