@@ -104,9 +104,7 @@ body{margin:0;font-family:sans-serif;background:radial-gradient(circle at 15% -1
       <div class="gg" id="caseGiftsGrid"></div>
     </div>
   </div>
-</section>
-
-<section class="tp" id="tab-upgrade">
+</section><section class="tp" id="tab-upgrade">
   <div class="ws">
     <svg class="wsvg" viewBox="0 0 240 240">
       <defs><linearGradient id="winGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#9d6bff"/></linearGradient></defs>
@@ -183,9 +181,7 @@ body{margin:0;font-family:sans-serif;background:radial-gradient(circle at 15% -1
 
 <div class="mb" id="withdrawModal"><div class="md"><h3>💸 Вывод</h3><div class="mu" style="margin-bottom:12px">Напишите: <a class="atg" href="https://t.me/Boomupadmin" target="_blank">@Boomupadmin</a></div><button class="btn-p" id="closeWithdrawBtn">Понятно</button></div></div>
 
-<div class="tst" id="toast"></div>
-
-<script>
+<div class="tst" id="toast"></div><script>
 // --- ДАННЫЕ ---
 const CASES = [
   { id:'s', name:'Стартовый', icon:'🐣', price:25, items:[
@@ -236,4 +232,104 @@ function updateInv() {
 window.sellItem = (i) => { const item = state.inv[i]; state.balance += item.price; state.inv.splice(i, 1); updateBalance(); updateInv(); toast(`Продан ${item.name} за ${fmt(item.price)} ⭐`); };
 
 function initCases() {
-  $('casesList').innerHTML = CASES.map((c, i) => `<div class="ci ${i === state.activeCase ? 'act' : ''}" onclick="selectCase(${i})"
+  $('casesList').innerHTML = CASES.map((c, i) => `<div class="ci ${i === state.activeCase ? 'act' : ''}" onclick="selectCase(${i})"><div class="ce">${c.icon}</div><div class="cn">${c.name}</div><div class="cp">${fmt(c.price)} ⭐</div></div>`).join('');
+  renderCaseGrid();
+}
+window.selectCase = (i) => { if(state.isSpinning) return; state.activeCase = i; const c = CASES[i]; $('activeCaseTitle').textContent = `${c.icon} ${c.name}`; $('activeCasePrice').textContent = c.price; $('spinBtn').textContent = `Открыть за ${fmt(c.price)} ⭐`; initCases(); };
+function renderCaseGrid() { const c = CASES[state.activeCase]; $('caseGiftsGrid').innerHTML = c.items.map(item => `<div class="gc"><div class="e">${item.ico}</div><div class="n">${item.name}</div><div class="p">${fmt(item.price)} ⭐</div></div>`).join(''); }
+
+function spin() {
+  if (state.isSpinning) return;
+  const c = CASES[state.activeCase];
+  if (state.balance < c.price) { toast('Недостаточно звёзд!'); return; }
+  state.isSpinning = true; state.balance -= c.price; state.spent += c.price; state.opened++;
+  updateBalance(); $('stOpened').textContent = state.opened; $('stSpent').textContent = fmt(state.spent); $('spinBtn').disabled = true;
+
+  const totalW = c.items.reduce((a,b)=>a+b.w, 0); let rand = Math.random() * totalW; let winItem = c.items[0];
+  for(let item of c.items) { if(rand < item.w) { winItem = item; break; } rand -= item.w; }
+
+  const track = $('rouletteTrack'); const itemW = 92; const vpW = $('rouletteViewport').offsetWidth; const centerOffset = (vpW / 2) - (itemW / 2);
+  let itemsHtml = ''; const totalItems = 50; const winIndex = 46;
+  for(let i=0; i<totalItems; i++) { let itm = i === winIndex ? winItem : c.items[Math.floor(Math.random()*c.items.length)]; itemsHtml += `<div class="rs rar-${itm.rar}"><div class="e">${itm.ico}</div><div class="n">${itm.name}</div><div class="p">${fmt(itm.price)}</div></div>`; }
+  track.innerHTML = itemsHtml; track.style.transition = 'none'; track.style.transform = `translateX(0px)`;
+
+  setTimeout(() => {
+    const targetPos = (winIndex * itemW) - centerOffset + (Math.random() * 40 - 20);
+    track.style.transition = 'transform 4s cubic-bezier(0.12, 0.8, 0.15, 1)';
+    track.style.transform = `translateX(-${targetPos}px)`;
+    setTimeout(() => {
+      state.isSpinning = false; $('spinBtn').disabled = false;
+      if(winItem.isNFT) { state.inv.push(winItem); updateInv(); toast(`🎉 Вы выбили NFT ${winItem.name} (${fmt(winItem.price)} ⭐)!`); }
+      else { state.balance += winItem.price; updateBalance(); toast(`Вы выиграли ${fmt(winItem.price)} ⭐!`); }
+    }, 4100);
+  }, 50);
+}
+
+function initUpgrade() {
+  $('upgRange').addEventListener('input', (e) => { $('upgStake').value = e.target.value; $('upgStakeShow').textContent = e.target.value; updateUpgChance(); });
+  $('upgStake').addEventListener('input', (e) => { $('upgRange').value = e.target.value; $('upgStakeShow').textContent = e.target.value; updateUpgChance(); });
+  document.querySelectorAll('#upgMultRow .chip').forEach(chip => {
+    chip.addEventListener('click', () => { document.querySelectorAll('#upgMultRow .chip').forEach(c => c.classList.remove('act')); chip.classList.add('act'); updateUpgChance(); });
+  });
+  $('upgRunBtn').addEventListener('click', doUpgrade);
+}
+
+function updateUpgChance() {
+  const stake = parseInt($('upgStake').value) || 0; const mult = parseFloat(document.querySelector('#upgMultRow .chip.act').dataset.mult);
+  const target = stake * mult; const chance = Math.min(95, (stake / target) * 100);
+  $('upgBtnSub').textContent = `шанс ${chance.toFixed(1)}%`; $('leftCardMain').textContent = `${stake} ⭐`; $('rightCardMain').textContent = `${target} ⭐`; $('wheelPctText').textContent = `${chance.toFixed(0)}%`;
+  const arc = document.getElementById('wheelWinArc'); const circ = 553; arc.setAttribute('stroke-dasharray', `${(chance/100)*circ} ${circ}`);
+}
+
+function doUpgrade() {
+  const stake = parseInt($('upgStake').value) || 0; if(stake < 2) return toast('Мин. ставка 2 ⭐'); if(state.balance < stake) return toast('Недостаточно средств!');
+  const mult = parseFloat(document.querySelector('#upgMultRow .chip.act').dataset.mult); const chance = (1 / mult) * 100;
+  state.balance -= stake; updateBalance(); $('upgRunBtn').disabled = true;
+  const speed = 2000; const arrowWrap = $('wheelArrowWrap');
+  arrowWrap.style.transition = `transform ${speed}ms cubic-bezier(0.1, 0.9, 0.2, 1)`; const targetDeg = 360 * 5 + Math.random() * 360; arrowWrap.style.transform = `rotate(${targetDeg}deg)`;
+  setTimeout(() => {
+    $('upgRunBtn').disabled = false; const win = Math.random() * 100 < chance;
+    if(win) { state.balance += stake * mult; toast(`🎉 Апгрейд успешен! +${stake * mult} ⭐`); } else { toast(`😔 Не повезло. Вы потеряли ${stake} ⭐`); }
+    updateBalance(); arrowWrap.style.transition = 'none'; arrowWrap.style.transform = 'rotate(0deg)';
+  }, speed);
+}
+
+// --- ИНИЦИАЛИЗАЦИЯ И КНОПКИ ---
+document.querySelectorAll('.nb').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nb').forEach(b => b.classList.remove('act')); document.querySelectorAll('.tp').forEach(t => t.classList.remove('act'));
+    btn.classList.add('act'); $(`tab-${btn.dataset.tab}`).classList.add('act');
+  });
+});
+$('spinBtn').addEventListener('click', spin);
+$('sellAllBtn').addEventListener('click', () => {
+  if(!state.inv.length) return toast('Инвентарь пуст'); const sum = state.inv.reduce((a,b)=>a+b.price,0);
+  state.balance += sum; state.inv = []; updateBalance(); updateInv(); toast(`Все подарки проданы за ${fmt(sum)} ⭐`);
+});
+$('promoBtn').addEventListener('click', () => {
+  const val = $('promoInput').value.trim().toUpperCase();
+  if (val === 'ADMIN') {
+    if (state.promoUsed) return toast('Вы уже использовали этот промокод');
+    state.balance += 5; state.promoUsed = true; updateBalance(); toast('Промокод активирован: +5 ⭐'); $('promoInput').value = '';
+  } else { toast('Неверный промокод'); }
+});
+$('openTopupBtn').addEventListener('click', () => $('topupModal').classList.add('open'));
+$('closeTopupBtn').addEventListener('click', () => $('topupModal').classList.remove('open'));
+document.querySelectorAll('.tpck').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.balance += parseInt(btn.dataset.amt); updateBalance();
+    $('topupModal').classList.remove('open'); toast(`Баланс пополнен на ${btn.dataset.amt} ⭐`);
+  });
+});
+$('openWithdrawBtn').addEventListener('click', () => $('withdrawModal').classList.add('open'));
+$('closeWithdrawBtn').addEventListener('click', () => $('withdrawModal').classList.remove('open'));
+$('resetBtn').addEventListener('click', () => {
+  if(confirm('Сбросить весь прогресс?')) { state = { balance: 0, inv: [], opened: 0, spent: 0, promoUsed: false, activeCase: 0, isSpinning: false }; updateBalance(); updateInv(); toast('Прогресс сброшен'); }
+});
+
+initCases(); initUpgrade(); updateBalance(); updateInv();
+// ФИКС: Принудительно обновляем шанс при загрузке
+setTimeout(updateUpgChance, 100);
+</script>
+</body>
+</html>
