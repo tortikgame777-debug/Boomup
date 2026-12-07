@@ -234,298 +234,301 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
-</body>
-</html>const tg = window.Telegram.WebApp;
-tg.expand();
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
 
-let state = {
-    balance: 0,
-    currentBet: 1,
-    currentMultiplier: 3,
-    currentChance: 21.67,
-    speed: 2
-};
+        let state = {
+            balance: 0,
+            currentBet: 1,
+            currentMultiplier: 3,
+            currentChance: 21.67,
+            speed: 2
+        };
 
-function switchTab(tabName) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-    document.getElementById('screen-' + tabName).classList.add('active');
-    document.getElementById('nav-' + tabName).classList.add('active');
-    if (tabName === 'profile') document.getElementById('profile-balance').innerText = Math.floor(state.balance);
-}
-
-function buyCase(price, minWin, maxWin) {
-    if (state.balance < price) { tg.showAlert("Недостаточно средств!"); return; }
-    state.balance -= price;
-    updateUI(); saveState();
-    
-    let winAmount = Math.floor(Math.random() * (maxWin - minWin + 1)) + minWin;
-    const modal = document.getElementById('roulette-modal');
-    const strip = document.getElementById('roulette-strip');
-    const resultText = document.getElementById('roulette-result');
-    const claimBtn = document.getElementById('claim-btn');
-    
-    modal.style.display = 'flex';
-    resultText.innerText = "Крутим...";
-    claimBtn.style.display = 'none';
-    strip.style.transition = 'none';
-    strip.style.transform = 'translateX(0px)';
-    strip.innerHTML = '';
-
-    const items = [];
-    for (let i = 0; i < 40; i++) {
-        let val = Math.floor(Math.random() * (maxWin - minWin + 1)) + minWin;
-        items.push(val);
-        let div = document.createElement('div');
-        div.className = 'roulette-item';
-        div.innerText = val + ' ⭐';
-        strip.appendChild(div);
-    }
-    
-    const winIndex = 35;
-    items[winIndex] = winAmount;
-    strip.children[winIndex].innerText = winAmount + ' ⭐';
-
-    setTimeout(() => {
-        strip.style.transition = 'transform 3.5s cubic-bezier(0.1, 0.8, 0.1, 1)';
-        let offset = (winIndex * 100) - (window.innerWidth / 2) + 50;
-        strip.style.transform = `translateX(-${offset}px)`;
-
-        setTimeout(() => {
-            resultText.innerText = `Вы выиграли: ${winAmount} ⭐`;
-            state.balance += winAmount;
-            updateUI(); saveState();
-            claimBtn.style.display = 'block';
-        }, 3600);
-    }, 100);
-}
-function closeRoulette() { document.getElementById('roulette-modal').style.display = 'none'; }
-
-function updateBet(val) {
-    state.currentBet = parseInt(val);
-    if (state.currentBet > 1500) state.currentBet = 1500;
-    document.getElementById('current-bet').innerText = state.currentBet;
-    document.getElementById('bet-slider').value = state.currentBet;
-    updateChanceLogic();
-}
-
-function setMultiplier(mult, btn) {
-    state.currentMultiplier = mult;
-    document.querySelectorAll('#mult-container .grid-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    
-    const RTP = 1.18; 
-    state.currentChance = (RTP / mult) * 100;
-    
-    const customInput = document.getElementById('custom-chance-input');
-    if(customInput) customInput.value = state.currentChance.toFixed(2);
-    
-    updateChanceLogic();
-}
-
-function setSpeed(sec, btn) {
-    state.speed = sec;
-    document.querySelectorAll('#speed-container .speed-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-}
-
-function applyCustomChance() {
-    let val = parseFloat(document.getElementById('custom-chance-input').value);
-    if(val > 70) val = 70;
-    if(val < 1) val = 1;
-    
-    state.currentChance = val;
-    
-    const RTP = 1.18;
-    state.currentMultiplier = RTP / (val / 100);
-    
-    document.querySelectorAll('#mult-container .grid-btn').forEach(b => b.classList.remove('active'));
-    
-    document.getElementById('custom-chance-input').value = val;
-    updateChanceLogic();
-}
-
-function updateChanceLogic() {
-    let displayChance = state.currentChance.toFixed(2);
-    document.getElementById('display-chance').innerText = displayChance + '%';
-    
-    let winAmount = Math.floor(state.currentBet * state.currentMultiplier);
-    if (winAmount > 3000) winAmount = 3000; // Максимальный выигрыш 3000
-    
-    document.getElementById('btn-subtext').innerText = `выигрыш: ${winAmount} ⭐ (шанс ${displayChance}%)`;
-    
-    const wheelBg = document.getElementById('wheel-bg');
-    wheelBg.style.background = `conic-gradient(from 90deg, #ff4757 0deg, #ffa502 ${state.currentChance * 3.6}deg, transparent ${state.currentChance * 3.6}deg 360deg)`;
-}
-
-function doUpgrade() {
-    if (state.balance < state.currentBet) { tg.showAlert("Недостаточно средств!"); return; }
-    
-    state.balance -= state.currentBet;
-    updateUI(); saveState();
-
-    let isWin = Math.random() * 100 < state.currentChance;
-    const arrow = document.getElementById('wheel-arrow');
-    
-    let targetAngle;
-    if (isWin) {
-        targetAngle = state.currentChance / 2; 
-    } else {
-        targetAngle = state.currentChance + (100 - state.currentChance) / 2; 
-    }
-    
-    let totalRotation = 360 * 10 + targetAngle;
-    let duration = state.speed;
-
-    arrow.style.transition = `transform ${duration}s cubic-bezier(0.1, 0.8, 0.2, 1)`;
-    arrow.style.transformOrigin = '50% -135px'; 
-    arrow.style.transform = `rotate(${totalRotation}deg)`;
-
-    setTimeout(() => {
-        if (isWin) {
-            let winAmount = Math.floor(state.currentBet * state.currentMultiplier);
-            if (winAmount > 3000) winAmount = 3000; // Максимальный выигрыш 3000
-            
-            state.balance += winAmount; 
-            updateUI(); saveState();
-            tg.showAlert(`🎉 Выигрыш ${winAmount} ⭐! (x${state.currentMultiplier.toFixed(2)})`);
-        } else {
-            tg.showAlert("😢 Проигрыш.");
+        function switchTab(tabName) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('screen-' + tabName).classList.add('active');
+            document.getElementById('nav-' + tabName).classList.add('active');
+            if (tabName === 'profile') document.getElementById('profile-balance').innerText = Math.floor(state.balance);
         }
+
+        function buyCase(price, minWin, maxWin) {
+            if (state.balance < price) { tg.showAlert("Недостаточно средств!"); return; }
+            state.balance -= price;
+            updateUI(); saveState();
+            
+            let winAmount = Math.floor(Math.random() * (maxWin - minWin + 1)) + minWin;
+            const modal = document.getElementById('roulette-modal');
+            const strip = document.getElementById('roulette-strip');
+            const resultText = document.getElementById('roulette-result');
+            const claimBtn = document.getElementById('claim-btn');
+            
+            modal.style.display = 'flex';
+            resultText.innerText = "Крутим...";
+            claimBtn.style.display = 'none';
+            strip.style.transition = 'none';
+            strip.style.transform = 'translateX(0px)';
+            strip.innerHTML = '';
+
+            const items = [];
+            for (let i = 0; i < 40; i++) {
+                let val = Math.floor(Math.random() * (maxWin - minWin + 1)) + minWin;
+                items.push(val);
+                let div = document.createElement('div');
+                div.className = 'roulette-item';
+                div.innerText = val + ' ⭐';
+                strip.appendChild(div);
+            }
+            
+            const winIndex = 35;
+            items[winIndex] = winAmount;
+            strip.children[winIndex].innerText = winAmount + ' ⭐';
+
+            setTimeout(() => {
+                strip.style.transition = 'transform 3.5s cubic-bezier(0.1, 0.8, 0.1, 1)';
+                let offset = (winIndex * 100) - (window.innerWidth / 2) + 50;
+                strip.style.transform = `translateX(-${offset}px)`;
+
+                setTimeout(() => {
+                    resultText.innerText = `Вы выиграли: ${winAmount} ⭐`;
+                    state.balance += winAmount;
+                    updateUI(); saveState();
+                    claimBtn.style.display = 'block';
+                }, 3600);
+            }, 100);
+        }
+        function closeRoulette() { document.getElementById('roulette-modal').style.display = 'none'; }
+
+        function updateBet(val) {
+            state.currentBet = parseInt(val);
+            if (state.currentBet > 1500) state.currentBet = 1500;
+            document.getElementById('current-bet').innerText = state.currentBet;
+            document.getElementById('bet-slider').value = state.currentBet;
+            updateChanceLogic();
+        }
+
+        function setMultiplier(mult, btn) {
+            state.currentMultiplier = mult;
+            document.querySelectorAll('#mult-container .grid-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            const RTP = 1.18; 
+            state.currentChance = (RTP / mult) * 100;
+            
+            const customInput = document.getElementById('custom-chance-input');
+            if(customInput) customInput.value = state.currentChance.toFixed(2);
+            
+            updateChanceLogic();
+        }
+
+        function setSpeed(sec, btn) {
+            state.speed = sec;
+            document.querySelectorAll('#speed-container .speed-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function applyCustomChance() {
+            let val = parseFloat(document.getElementB        function applyCustomChance() {
+            let val = parseFloat(document.getElementById('custom-chance-input').value);
+            if(val > 70) val = 70;
+            if(val < 1) val = 1;
+            
+            state.currentChance = val;
+            
+            const RTP = 1.18;
+            state.currentMultiplier = RTP / (val / 100);
+            
+            document.querySelectorAll('#mult-container .grid-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById('custom-chance-input').value = val;
+            updateChanceLogic();
+        }
+
+        function updateChanceLogic() {
+            let displayChance = state.currentChance.toFixed(2);
+            document.getElementById('display-chance').innerText = displayChance + '%';
+            
+            let winAmount = Math.floor(state.currentBet * state.currentMultiplier);
+            if (winAmount > 3000) winAmount = 3000; 
+            
+            document.getElementById('btn-subtext').innerText = `выигрыш: ${winAmount} ⭐ (шанс ${displayChance}%)`;
+            
+            const wheelBg = document.getElementById('wheel-bg');
+            wheelBg.style.background = `conic-gradient(from 90deg, #ff4757 0deg, #ffa502 ${state.currentChance * 3.6}deg, transparent ${state.currentChance * 3.6}deg 360deg)`;
+        }
+
+        function doUpgrade() {
+            if (state.balance < state.currentBet) { tg.showAlert("Недостаточно средств!"); return; }
+            
+            state.balance -= state.currentBet;
+            updateUI(); saveState();
+
+            let isWin = Math.random() * 100 < state.currentChance;
+            const arrow = document.getElementById('wheel-arrow');
+            
+            let targetAngle;
+            if (isWin) {
+                targetAngle = state.currentChance / 2; 
+            } else {
+                targetAngle = state.currentChance + (100 - state.currentChance) / 2; 
+            }
+            
+            let totalRotation = 360 * 10 + targetAngle;
+            let duration = state.speed;
+
+            arrow.style.transition = `transform ${duration}s cubic-bezier(0.1, 0.8, 0.2, 1)`;
+            arrow.style.transformOrigin = '50% -135px'; 
+            arrow.style.transform = `rotate(${totalRotation}deg)`;
+
+            setTimeout(() => {
+                if (isWin) {
+                    let winAmount = Math.floor(state.currentBet * state.currentMultiplier);
+                    if (winAmount > 3000) winAmount = 3000;
+                    
+                    state.balance += winAmount; 
+                    updateUI(); saveState();
+                    tg.showAlert(`🎉 Выигрыш ${winAmount} ⭐! (x${state.currentMultiplier.toFixed(2)})`);
+                } else {
+                    tg.showAlert("😢 Проигрыш.");
+                }
+                
+                arrow.style.transition = 'none';
+                arrow.style.transform = `rotate(0deg)`;
+                setTimeout(() => { arrow.style.transition = `transform ${duration}s cubic-bezier(0.1, 0.8, 0.2, 1)`; }, 50);
+            }, duration * 1000 + 100);
+        }
+
+        function claimDaily() {
+            let lastClaim = localStorage.getItem('daily_claim');
+            let now = new Date().getTime();
+            if (lastClaim && now - lastClaim < 24 * 60 * 60 * 1000) { tg.showAlert("Вы уже забирали подарок сегодня!"); return; }
+            state.balance += 3;
+            localStorage.setItem('daily_claim', now);
+            updateUI(); saveState();
+            tg.showAlert("🎁 Вы получили 3 ⭐!");
+        }
+
+        function claimWeekly() {
+            let lastClaim = localStorage.getItem('weekly_claim');
+            let now = new Date().getTime();
+            if (lastClaim && now - lastClaim < 7 * 24 * 60 * 60 * 1000) { tg.showAlert("Вы уже забирали недельный подарок!"); return; }
+            state.balance += 10;
+            localStorage.setItem('weekly_claim', now);
+            updateUI(); saveState();
+            tg.showAlert("🎁 Вы получили 10 ⭐!");
+        }
+
+        function saveState() { localStorage.setItem('boomup_b', JSON.stringify({balance: state.balance})); }
         
-        arrow.style.transition = 'none';
-        arrow.style.transform = `rotate(0deg)`;
-        setTimeout(() => { arrow.style.transition = `transform ${duration}s cubic-bezier(0.1, 0.8, 0.2, 1)`; }, 50);
-    }, duration * 1000 + 100);
-}
+        function updateUI() {
+            document.getElementById('header-balance').innerText = Math.floor(state.balance);
+            document.getElementById('max-bet').innerText = Math.floor(state.balance);
+            document.getElementById('profile-balance').innerText = Math.floor(state.balance);
+            
+            if (state.currentBet > state.balance && state.balance > 0) state.currentBet = Math.floor(state.balance);
+            if (state.currentBet < 1) state.currentBet = 1;
 
-function claimDaily() {
-    let lastClaim = localStorage.getItem('daily_claim');
-    let now = new Date().getTime();
-    if (lastClaim && now - lastClaim < 24 * 60 * 60 * 1000) { tg.showAlert("Вы уже забирали подарок сегодня!"); return; }
-    state.balance += 3;
-    localStorage.setItem('daily_claim', now);
-    updateUI(); saveState();
-    tg.showAlert("🎁 Вы получили 3 ⭐!");
-}
+            document.getElementById('current-bet').innerText = Math.floor(state.currentBet);
+            
+            document.getElementById('bet-slider').max = Math.min(1500, Math.max(1, Math.floor(state.balance)));
+            document.getElementById('bet-slider').value = state.currentBet;
+            
+            updateChanceLogic();
+        }
 
-function claimWeekly() {
-    let lastClaim = localStorage.getItem('weekly_claim');
-    let now = new Date().getTime();
-    if (lastClaim && now - lastClaim < 7 * 24 * 60 * 60 * 1000) { tg.showAlert("Вы уже забирали недельный подарок!"); return; }
-    state.balance += 10;
-    localStorage.setItem('weekly_claim', now);
-    updateUI(); saveState();
-    tg.showAlert("🎁 Вы получили 10 ⭐!");
-}
+        function updateOnline() {
+            document.getElementById('online-display').innerText = Math.floor(Math.random() * 7) + 1;
+        }
 
-function saveState() { localStorage.setItem('boomup_b', JSON.stringify({balance: state.balance})); }
+        function checkAdminClick() {
+            let user = tg.initDataUnsafe?.user;
+            const ADMIN_ID = 123456789; // ТУТ ТВОЙ ID
+            
+            if (user && user.id === ADMIN_ID) {
+                tg.showAlert(`👑 Привет, Админ!\n\n📊 Сейчас в сети: 5 человек\n\n1. @test_user (ID: 111)\n2. @ivan (ID: 222)\n3. @player3 (ID: 333)\n\n(Это демо-список.)`);
+            }
+        }
 
-function updateUI() {
-    document.getElementById('header-balance').innerText = Math.floor(state.balance);
-    document.getElementById('max-bet').innerText = Math.floor(state.balance);
-    document.getElementById('profile-balance').innerText = Math.floor(state.balance);
-    
-    if (state.currentBet > state.balance && state.balance > 0) state.currentBet = Math.floor(state.balance);
-    if (state.currentBet < 1) state.currentBet = 1;
+        function openTopup() { document.getElementById('topup-modal').style.display = 'flex'; }
+        function closeTopup() { document.getElementById('topup-modal').style.display = 'none'; }
+        function openWithdraw() { document.getElementById('withdraw-modal').style.display = 'flex'; }
+        function closeWithdraw() { document.getElementById('withdraw-modal').style.display = 'none'; }
+        function openPromo() { document.getElementById('promo-modal').style.display = 'flex'; }
+        function closePromo() { document.getElementById('promo-modal').style.display = 'none'; }
 
-    document.getElementById('current-bet').innerText = Math.floor(state.currentBet);
-    
-    document.getElementById('bet-slider').max = Math.min(1500, Math.max(1, Math.floor(state.balance)));
-    document.getElementById('bet-slider').value = state.currentBet;
-    
-    updateChanceLogic();
-}
+        function activatePromo() {
+            let code = document.getElementById('promo-input').value.trim().toUpperCase();
+            if (code === "ADMIN") {
+                let lastPromo = localStorage.getItem('promo_claim');
+                let today = new Date().toDateString();
+                if (lastPromo === today) { tg.showAlert("Промокод уже активирован сегодня!"); return; }
+                
+                state.balance += 5;
+                localStorage.setItem('promo_claim', today);
+                updateUI(); saveState();
+                closePromo();
+                tg.showAlert("✅ Промокод активирован! +5 ⭐");
+            } else {
+                tg.showAlert("Неверный промокод!");
+            }
+        }
 
-function updateOnline() {
-    document.getElementById('online-display').innerText = Math.floor(Math.random() * 7) + 1;
-}
+        function processPayment() {
+            let amount = parseInt(document.getElementById('amount-input').value);
+            if (!amount || amount < 1) { tg.showAlert("Введите сумму!"); return; }
 
-function checkAdminClick() {
-    let user = tg.initDataUnsafe?.user;
-    const ADMIN_ID = 123456789; // ТУТ ТВОЙ ID
-    
-    if (user && user.id === ADMIN_ID) {
-        tg.showAlert(`👑 Привет, Админ!\n\n📊 Сейчас в сети: 5 человек\n\n1. @test_user (ID: 111)\n2. @ivan (ID: 222)\n3. @player3 (ID: 333)\n\n(Это демо-список.)`);
-    }
-}
+            // ⚠️ ВСТАВЬ ТОКЕН СЮДА ⚠️
+            const token = "9029192527:AAGP3W8j9CLyzX8UPY40c8SEyVP62w5CASE"; 
 
-function openTopup() { document.getElementById('topup-modal').style.display = 'flex'; }
-function closeTopup() { document.getElementById('topup-modal').style.display = 'none'; }
-function openWithdraw() { document.getElementById('withdraw-modal').style.display = 'flex'; }
-function closeWithdraw() { document.getElementById('withdraw-modal').style.display = 'none'; }
-function openPromo() { document.getElementById('promo-modal').style.display = 'flex'; }
-function closePromo() { document.getElementById('promo-modal').style.display = 'none'; }
-
-function activatePromo() {
-    let code = document.getElementById('promo-input').value.trim().toUpperCase();
-    if (code === "ADMIN") {
-        let lastPromo = localStorage.getItem('promo_claim');
-        let today = new Date().toDateString();
-        if (lastPromo === today) { tg.showAlert("Промокод уже активирован сегодня!"); return; }
-        
-        state.balance += 5;
-        localStorage.setItem('promo_claim', today);
-        updateUI(); saveState();
-        closePromo();
-        tg.showAlert("✅ Промокод активирован! +5 ⭐");
-    } else {
-        tg.showAlert("Неверный промокод!");
-    }
-}
-
-function processPayment() {
-    let amount = parseInt(document.getElementById('amount-input').value);
-    if (!amount || amount < 1) { tg.showAlert("Введите сумму!"); return; }
-
-    // ⚠️ ТОКЕН ТУТ
-    const token = "9029192527:AAGP3W8j9CLyzX8UPY40c8SEyVP62w5CASE"; 
-
-    fetch(`https://api.telegram.org/bot${token}/createInvoiceLink`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            title: "Пополнение Boom UP", description: "Покупка звезд",
-            payload: "topup_" + amount, currency: "XTR",
-            prices: [{ label: "Звезды", amount: amount }]
-        })
-    })
-    .then(res => res.json())
-    .then(data => {
-        if (data.ok) {
-            tg.openInvoice(data.result, function(status) {
-                if (status === 'paid') {
-                    state.balance += amount;
-                    updateUI(); saveState(); closeTopup();
-                    tg.showAlert("✅ Оплачено!");
+            fetch(`https://api.telegram.org/bot${token}/createInvoiceLink`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    title: "Пополнение Boom UP", description: "Покупка звезд",
+                    payload: "topup_" + amount, currency: "XTR",
+                    prices: [{ label: "Звезды", amount: amount }]
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.ok) {
+                    tg.openInvoice(data.result, function(status) {
+                        if (status === 'paid') {
+                            state.balance += amount;
+                            updateUI(); saveState(); closeTopup();
+                            tg.showAlert("✅ Оплачено!");
+                        }
+                    });
                 }
             });
         }
-    });
-}
 
-function submitWithdraw() {
-    let amount = parseInt(document.getElementById('withdraw-amount').value);
-    let item = document.getElementById('withdraw-item').value;
-    if (!amount || amount < 1) { tg.showAlert("Введите сумму!"); return; }
-    if (amount > state.balance) { tg.showAlert("Недостаточно средств!"); return; }
+        function submitWithdraw() {
+            let amount = parseInt(document.getElementById('withdraw-amount').value);
+            let item = document.getElementById('withdraw-item').value;
+            if (!amount || amount < 1) { tg.showAlert("Введите сумму!"); return; }
+            if (amount > state.balance) { tg.showAlert("Недостаточно средств!"); return; }
 
-    let user = tg.initDataUnsafe?.user;
-    let username = user?.username ? `@${user.username}` : `ID: ${user?.id}`;
-    let text = `📥 Заявка на вывод!\n👤 От: ${username}\n💰 Сумма: ${amount} ⭐\n📦 Предмет: ${item}`;
-    window.open(`https://t.me/Boomupadmin?text=${encodeURIComponent(text)}`, '_blank');
-    
-    state.balance -= amount; updateUI(); saveState();
-    closeWithdraw(); tg.showAlert("Заявка отправлена!");
-}
+            let user = tg.initDataUnsafe?.user;
+            let username = user?.username ? `@${user.username}` : `ID: ${user?.id}`;
+            let text = `📥 Заявка на вывод!\n👤 От: ${username}\n💰 Сумма: ${amount} ⭐\n📦 Предмет: ${item}`;
+            window.open(`https://t.me/Boomupadmin?text=${encodeURIComponent(text)}`, '_blank');
+            
+            state.balance -= amount; updateUI(); saveState();
+            closeWithdraw(); tg.showAlert("Заявка отправлена!");
+        }
 
-document.addEventListener('DOMContentLoaded', () => {
-    const saved = localStorage.getItem('boomup_b');
-    if (saved) state.balance = JSON.parse(saved).balance;
-    setMultiplier(3, document.querySelectorAll('#mult-container .grid-btn')[1]);
-    setSpeed(2, document.querySelectorAll('#speed-container .speed-btn')[1]);
-    updateOnline();
-    setInterval(updateOnline, 10000);
-    updateUI();
-});
+        document.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem('boomup_b');
+            if (saved) state.balance = JSON.parse(saved).balance;
+            setMultiplier(3, document.querySelectorAll('#mult-container .grid-btn')[1]);
+            setSpeed(2, document.querySelectorAll('#speed-container .speed-btn')[1]);
+            updateOnline();
+            setInterval(updateOnline, 10000);
+            updateUI();
+        });
+    </script>
+</body>
+</html>
