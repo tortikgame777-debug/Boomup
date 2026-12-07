@@ -15,27 +15,32 @@
         .logo span { color: #ffd700; }
         .header-stats { display: flex; align-items: center; gap: 8px; }
         
-        .online-count { color: #4cd964; font-size: 12px; font-weight: bold; display: flex; align-items: center; gap: 4px; margin-right: 5px;}
+        .online-count { color: #4cd964; font-size: 14px; font-weight: bold; display: flex; align-items: center; gap: 4px; margin-right: 5px;}
         .online-count::before { content: ''; width: 6px; height: 6px; background: #4cd964; border-radius: 50%; }
         
         .stars-badge { background: #23253a; padding: 5px 10px; border-radius: 20px; display: flex; align-items: center; gap: 5px; font-weight: bold; font-size: 14px; border: 1px solid #333655; }
         .profile-btn { width: 35px; height: 35px; background: #ffb74d; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 18px; color: #000; cursor: pointer; border: 2px solid #fff; }
         .topup-btn { background: #6c5ce7; color: white; border: none; padding: 8px 15px; border-radius: 20px; font-weight: bold; font-size: 14px; cursor: pointer; }
 
-        /* Колесо (SVG) */
+        /* Колесо */
         .wheel-container { position: relative; width: 280px; height: 280px; margin: 30px auto; display: flex; justify-content: center; align-items: center; }
-        .wheel-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
         
-        /* Внутренний круг */
+        /* Контейнер для вращения */
+        .wheel-rotate { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; position: absolute; }
+        
+        /* Сам круг */
+        .wheel-svg { width: 100%; height: 100%; transform: rotate(-90deg); } /* -90deg чтобы стартовать снизу */
+        
+        /* Внутренний круг (неподвижный) */
         .wheel-inner { position: absolute; width: 65%; height: 65%; background: #0d0e1c; border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 2; border: 2px solid #2a2b45; box-shadow: 0 0 20px rgba(0,0,0,0.8) inset;}
         .chance-text { font-size: 36px; font-weight: 900; color: #ff4757; text-shadow: 0 0 10px rgba(255,71,87,0.3); }
         .chance-label { font-size: 12px; color: #888; margin-top: 5px; }
         
-        /* Стрелка */
-        .arrow { position: absolute; bottom: -10px; font-size: 28px; color: #ffd700; z-index: 10; text-shadow: 0 0 10px #ffd700;}
+        /* Стрелка (неподвижная) */
+        .arrow { position: absolute; bottom: 2px; font-size: 28px; color: #ffd700; z-index: 10; text-shadow: 0 0 10px #ffd700;}
 
         /* Кнопка Улучшить */
-        .main-action-btn { display: block; width: calc(100% - 40px); margin: 0 auto; padding: 15px; background: linear-gradient(180deg, #ffdb4d, #ffb300); color: #000; border: none; border-radius: 15px; font-weight: 900; font-size: 18px; cursor: pointer; box-shadow: 0 5px 15px rgba(255, 179, 0, 0.3); text-align: center; transition: 0.2s;}
+        .main-action-btn { display: block; width: calc(100% - 40px); margin: 0 auto; padding: 15px; background: linear-gradient(180deg, #ffdb4d, #ffb300); color: #000; border: none; border-radius: 15px; font-weight: 900; font-size: 18px; cursor: pointer; box-shadow: 0 5px 15px rgba(255, 179, 0, 0.3); text-align: center; transition: 0.2s; z-index: 10; position: relative;}
         .main-action-btn:active { transform: scale(0.98); }
         .main-action-btn small { display: block; font-weight: normal; font-size: 12px; color: #333; margin-top: 2px;}
 
@@ -43,6 +48,8 @@
         .bet-panel { background: #16172b; margin: 20px; padding: 15px; border-radius: 15px; border: 1px solid #23253a; }
         .bet-header { display: flex; justify-content: space-between; font-size: 13px; color: #aaa; margin-bottom: 10px; }
         .slider-container { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+        
+        /* Стили ползунка */
         input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; cursor: pointer; }
         input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #6c5ce7; cursor: pointer; margin-top: -8px; border: 2px solid white; }
         input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; background: #333655; border-radius: 2px; }
@@ -89,16 +96,23 @@
 
     <!-- Колесо -->
     <div class="wheel-container">
-        <svg class="wheel-svg" viewBox="0 0 100 100">
-            <!-- Темный фон -->
-            <circle cx="50" cy="50" r="48" fill="none" stroke="#23253a" stroke-width="4" />
-            <!-- Прогресс (заливка) -->
-            <circle id="wheel-progress" cx="50" cy="50" r="48" fill="none" stroke="#ff4757" stroke-width="4" stroke-dasharray="301.59" stroke-dashoffset="150.8" stroke-linecap="round" />
-        </svg>
+        <!-- Контейнер для вращения (крутится только он) -->
+        <div class="wheel-rotate" id="wheel-rotator">
+            <svg class="wheel-svg" viewBox="0 0 100 100">
+                <!-- Темный фон -->
+                <circle cx="50" cy="50" r="48" fill="none" stroke="#23253a" stroke-width="4" />
+                <!-- Желтая полоса (стартует снизу и идет по часовой) -->
+                <circle id="wheel-progress" cx="50" cy="50" r="48" fill="none" stroke="#ffa502" stroke-width="6" stroke-dasharray="301.59" stroke-dashoffset="150.8" stroke-linecap="round" />
+            </svg>
+        </div>
+        
+        <!-- Неподвижная середина -->
         <div class="wheel-inner">
             <div class="chance-text" id="display-chance">50%</div>
             <div class="chance-label" id="chance-label">шанс</div>
         </div>
+        
+        <!-- Неподвижная стрелка -->
         <div class="arrow">▲</div>
     </div>
 
@@ -112,10 +126,10 @@
     <div class="bet-panel">
         <div class="bet-header">
             <span>Сумма баланса:</span>
-            <span><span id="current-bet">10</span> ⭐ (макс. <span id="max-bet">0</span> ⭐)</span>
+            <span><span id="current-bet">1</span> ⭐ (макс. <span id="max-bet">0</span> ⭐)</span>
         </div>
         <div class="slider-container">
-            <input type="range" id="bet-slider" min="1" max="100" value="10" step="1" oninput="updateBet(this.value)">
+            <input type="range" id="bet-slider" min="1" max="100" value="1" step="1" oninput="updateBet(this.value)">
         </div>
         <div class="quick-btns">
             <button class="quick-btn" onclick="setBetPercent(0)">0</button>
@@ -169,8 +183,8 @@
 
         // --- СОСТОЯНИЕ ---
         let state = {
-            balance: 100, // Демо-баланс для теста, поменяй на 0 если нужно
-            currentBet: 10,
+            balance: 100, // Демо-баланс
+            currentBet: 1,
             currentChance: 50,
             currentMultiplier: 3,
             isSpinning: false,
@@ -179,7 +193,7 @@
 
         // Загрузка
         function loadState() {
-            const saved = localStorage.getItem('boomup_state');
+            const saved = localStorage.getItem('boomup_state_v3');
             if (saved) {
                 let parsed = JSON.parse(saved);
                 state.balance = parsed.balance !== undefined ? parsed.balance : 100;
@@ -188,7 +202,7 @@
         }
 
         function saveState() {
-            localStorage.setItem('boomup_state', JSON.stringify({balance: state.balance}));
+            localStorage.setItem('boomup_state_v3', JSON.stringify({balance: state.balance}));
         }
 
         // Обновление интерфейса
@@ -204,7 +218,8 @@
             document.getElementById('current-bet').innerText = Math.floor(state.currentBet);
             
             const slider = document.getElementById('bet-slider');
-            slider.max = Math.max(1, Math.floor(state.balance));
+            // Увеличиваем максимум ползунка до 1250, как ты просил
+            slider.max = Math.max(1250, Math.floor(state.balance));
             slider.value = state.currentBet;
             
             updateChanceLogic();
@@ -217,7 +232,7 @@
 
         function setBetPercent(percent) {
             if(percent === 0) {
-                state.currentBet = Math.min(1, state.balance);
+                state.currentBet = 1;
             } else if (percent === 100) {
                 state.currentBet = state.balance;
             } else {
@@ -248,15 +263,13 @@
             document.getElementById('display-chance').innerText = displayChance + '%';
             document.getElementById('btn-subtext').innerText = `шанс ${displayChance}%`;
 
-            // Меняем цвет и длину SVG
+            // Меняем длину желтой полосы
             const circle = document.getElementById('wheel-progress');
-            const circumference = 2 * Math.PI * 48; // ~301.59
+            const circumference = 2 * Math.PI * 48; 
+            
+            // Формула: насколько нужно сдвинуть полосу, чтобы она занимала нужный процент
             const offset = circumference - (displayChance / 100) * circumference;
             circle.style.strokeDashoffset = offset;
-            
-            if (displayChance <= 25) circle.style.stroke = '#ff4757'; // красный
-            else if (displayChance <= 50) circle.style.stroke = '#ffa502'; // оранжевый
-            else circle.style.stroke = '#2ed573'; // зеленый
         }
 
         // --- ЛОГИКА АПГРЕЙДА ---
@@ -282,12 +295,18 @@
                 state.totalUpgrades++;
             }
 
-            // Анимация колеса
-            const wheelSvg = document.querySelector('.wheel-svg');
-            let targetAngle = isWin ? (Math.random() * (state.currentChance - 10)) : (state.currentChance + 10 + Math.random() * (100 - state.currentChance));
+            // Анимация вращения (крутим контейнер)
+            const rotator = document.getElementById('wheel-rotator');
             
-            wheelSvg.style.transition = 'transform 3s cubic-bezier(0.1, 0.8, 0.2, 1)';
-            wheelSvg.style.transform = `rotate(${360 * 5 + targetAngle - 90}deg)`;
+            // Рассчитываем угол для выигрыша/проигрыша
+            // Если выигрыш - останавливаем в желтой зоне, если проигрыш - в темной
+            let targetAngle = isWin ? (Math.random() * (state.currentChance - 5)) : (state.currentChance + 5 + Math.random() * (100 - state.currentChance));
+            
+            // Вращаем на 5 полных оборотов + нужный угол
+            let totalRotation = 360 * 5 + targetAngle;
+
+            rotator.style.transition = 'transform 3s cubic-bezier(0.1, 0.8, 0.2, 1)';
+            rotator.style.transform = `rotate(${totalRotation}deg)`;
 
             setTimeout(() => {
                 state.isSpinning = false;
@@ -301,10 +320,10 @@
                 updateUI();
                 saveState();
                 
-                // Возвращаем колесо на место
-                wheelSvg.style.transition = 'none';
-                wheelSvg.style.transform = `rotate(-90deg)`;
-                setTimeout(() => { wheelSvg.style.transition = 'transform 3s cubic-bezier(0.1, 0.8, 0.2, 1)'; }, 50);
+                // Возвращаем колесо на место (без анимации)
+                rotator.style.transition = 'none';
+                rotator.style.transform = `rotate(0deg)`;
+                setTimeout(() => { rotator.style.transition = 'transform 3s cubic-bezier(0.1, 0.8, 0.2, 1)'; }, 50);
             }, 3100);
         }
 
