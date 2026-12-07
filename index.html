@@ -1,103 +1,496 @@
-
-<!DOCTYPE html>
+0<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080910">
-<title>BoomUp</title>
-<link rel="stylesheet" href="style.css">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gift Roulette & Upgrade</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, sans-serif;
+      background: #0d101d; color: #fff; padding: 14px; padding-bottom: 40px;
+    }
+    .card {
+      background: #171c30; border: 1px solid #252c4a;
+      border-radius: 16px; padding: 14px; margin-bottom: 14px;
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .demo-banner {
+      background: #2b234a; border: 1px solid #6c5ce7; color: #d6ccff;
+      font-size: 12px; padding: 8px 12px; border-radius: 10px; margin-bottom: 12px; text-align: center;
+    }
+    .toast {
+      background: #232b47; border: 1px solid #5b6cff; color: #fff;
+      font-size: 13px; padding: 10px 12px; border-radius: 12px; margin-bottom: 12px; text-align: center;
+    }
+    button { touch-action: manipulation; font-family: inherit; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab {
+      flex: 1; padding: 10px 6px; border-radius: 12px; border: 1px solid #262e4d;
+      background: #14192b; color: #95a2cc; font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    .tab.active { background: #5b6cff; color: #fff; border-color: #5b6cff; }
+    button.btn {
+      width: 100%; padding: 12px; border: none; border-radius: 12px;
+      background: #5b6cff; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    button.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.btn-sm {
+      padding: 8px 10px; font-size: 12px; border-radius: 8px; border: none;
+      cursor: pointer; font-weight: 600; color: #fff;
+    }
+    .sell-btn { background: #2d8f5e; }
+    .upg-btn { background: #6c5ce7; }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px;
+    }
+    .gift-card {
+      background: #111526; border: 1px solid #272f4f; border-radius: 14px;
+      padding: 10px; text-align: center;
+    }
+    .gift-emoji { font-size: 36px; line-height: 1.2; }
+    .gift-name { font-size: 13px; font-weight: 600; margin-top: 4px; }
+    .gift-rarity { font-size: 11px; color: #8c98c2; margin-bottom: 4px; }
+    .gift-price { font-size: 13px; color: #ffd166; font-weight: 700; margin-bottom: 8px; }
+
+    .wheel-wrap {
+      display: flex; flex-direction: column; align-items: center; margin: 12px 0;
+    }
+    .chance-badge {
+      font-size: 20px; font-weight: 800; color: #2ecc71; margin-top: -12px; margin-bottom: 8px;
+    }
+    select {
+      width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #2d3559;
+      background: #101424; color: #fff; margin-bottom: 10px; font-size: 14px;
+    }
+    .log { font-size: 14px; color: #b7c2e6; text-align: center; margin-top: 10px; min-height: 20px; }
+    .hidden { display: none; }
+  </style>
 </head>
 <body>
-<div class="app">
-<header class="header">
-  <div class="logo">BOOM<span>UP</span></div>
-  <div class="user">
-    <div class="avatar" id="avatar">B</div>
-    <span id="username">@user</span>
-  </div>
-</header>
 
-<main>
-<section class="balance-card">
-  <div class="label">ВАШ БАЛАНС</div>
-  <div class="balance"><span id="balance">5</span> <span class="star">★</span></div>
-  <div class="balance-buttons">
-    <button class="primary" onclick="navigate('deposit')">＋ Пополнить</button>
-    <button class="secondary" onclick="navigate('withdraw')">Вывод</button>
+  <div id="demoBanner" class="demo-banner hidden">
+    Демо-режим (без сервера): стартовый баланс 250 ⭐. Для реальных Telegram Stars подключи server.py.
   </div>
-</section>
 
-<section id="upgrade" class="screen active">
-  <h2>UPGRADE</h2>
-  <p class="muted">Улучшай свои предметы</p>
-  <div class="item-box">
-    <div class="item-icon">💎</div>
-    <div>Выбранный предмет<br><small>Стоимость: 5 ★</small></div>
-  </div>
-  <div class="wheel-area">
-    <div class="wheel" id="wheel">
-      <div class="wheel-segment loss">ПРОИГРЫШ</div>
-      <div class="wheel-segment win">ВЫИГРЫШ</div>
-      <div class="wheel-center">BU</div>
-    </div>
-    <div class="pointer" id="pointer">➤</div>
-  </div>
-  <div class="chance-row">Шанс улучшения: <strong id="chance">50%</strong></div>
-  <div class="result" id="result">Выбери предмет</div>
-  <button class="upgrade-button" id="upgradeButton" onclick="upgradeItem()">УЛУЧШИТЬ</button>
-</section>
-
-<section id="deposit" class="screen">
-  <h2>Пополнение</h2>
-  <p class="muted">Оплата товаров и услуг</p>
-  <div class="amounts">
-    <button onclick="selectAmount(100)">100 ₴</button>
-    <button onclick="selectAmount(200)">200 ₴</button>
-    <button onclick="selectAmount(500)">500 ₴</button>
-    <button onclick="selectAmount(1000)">1000 ₴</button>
-  </div>
-  <div id="selectedAmount">Сумма не выбрана</div>
-  <button class="primary full" onclick="createPayment()">Перейти к оплате</button>
-</section>
-
-<section id="withdraw" class="screen">
-  <h2>Вывод</h2>
-  <p class="muted">Информация о возвратах</p>
-  <div id="withdrawInfo" class="item-box">Нет доступных заявок.</div>
-</section>
-
-<section id="gifts" class="screen">
-  <h2>Подарки</h2>
-  <div class="item-box">
-    <div class="item-icon">🎁</div>
-    <div>Telegram Gifts<br><small>@Boomupcom</small></div>
-  </div>
-</section>
-
-<section id="profile" class="screen">
-  <h2>Профиль</h2>
-  <div class="item-box">
-    <div class="avatar large" id="profileAvatar">B</div>
+  <!-- Шапка баланса -->
+  <div class="card row">
     <div>
-      <div id="profileName">Пользователь</div>
-      <small id="profileUsername">@user</small>
+      <div style="font-size:12px;color:#8e9bc3;">Баланс</div>
+      <div style="font-size:22px;font-weight:800;"><span id="balance">250</span> ⭐</div>
     </div>
+    <button id="buyStarsBtn" type="button" class="btn" style="width:auto;padding:10px 16px;">+ 50 ⭐</button>
   </div>
-  <h3>История операций</h3>
-  <div id="transactions">Операций пока нет.</div>
-</section>
-</main>
 
-<nav class="bottom-nav">
-  <button onclick="navigate('upgrade')">⚡<span>Upgrade</span></button>
-  <button onclick="navigate('deposit')">＋<span>Оплата</span></button>
-  <button onclick="navigate('gifts')">🎁<span>Подарки</span></button>
-  <button onclick="navigate('profile')">👤<span>Профиль</span></button>
-</nav>
-</div>
+  <div id="toast" class="toast hidden"></div>
 
-<script src="script.js"></script>
-</body>
-</html>
+  <!-- Навигация -->
+  <div class="tabs">
+    <button type="button" class="tab active" data-tab="roulette">🎁 Рулетка</button>
+    <button type="button" class="tab" data-tab="upgrade">⚡ Апгрейд</button>
+    <button type="button" class="tab" data-tab="inventory">🎒 Инвентарь (<span id="invCount">0</span>)</button>
+  </div>
+
+  <!-- Вкладка Рулетка -->
+  <div id="tab-roulette" class="card">
+    <h3 style="margin:0 0 8px;">🎁 Рулетка подарков</h3>
+    <p style="font-size:13px;color:#97a4cf;margin:0 0 12px;">
+      Стоимость спина: <b>30 ⭐</b>. Выпавший подарок попадает в инвентарь.
+    </p>
+    <button id="spinBtn" type="button" class="btn">Открыть за 30 ⭐</button>
+    <div id="rouletteLog" class="log"></div>
+  </div>
+
+  <!-- Вкладка Апгрейд -->
+  <div id="tab-upgrade" class="card hidden">
+    <h3 style="margin:0 0 10px;">⚡ Апгрейд подарка</h3>
+
+    <label style="font-size:12px;color:#97a4cf;">1. Твой подарок из инвентаря:</label>
+    <select id="sourceGiftSelect"></select>
+
+    <label style="font-size:12px;color:#97a4cf;">2. Желаемый подарок:</label>
+    <select id="targetGiftSelect"></select>
+
+    <div class="wheel-wrap">
+      <svg width="220" height="220" viewBox="0 0 220 220">
+        <circle cx="110" cy="110" r="86" fill="none" stroke="#262e4d" stroke-width="20" />
+        <circle id="winArc" cx="110" cy="110" r="86" fill="none" stroke="#2ecc71" stroke-width="20"
+                stroke-dasharray="0 540.35" transform="rotate(-90 110 110)" />
+        <circle cx="110" cy="110" r="66" fill="#121629" stroke="#252c4a" stroke-width="2" />
+        <g id="arrowGroup" style="transform-origin: 110px 110px; transition: transform 3.5s cubic-bezier(0.12, 0.85, 0.15, 1);">
+          <polygon points="110,14 102,42 118,42" fill="#ffd166" />
+          <line x1="110" y1="40" x2="110" y2="110" stroke="#ffd166" stroke-width="4" stroke-linecap="round" />
+          <circle cx="110" cy="110" r="9" fill="#ffd166" />
+        </g>
+      </svg>
+      <div class="chance-badge" id="chanceLabel">0%</div>
+    </div>
+
+    <button id="upgradeBtn" type="button" class="btn">Запустить апгрейд</button>
+    <div id="upgradeLog" class="log"></div>
+  </div>
+
+  <!-- Вкладка Инвентарь -->
+  <div id="tab-inventory" class="card hidden">
+    <h3 style="margin:0 0 6px;">🎒 Мои подарки</h3>
+    <div id="inventoryGrid" class="grid"></div>
+  </div>
+
+  <script>
+    (function () {
+      var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+      if (tg) {
+        try { tg.expand(); } catch (e) {}
+      }
+
+      // Замени на HTTPS-адрес своего server.py, когда поднимешь сервер
+      var API_URL = "https://your-backend-domain.com";
+      var IS_DEMO = API_URL.indexOf("your-backend-domain.com") !== -1;
+
+      var DEMO_CATALOG = [
+        { key: "cookie", name: "Sweet Cookie", emoji: "🍪", rarity: "Common", price: 15, weight: 45 },
+        { key: "rose", name: "Crystal Rose", emoji: "🌹", rarity: "Uncommon", price: 25, weight: 30 },
+        { key: "pepe", name: "Plush Pepe", emoji: "🐸", rarity: "Rare", price: 50, weight: 15 },
+        { key: "cap", name: "Durov's Cap", emoji: "🧢", rarity: "Epic", price: 150, weight: 7 },
+        { key: "ring", name: "Diamond Ring", emoji: "💍", rarity: "Legendary", price: 400, weight: 2 },
+        { key: "star", name: "Astral Shard", emoji: "💎", rarity: "Mythic", price: 1000, weight: 1 }
+      ];
+
+      var CIRC = 2 * Math.PI * 86;
+      var memoryFallbackDb = { balance: 250, inventory: [], nextId: 1 };
+      var state = { balance: 250, inventory: [], catalog: DEMO_CATALOG };
+      var totalArrowDeg = 0;
+      var isSpinning = false;
+      var toastTimer = null;
+
+      if (IS_DEMO) {
+        document.getElementById("demoBanner").classList.remove("hidden");
+      }
+
+      function showToast(msg) {
+        var toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.add("hidden");
+        }, 3500);
+      }
+
+      function loadDemoDb() {
+        try {
+          var raw = window.localStorage.getItem("miniapp_demo_v1");
+          if (raw) return JSON.parse(raw);
+          var fresh = { balance: 250, inventory: [], nextId: 1 };
+          window.localStorage.setItem("miniapp_demo_v1", JSON.stringify(fresh));
+          return fresh;
+        } catch (e) {
+          return memoryFallbackDb;
+        }
+      }
+
+      function saveDemoDb(db) {
+        memoryFallbackDb = db;
+        try {
+          window.localStorage.setItem("miniapp_demo_v1", JSON.stringify(db));
+        } catch (e) {}
+      }
+
+      function demoApi(path, body) {
+        body = body || {};
+        var db = loadDemoDb();
+
+        if (path === "/api/me") {
+          return Promise.resolve({
+            user_id: 0,
+            balance: db.balance,
+            inventory: db.inventory,
+            catalog: DEMO_CATALOG
+          });
+        }
+
+        if (path === "/api/create-invoice") {
+          return Promise.reject(new Error("Пополнение реальными Telegram Stars работает только при подключённом server.py"));
+        }
+
+        if (path === "/api/roulette") {
+          if (db.balance < 30) {
+            return Promise.reject(new Error("Недостаточно звёзд на балансе (нужно 30 ⭐)"));
+          }
+          db.balance -= 30;
+          var totalW = DEMO_CATALOG.reduce(function (s, g) { return s + g.weight; }, 0);
+          var pick = Math.floor(Math.random() * totalW);
+          var won = DEMO_CATALOG[0];
+          for (var i = 0; i < DEMO_CATALOG.length; i++) {
+            if (pick < DEMO_CATALOG[i].weight) {
+              won = DEMO_CATALOG[i];
+              break;
+            }
+            pick -= DEMO_CATALOG[i].weight;
+          }
+          var item = {
+            id: db.nextId++,
+            item_key: won.key,
+            name: won.name,
+            emoji: won.emoji,
+            rarity: won.rarity,
+            price: won.price
+          };
+          db.inventory.unshift(item);
+          saveDemoDb(db);
+          return Promise.resolve({ balance: db.balance, won_item: item });
+        }
+
+        if (path === "/api/sell-gift") {
+          var idx = db.inventory.findIndex(function (x) { return x.id === body.gift_id; });
+          if (idx === -1) return Promise.reject(new Error("Подарок не найден"));
+          var sold = db.inventory.splice(idx, 1)[0];
+          db.balance += sold.price;
+          saveDemoDb(db);
+          return Promise.resolve({ balance: db.balance });
+        }
+
+        if (path === "/api/upgrade") {
+          var uIdx = db.inventory.findIndex(function (x) { return x.id === body.source_id; });
+          if (uIdx === -1) return Promise.reject(new Error("Сначала выбей подарок в рулетке!"));
+          var tgt = DEMO_CATALOG.find(function (g) { return g.key === body.target_key; });
+          var src = db.inventory[uIdx];
+          if (!tgt || tgt.price <= src.price) {
+            return Promise.reject(new Error("Выбери желаемый подарок дороже твоего!"));
+          }
+
+          db.inventory.splice(uIdx, 1);
+          var chance = Math.min(75, Math.round((src.price / tgt.price) * 85 * 100) / 100);
+          var roll = Math.floor(Math.random() * 10000) / 100;
+          var success = roll < chance;
+          var stop_angle = Math.round(roll * 3.6 * 100) / 100;
+
+          var new_item = null;
+          if (success) {
+            new_item = {
+              id: db.nextId++,
+              item_key: tgt.key,
+              name: tgt.name,
+              emoji: tgt.emoji,
+              rarity: tgt.rarity,
+              price: tgt.price
+            };
+            db.inventory.unshift(new_item);
+          }
+          saveDemoDb(db);
+          return Promise.resolve({
+            success: success,
+            chance: chance,
+            roll: roll,
+            stop_angle: stop_angle,
+            new_item: new_item
+          });
+        }
+
+        return Promise.reject(new Error("Неизвестный маршрут"));
+      }
+
+      function api(path, body) {
+        body = body || {};
+        if (IS_DEMO) return demoApi(path, body);
+
+        return fetch(API_URL + path, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.assign({ initData: (tg && tg.initData) ? tg.initData : "" }, body))
+        }).then(function (res) {
+          return res.json().then(function (data) {
+            if (!res.ok) throw new Error(data.detail || "Ошибка сервера");
+            return data;
+          });
+        });
+      }
+
+      function switchTab(name) {
+        document.querySelectorAll(".tab").forEach(function (t) {
+          t.classList.toggle("active", t.getAttribute("data-tab") === name);
+        });
+        ["roulette", "upgrade", "inventory"].forEach(function (id) {
+          document.getElementById("tab-" + id).classList.toggle("hidden", id !== name);
+        });
+      }
+
+      function recalcWheel() {
+        var srcId = Number(document.getElementById("sourceGiftSelect").value);
+        var tgtKey = document.getElementById("targetGiftSelect").value;
+        var srcItem = state.inventory.find(function (i) { return i.id === srcId; });
+        var tgtItem = state.catalog.find(function (g) { return g.key === tgtKey; });
+
+        var winArc = document.getElementById("winArc");
+        var label = document.getElementById("chanceLabel");
+
+        if (!srcItem) {
+          winArc.style.strokeDasharray = "0 " + CIRC;
+          label.textContent = "Нет подарка";
+          return;
+        }
+        if (!tgtItem || tgtItem.price <= srcItem.price) {
+          winArc.style.strokeDasharray = "0 " + CIRC;
+          label.textContent = "Цель должна быть дороже";
+          return;
+        }
+
+        var chance = Math.min(75, Math.round((srcItem.price / tgtItem.price) * 85 * 100) / 100);
+        winArc.style.strokeDasharray = ((chance / 100) * CIRC) + " " + CIRC;
+        label.textContent = chance + "%";
+      }
+
+      function renderState() {
+        document.getElementById("balance").textContent = state.balance;
+        document.getElementById("invCount").textContent = state.inventory.length;
+
+        var grid = document.getElementById("inventoryGrid");
+        if (!state.inventory.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1;color:#8e9bc3;font-size:13px;">Инвентарь пуст. Выбей подарок в рулетке!</div>';
+        } else {
+          grid.innerHTML = state.inventory.map(function (item) {
+            return (
+              '<div class="gift-card">' +
+                '<div class="gift-emoji">' + item.emoji + '</div>' +
+                '<div class="gift-name">' + item.name + '</div>' +
+                '<div class="gift-rarity">' + item.rarity + '</div>' +
+                '<div class="gift-price">' + item.price + ' ⭐</div>' +
+                '<div class="row">' +
+                  '<button type="button" class="btn-sm sell-btn" style="flex:1;" data-sell="' + item.id + '">Продать</button>' +
+                  '<button type="button" class="btn-sm upg-btn" style="flex:1;" data-upgrade="' + item.id + '">Апгрейд</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+        }
+
+        var srcSel = document.getElementById("sourceGiftSelect");
+        var prevSrc = srcSel.value;
+        srcSel.innerHTML = state.inventory.length
+          ? state.inventory.map(function (i) {
+              return '<option value="' + i.id + '">' + i.emoji + ' ' + i.name + ' (' + i.price + ' ⭐)</option>';
+            }).join("")
+          : '<option value="">Нет подарков (открой рулетку)</option>';
+        if (Array.from(srcSel.options).some(function (o) { return o.value === prevSrc; })) {
+          srcSel.value = prevSrc;
+        }
+
+        var tgtSel = document.getElementById("targetGiftSelect");
+        var prevTgt = tgtSel.value;
+        tgtSel.innerHTML = state.catalog.map(function (g) {
+          return '<option value="' + g.key + '">' + g.emoji + ' ' + g.name + ' (' + g.price + ' ⭐)</option>';
+        }).join("");
+        if (Array.from(tgtSel.options).some(function (o) { return o.value === prevTgt; })) {
+          tgtSel.value = prevTgt;
+        }
+
+        recalcWheel();
+      }
+
+      function loadProfile() {
+        api("/api/me").then(function (data) {
+          state = data;
+          renderState();
+        }).catch(function (e) {
+          showToast(e.message);
+        });
+      }
+
+      function goToUpgrade(itemId) {
+        switchTab("upgrade");
+        document.getElementById("sourceGiftSelect").value = String(itemId);
+        var srcItem = state.inventory.find(function (i) { return i.id === itemId; });
+        if (srcItem) {
+          var better = state.catalog.find(function (g) { return g.price > srcItem.price; });
+          if (better) document.getElementById("targetGiftSelect").value = better.key;
+        }
+        recalcWheel();
+      }
+
+      function sellGift(giftId) {
+        api("/api/sell-gift", { gift_id: giftId }).then(function (res) {
+          state.balance = res.balance;
+          state.inventory = state.inventory.filter(function (i) { return i.id !== giftId; });
+          renderState();
+          showToast("Подарок продан! Баланс: " + state.balance + " ⭐");
+        }).catch(function (e) {
+          showToast(e.message);
+        });
+      }
+
+      // Привязка обработчиков событий
+      document.querySelectorAll(".tab").forEach(function (tabBtn) {
+        tabBtn.addEventListener("click", function () {
+          switchTab(tabBtn.getAttribute("data-tab"));
+        });
+      });
+
+      document.getElementById("buyStarsBtn").addEventListener("click", function () {
+        api("/api/create-invoice", { stars: 50 }).then(function (res) {
+          if (tg && tg.openInvoice) {
+            tg.openInvoice(res.invoice_link, function (status) {
+              if (status === "paid") setTimeout(loadProfile, 1000);
+            });
+          }
+        }).catch(function (e) {
+          showToast(e.message);
+        });
+      });
+
+      document.getElementById("spinBtn").addEventListener("click", function () {
+        var btn = document.getElementById("spinBtn");
+        var log = document.getElementById("rouletteLog");
+        btn.disabled = true;
+        api("/api/roulette").then(function (res) {
+          state.balance = res.balance;
+          state.inventory.unshift(res.won_item);
+          renderState();
+          log.textContent = "Выпало: " + res.won_item.emoji + " " + res.won_item.name + " (" + res.won_item.price + " ⭐)!";
+        }).catch(function (e) {
+          log.textContent = e.message;
+        }).finally(function () {
+          btn.disabled = false;
+        });
+      });
+
+      document.getElementById("sourceGiftSelect").addEventListener("change", recalcWheel);
+      document.getElementById("targetGiftSelect").addEventListener("change", recalcWheel);
+
+      document.getElementById("inventoryGrid").addEventListener("click", function (e) {
+        var sellBtn = e.target.closest("[data-sell]");
+        if (sellBtn) {
+          sellGift(Number(sellBtn.getAttribute("data-sell")));
+          return;
+        }
+        var upgBtn = e.target.closest("[data-upgrade]");
+        if (upgBtn) {
+          goToUpgrade(Number(upgBtn.getAttribute("data-upgrade")));
+        }
+      });
+
+      document.getElementById("upgradeBtn").addEventListener("click", function () {
+        if (isSpinning) return;
+        var source_id = Number(document.getElementById("sourceGiftSelect").value);
+        var target_key = document.getElementById("targetGiftSelect").value;
+        var log = document.getElementById("upgradeLog");
+        var btn = document.getElementById("upgradeBtn");
+
+        if (!source_id) {
+          log.textContent = "Сначала выбей подарок в рулетке!";
+          return;
+        }
+
+        isSpinning = true;
+        btn.disabled = true;
+        log.textContent = "Крутим стрелку...";
+
+        api("/api/upgrade", { source_id: source_id, target_key: target_key }).then(function (res) {
+          var currentMod = totalArrowDeg % 360;
+          var delta = (res.stop_angle - currentMod + 360) % 360;
+          totalArrowDeg += 360 * 5 + delta;
+          document.getElementById("arrowGroup").style.transform = "rotate(" + totalArrowDeg + "deg)";
+
+          setTimeout(function () {
+            state.inventory = state.inventory.filter(function (
