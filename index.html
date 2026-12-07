@@ -3,91 +3,85 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-<title>Boom UP — Neon Edition</title>
+<title>Boom UP</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{
-  --bg:#060813; --card:rgba(16,20,42,.86); --card2:rgba(24,30,62,.85);
-  --bd:rgba(124,106,255,.22); --tx:#f5f7ff; --mu:#8f99c4;
-  --ac:#6c4cff; --ac2:#9d6bff; --cy:#00e5ff; --gd:#ffd24c; --gr:#26e68a; --rd:#ff4d6d;
-}
+:root{--bg:#060813;--card:rgba(16,20,42,.86);--card2:rgba(24,30,62,.85);--bd:rgba(124,106,255,.22);--tx:#f5f7ff;--mu:#8f99c4;--ac:#6c4cff;--ac2:#9d6bff;--cy:#00e5ff;--gd:#ffd24c;--rd:#ff4d6d}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 15% -10%, rgba(108,76,255,.32), transparent 45%),radial-gradient(circle at 85% 10%, rgba(0,229,255,.18), transparent 40%),radial-gradient(circle at 50% 100%, rgba(255,210,76,.08), transparent 50%),var(--bg);color:var(--tx);padding-bottom:92px;min-height:100vh;user-select:none;}
+body{margin:0;font-family:sans-serif;background:radial-gradient(circle at 15% -10%, rgba(108,76,255,.32), transparent 45%),radial-gradient(circle at 85% 10%, rgba(0,229,255,.18), transparent 40%),var(--bg);color:var(--tx);padding-bottom:92px;min-height:100vh;user-select:none}
 .app{max-width:520px;margin:0 auto;padding:12px}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px 14px}
-.brand{display:flex;align-items:center;gap:6px;font-weight:900;font-size:20px;letter-spacing:-.3px;text-shadow:0 0 18px rgba(157,107,255,.45)}
-.brand span{background:linear-gradient(90deg,var(--gd),#ff9f43);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(19,24,52,.9);backdrop-filter:blur(10px);border:1px solid var(--bd);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 10px var(--gr);animation:pulse 1.8s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.brand{display:flex;align-items:center;gap:6px;font-weight:900;font-size:20px}
+.brand span{color:var(--gd)}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(19,24,52,.9);border:1px solid var(--bd);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:800}
 .hr{display:flex;align-items:center;gap:7px}
-.btn-top{background:linear-gradient(135deg,var(--ac),var(--cy));color:#fff;border:0;border-radius:999px;padding:8px 13px;font-weight:800;font-size:12px;cursor:pointer;box-shadow:0 4px 16px rgba(0,229,255,.24);transition:transform .12s}
-.btn-top:active,.btn-p:active,.btn-g:active,.btn-s:active{transform:scale(.97)}
-.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ff9f43,#ff4d6d);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#fff;border:2px solid rgba(255,255,255,.22);box-shadow:0 0 14px rgba(255,77,109,.35);flex-shrink:0}
-.card{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:20px;padding:15px;margin-bottom:12px;box-shadow:0 12px 30px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
+.btn-top{background:linear-gradient(135deg,var(--ac),var(--cy));color:#fff;border:0;border-radius:999px;padding:8px 13px;font-weight:800;font-size:12px;cursor:pointer}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ff9f43,#ff4d6d);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#fff}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:15px;margin-bottom:12px}
 .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .ct{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
 .mu{color:var(--mu);font-size:13px}
-.btn-p{width:100%;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--ac),var(--ac2),#6d7cff);cursor:pointer;box-shadow:0 6px 22px rgba(108,76,255,.38);transition:transform .12s,opacity .2s}
-.btn-p:disabled{opacity:.45;cursor:not-allowed}
-.btn-g{width:100%;border:1px solid rgba(255,210,76,.45);border-radius:16px;padding:13px 14px;font-size:16px;font-weight:900;color:#171104;background:linear-gradient(135deg,#ffd24c,#ffaa2b);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 8px 24px rgba(255,180,44,.28);transition:transform .12s,opacity .2s}
-.btn-g small{font-size:11px;font-weight:700;opacity:.82}
-.btn-g:disabled{opacity:.45;cursor:not-allowed}
-.btn-s{border:1px solid var(--bd);background:var(--card2);color:var(--tx);border-radius:11px;padding:9px 12px;font-size:13px;font-weight:700;cursor:pointer;transition:transform .12s}
+.btn-p{width:100%;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--ac),var(--ac2));cursor:pointer}
+.btn-p:disabled{opacity:.45}
+.btn-g{width:100%;border:0;border-radius:16px;padding:13px;font-size:16px;font-weight:900;color:#171104;background:linear-gradient(135deg,#ffd24c,#ffaa2b);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.btn-s{border:1px solid var(--bd);background:var(--card2);color:var(--tx);border-radius:11px;padding:9px 12px;font-size:13px;font-weight:700;cursor:pointer}
 .cs{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.cs::-webkit-scrollbar{display:none}
-.ci{min-width:108px;background:var(--card2);border:1.5px solid var(--bd);border-radius:16px;padding:11px 8px;text-align:center;cursor:pointer;flex-shrink:0;transition:all .2s}
-.ci.act{border-color:var(--cy);background:linear-gradient(180deg,rgba(0,229,255,.14),rgba(108,76,255,.2));box-shadow:0 0 18px rgba(0,229,255,.2)}
+.ci{min-width:108px;background:var(--card2);border:1.5px solid var(--bd);border-radius:16px;padding:11px 8px;text-align:center;cursor:pointer;flex-shrink:0}
+.ci.act{border-color:var(--cy);background:rgba(0,229,255,.1)}
 .ce{font-size:30px;margin-bottom:4px}.cn{font-size:12px;font-weight:800;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cp{font-size:12px;font-weight:900;color:var(--gd)}
-.rw{position:relative;height:112px;background:linear-gradient(180deg,#080b18,#0d1228);border:1px solid rgba(0,229,255,.25);border-radius:16px;overflow:hidden;margin-bottom:12px;display:flex;align-items:center;box-shadow:inset 0 0 24px rgba(0,0,0,.65)}
-.rl{position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,var(--cy),var(--gd),var(--cy),transparent);box-shadow:0 0 14px var(--cy);z-index:5;pointer-events:none}
+.rw{position:relative;height:112px;background:#080b18;border:1px solid rgba(0,229,255,.25);border-radius:16px;overflow:hidden;margin-bottom:12px;display:flex;align-items:center}
+.rl{position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);background:var(--cy);z-index:5;pointer-events:none}
 .rt{display:flex;align-items:center;gap:8px;will-change:transform}
 .rs{width:84px;height:86px;flex-shrink:0;border-radius:14px;background:rgba(23,29,58,.95);border:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;text-align:center}
-.rs .e{font-size:28px;line-height:1.1}.rs .n{font-size:10px;color:var(--mu);margin-top:4px;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rs .p{font-size:11px;font-weight:900;color:var(--gd)}
-.rar-common{border-bottom:3px solid #7f8fa6}.rar-rare{border-bottom:3px solid #00a8ff}.rar-epic{border-bottom:3px solid #9c88ff}.rar-legendary{border-bottom:3px solid #ffd24c;box-shadow:inset 0 -10px 18px rgba(255,210,76,.12)}.rar-nft{border-bottom:3px solid #ff4d6d;box-shadow:inset 0 -10px 18px rgba(255,77,109,.2)}
+.rs .e{font-size:28px}.rs .n{font-size:10px;color:var(--mu);margin-top:4px;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rs .p{font-size:11px;font-weight:900;color:var(--gd)}
+.rar-common{border-bottom:3px solid #7f8fa6}.rar-rare{border-bottom:3px solid #00a8ff}.rar-epic{border-bottom:3px solid #9c88ff}.rar-nft{border-bottom:3px solid #ff4d6d}
 .gg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .gc{background:var(--card2);border:1px solid var(--bd);border-radius:14px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
 .gc .e{font-size:27px}.gc .n{font-size:11px;font-weight:700;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gc .p{font-size:12px;font-weight:900;color:var(--gd)}
 .sb{margin-top:4px;width:100%;border:0;border-radius:9px;padding:6px 4px;background:rgba(108,76,255,.32);color:#e2dcff;font-size:11px;font-weight:800;cursor:pointer}
-.ws{position:relative;width:254px;height:254px;margin:2px auto 14px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 22px rgba(108,76,255,.25))}
+.ws{position:relative;width:254px;height:254px;margin:2px auto 14px;display:flex;align-items:center;justify-content:center}
 .wsvg{width:254px;height:254px;display:block}
-.wc{position:absolute;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle at 50% 25%,#242c5c,#10142c 78%);border:1.5px solid rgba(0,229,255,.3);box-shadow:inset 0 4px 16px rgba(255,255,255,.08),0 10px 26px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;pointer-events:none}
-.wp{font-size:27px;font-weight:900;background:linear-gradient(90deg,#fff,var(--cy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1}
+.wc{position:absolute;width:132px;height:132px;border-radius:50%;background:#10142c;border:1.5px solid rgba(0,229,255,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;pointer-events:none}
+.wp{font-size:27px;font-weight:900;color:#fff;line-height:1.1}
 .wsub{font-size:11px;color:var(--mu);margin-top:4px;max-width:106px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .waw{position:absolute;inset:0;pointer-events:none;transform:rotate(0deg);will-change:transform}
-.wa{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:26px;height:24px;filter:drop-shadow(0 0 10px rgba(255,210,76,.95))}
+.wa{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:26px;height:24px;fill:#ffd24c}
 .up{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 .ub{background:var(--card2);border:1px solid var(--bd);border-radius:16px;padding:12px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:102px;gap:5px}
 .ubi{font-size:26px;color:var(--gd)}.ubm{font-size:14px;font-weight:900}.ubs{font-size:11px;color:var(--mu)}
 .spd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.spdb{border:1px solid var(--bd);background:var(--card2);color:var(--mu);border-radius:12px;padding:10px 8px;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .18s}
-.spdb.act{color:#fff;border-color:var(--cy);background:linear-gradient(135deg,rgba(0,229,255,.18),rgba(108,76,255,.28));box-shadow:0 0 14px rgba(0,229,255,.2)}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(8,11,24,.7);padding:4px;border-radius:13px;margin-bottom:12px;border:1px solid var(--bd)}
-.segb{border:0;border-radius:10px;padding:9px;font-weight:800;font-size:13px;color:var(--mu);background:transparent;cursor:pointer;transition:all .2s}.segb.act{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;box-shadow:0 4px 12px rgba(108,76,255,.35)}
+.spdb{border:1px solid var(--bd);background:var(--card2);color:var(--mu);border-radius:12px;padding:10px;font-size:12px;font-weight:800;cursor:pointer}
+.spdb.act{color:#fff;border-color:var(--cy);background:rgba(0,229,255,.1)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(8,11,24,.7);padding:4px;border-radius:13px;margin-bottom:12px}
+.segb{border:0;border-radius:10px;padding:9px;font-weight:800;font-size:13px;color:var(--mu);background:transparent;cursor:pointer}
+.segb.act{background:var(--ac);color:#fff}
 .inp,.sel{width:100%;background:#090d1e;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;color:var(--tx);font-size:14px;font-weight:700;outline:0}
-.inp:focus,.sel:focus{border-color:var(--cy)}
-.rng{width:100%;accent-color:var(--cy);margin:10px 0 6px;cursor:pointer}
+.rng{width:100%;accent-color:var(--cy);margin:10px 0 6px}
 .qr{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.chip{flex:1;min-width:46px;border:1px solid var(--bd);background:var(--card2);color:var(--tx);border-radius:10px;padding:8px 6px;font-size:12px;font-weight:800;cursor:pointer;text-align:center}.chip.act{border-color:var(--cy);background:rgba(0,229,255,.18);color:#fff}
+.chip{flex:1;border:1px solid var(--bd);background:var(--card2);color:var(--tx);border-radius:10px;padding:8px 6px;font-size:12px;font-weight:800;cursor:pointer;text-align:center}
+.chip.act{border-color:var(--cy);background:rgba(0,229,255,.1);color:#fff}
 .pt{display:flex;align-items:center;gap:12px;margin-bottom:14px}.pg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.st{background:var(--card2);border:1px solid var(--bd);border-radius:14px;padding:11px;text-align:center}.st .l{font-size:11px;color:var(--mu)}.st .v{font-size:17px;font-weight:900;margin-top:2px}
+.st{background:var(--card2);border:1px solid var(--bd);border-radius:14px;padding:11px;text-align:center}
+.st .l{font-size:11px;color:var(--mu)}.st .v{font-size:17px;font-weight:900;margin-top:2px}
 .prw{display:flex;gap:8px;margin-top:8px}
-.wbx{background:linear-gradient(135deg,rgba(108,76,255,.16),rgba(0,229,255,.08));border:1px solid rgba(0,229,255,.32);border-radius:16px;padding:13px;margin-bottom:12px}
+.wbx{background:rgba(108,76,255,.16);border:1px solid var(--bd);border-radius:16px;padding:13px;margin-bottom:12px}
 .atg{color:var(--gd);font-weight:900;text-decoration:none}
-.bnav{position:fixed;left:0;right:0;bottom:0;background:rgba(10,13,28,.94);backdrop-filter:blur(16px);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:50;max-width:520px;margin:0 auto}
-.nb{background:transparent;border:1px solid transparent;border-radius:13px;color:var(--mu);padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:800;cursor:pointer;transition:all .2s}
-.nb .i{font-size:18px;line-height:1}.nb.act{color:#fff;background:linear-gradient(180deg,rgba(108,76,255,.28),rgba(0,229,255,.12));border-color:rgba(0,229,255,.35)}
-.tp{display:none}.tp.act{display:block;animation:fadeIn .22s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-.mb{position:fixed;inset:0;background:rgba(4,6,15,.84);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}.mb.open{display:flex}
-.md{width:100%;max-width:360px;background:#111632;border:1px solid rgba(0,229,255,.3);border-radius:20px;padding:18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.65)}.md h3{margin:0 0 8px;font-size:18px}
+.bnav{position:fixed;left:0;right:0;bottom:0;background:rgba(10,13,28,.94);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px;z-index:50;max-width:520px;margin:0 auto}
+.nb{background:transparent;border:0;border-radius:13px;color:var(--mu);padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:800;cursor:pointer}
+.nb .i{font-size:18px}.nb.act{color:#fff;background:rgba(108,76,255,.2)}
+.tp{display:none}.tp.act{display:block}
+.mb{position:fixed;inset:0;background:rgba(4,6,15,.84);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}.mb.open{display:flex}
+.md{width:100%;max-width:360px;background:#111632;border:1px solid var(--cy);border-radius:20px;padding:18px;text-align:center}
 .tg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.tst{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-20px);background:#171e42;border:1px solid var(--cy);color:#fff;padding:10px 16px;border-radius:13px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:all .25s;z-index:200;max-width:92vw;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.45)}.tst.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.tst{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#171e42;border:1px solid var(--cy);color:#fff;padding:10px 16px;border-radius:13px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:200;text-align:center}
+.tst.show{opacity:1}
 </style>
-</head><body><div class="app">
+</head><body>
+<div class="app">
 <header class="hd">
   <div style="display:flex;align-items:center;gap:8px">
     <div class="brand">Boom <span>UP</span></div>
-    <div class="pill"><span class="dot"></span><span id="onlineCount">148</span></div>
+    <div class="pill"><span id="onlineCount">148</span></div>
   </div>
   <div class="hr">
     <div class="pill">⭐ <span id="balanceVal">0</span></div>
@@ -102,10 +96,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,san
     <div class="cs" id="casesList"></div>
   </div>
   <div class="card">
-    <div class="ch">
-      <div class="ct" id="activeCaseTitle">🐣 Стартовый</div>
-      <div class="pill" style="padding:4px 10px">⭐ <span id="activeCasePrice">25</span></div>
-    </div>
+    <div class="ch"><div class="ct" id="activeCaseTitle">🐣 Стартовый</div><div class="pill">⭐ <span id="activeCasePrice">25</span></div></div>
     <div class="rw" id="rouletteViewport"><div class="rl"></div><div class="rt" id="rouletteTrack"></div></div>
     <button class="btn-p" id="spinBtn">Открыть за 25 ⭐</button>
     <div style="border-top:1px solid var(--bd);margin:14px 0 10px;padding-top:12px">
@@ -118,43 +109,28 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,san
 <section class="tp" id="tab-upgrade">
   <div class="ws">
     <svg class="wsvg" viewBox="0 0 240 240">
-      <defs>
-        <linearGradient id="winGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#00e5ff"/>
-          <stop offset="50%" stop-color="#6c4cff"/>
-          <stop offset="100%" stop-color="#9d6bff"/>
-        </linearGradient>
-      </defs>
+      <defs><linearGradient id="winGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#9d6bff"/></linearGradient></defs>
       <circle cx="120" cy="120" r="112" fill="none" stroke="rgba(0,229,255,.22)" stroke-width="1.5"/>
       <circle cx="120" cy="120" r="106" fill="none" stroke="#364275" stroke-width="5" stroke-dasharray="2 7.25"/>
       <circle cx="120" cy="120" r="88" fill="none" stroke="#151b38" stroke-width="18"/>
       <circle id="wheelWinArc" cx="120" cy="120" r="88" fill="none" stroke="url(#winGrad)" stroke-width="18" stroke-linecap="round" stroke-dasharray="0 553" transform="rotate(-90 120 120)"/>
-      <circle cx="120" cy="120" r="76" fill="none" stroke="rgba(157,107,255,.28)" stroke-width="1.5"/>
-      <text x="120" y="29" text-anchor="middle" fill="#a7b8e8" font-size="10" font-weight="800">0%</text>
-      <text x="206" y="124" text-anchor="middle" fill="#a7b8e8" font-size="10" font-weight="800">25%</text>
-      <text x="120" y="216" text-anchor="middle" fill="#a7b8e8" font-size="10" font-weight="800">50%</text>
-      <text x="34" y="124" text-anchor="middle" fill="#a7b8e8" font-size="10" font-weight="800">75%</text>
     </svg>
     <div class="wc"><div class="wp" id="wheelPctText">0%</div><div class="wsub" id="wheelSubText">выберите ставку</div></div>
     <div class="waw" id="wheelArrowWrap"><svg class="wa" viewBox="0 0 24 22"><path d="M3 3 L12 19 L21 3 L12 8 Z" fill="#ffd24c"/></svg></div>
   </div>
-
   <div class="up">
     <div class="ub"><div class="ubi" id="leftCardIco">⭐</div><div class="ubm" id="leftCardMain">20 ⭐</div><div class="ubs" id="leftCardSub">Ваша ставка</div></div>
     <div class="ub"><div class="ubi" id="rightCardIco">⏫</div><div class="ubm" id="rightCardMain">30 ⭐</div><div class="ubs" id="rightCardSub">Цель апгрейда</div></div>
   </div>
-
   <div class="spd">
-    <button class="spdb act" id="upgSpeedNormal" data-speed="2000">🐢 Обычная (2 сек)</button>
-    <button class="spdb" id="upgSpeedFast" data-speed="1000">⚡ Быстрая (1 сек)</button>
+    <button class="spdb act" id="upgSpeedNormal" data-speed="2000">🐢 Обычная</button>
+    <button class="spdb" id="upgSpeedFast" data-speed="1000">⚡ Быстрая</button>
   </div>
-
   <button class="btn-g" id="upgRunBtn" style="margin-bottom:12px"><span>⏫ Улучшить</span><small id="upgBtnSub">шанс 64.0%</small></button>
-
   <div class="card">
     <div class="seg"><button class="segb act" id="upgModeStars">⭐ Балансом</button><button class="segb" id="upgModeGift">🎁 Подарком</button></div>
     <div id="upgStarsBox">
-      <div style="display:flex;justify-content:space-between;align-items:center"><span class="mu">Сумма баланса:</span><span style="font-weight:900"><span id="upgStakeShow">20</span> ⭐ <span class="mu">(макс. <span id="upgMaxShow">0</span>)</span></span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="mu">Сумма:</span><span style="font-weight:900"><span id="upgStakeShow">20</span> ⭐ <span class="mu">(макс. <span id="upgMaxShow">0</span>)</span></span></div>
       <input type="range" class="rng" id="upgRange" min="2" max="250" value="20"/>
       <input type="number" class="inp" id="upgStake" value="20" min="2"/>
       <div class="qr"><button class="chip" data-act="min">Min</button><button class="chip" data-act="half">1/2</button><button class="chip" data-act="x2">2x</button><button class="chip" data-act="max">Max</button></div>
@@ -173,7 +149,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,san
     <div class="ch"><div class="ct">🎒 Инвентарь</div><div style="display:flex;gap:6px"><button class="btn-s" id="invWithdrawBtn">Вывод</button><button class="btn-s" id="sellAllBtn">Продать всё</button></div></div>
     <div class="mu" id="invSummary" style="margin-bottom:12px">Предметов: 0 • На сумму: 0 ⭐</div>
     <div class="gg" id="invGrid"></div>
-    <div id="invEmpty" class="mu" style="text-align:center;padding:24px 0">Инвентарь пуст. Откройте кейс!</div>
+    <div id="invEmpty" class="mu" style="text-align:center;padding:24px 0">Инвентарь пуст.</div>
   </div>
 </section>
 
@@ -185,50 +161,79 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,san
       <div class="st"><div class="l">Потрачено ⭐</div><div class="v" id="stSpent" style="color:var(--gd)">0</div></div>
     </div>
     <div class="wbx">
-      <div style="font-weight:900;margin-bottom:4px">💸 Вывод средств и подарков</div>
-      <div class="mu" style="margin-bottom:10px">Для получения вывода подайте заявку и напишите: <a class="atg" href="https://t.me/Boomupadmin" target="_blank">@Boomupadmin</a></div>
-      <button class="btn-g" id="openWithdrawBtn" style="padding:11px;font-size:14px">Подать заявку на вывод</button>
+      <div style="font-weight:900;margin-bottom:4px">💸 Вывод средств</div>
+      <div class="mu" style="margin-bottom:10px">Напишите: <a class="atg" href="https://t.me/Boomupadmin" target="_blank">@Boomupadmin</a></div>
+      <button class="btn-g" id="openWithdrawBtn" style="padding:11px;font-size:14px">Подать заявку</button>
     </div>
-    
     <div class="mu" style="margin-top:16px">Промокод (ADMIN)</div>
     <div class="prw"><input type="text" class="inp" id="promoInput" placeholder="Введите промокод"/><button class="btn-s" id="promoBtn" style="white-space:nowrap">Ввод</button></div>
     <div style="margin-top:16px;text-align:center"><button class="btn-s" id="resetBtn" style="color:var(--rd)">Сбросить прогресс</button></div>
   </div>
 </section>
-</div><nav class="bnav">
+</div>
+
+<nav class="bnav">
   <button class="nb act" data-tab="cases"><span class="i">🎁</span>Кейсы</button>
   <button class="nb" data-tab="upgrade"><span class="i">⚡</span>Апгрейд</button>
   <button class="nb" data-tab="inventory"><span class="i">🎒</span><span id="invNavText">Инвентарь (0)</span></button>
   <button class="nb" data-tab="profile"><span class="i">👤</span>Профиль</button>
 </nav>
 
-<div class="mb" id="topupModal"><div class="md"><h3>⭐ Пополнение баланса</h3><div class="mu">Выберите пакет звёзд</div><div class="tg"><button class="btn-s tpck" data-amt="100">+100 ⭐</button><button class="btn-s tpck" data-amt="250">+250 ⭐</button><button class="btn-s tpck" data-amt="500">+500 ⭐</button><button class="btn-s tpck" data-amt="1500">+1500 ⭐</button></div><button class="btn-p" id="closeTopupBtn">Закрыть</button></div></div>
+<div class="mb" id="topupModal"><div class="md"><h3>⭐ Пополнение</h3><div class="tg"><button class="btn-s tpck" data-amt="100">+100 ⭐</button><button class="btn-s tpck" data-amt="250">+250 ⭐</button><button class="btn-s tpck" data-amt="500">+500 ⭐</button><button class="btn-s tpck" data-amt="1500">+1500 ⭐</button></div><button class="btn-p" id="closeTopupBtn">Закрыть</button></div></div>
 
-<div class="mb" id="withdrawModal"><div class="md" style="text-align:left">
-  <h3 style="text-align:center">💸 Заявка на вывод</h3>
-  <div class="mu" style="text-align:center;margin-bottom:12px">Напишите админу для получения выплаты: <a class="atg" href="https://t.me/Boomupadmin" target="_blank">@Boomupadmin</a></div>
-  <button class="btn-p" id="closeWithdrawBtn">Понятно</button>
-</div></div>
+<div class="mb" id="withdrawModal"><div class="md"><h3>💸 Вывод</h3><div class="mu" style="margin-bottom:12px">Напишите: <a class="atg" href="https://t.me/Boomupadmin" target="_blank">@Boomupadmin</a></div><button class="btn-p" id="closeWithdrawBtn">Понятно</button></div></div>
 
-<div class="tst" id="toast"></div><script>
+<div class="tst" id="toast"></div>
+
+<script>
+// --- ДАННЫЕ ---
 const CASES = [
-  { id:'starter', name:'Стартовый', icon:'🐣', price:25, items:[
-    {name:'Звезды 5', ico:'⭐', price:5, w:40, rar:'common'},
-    {name:'Звезды 10', ico:'⭐', price:10, w:25, rar:'common'},
-    {name:'Звезды 15', ico:'⭐', price:15, w:20, rar:'rare'},
-    {name:'Звезды 50', ico:'🌟', price:50, w:10, rar:'rare'},
-    {name:'Звезды 80', ico:'🌟', price:80, w:3.5, rar:'epic'},
-    {name:'Звезды 110', ico:'💫', price:110, w:1.4, rar:'epic'},
+  { id:'s', name:'Стартовый', icon:'🐣', price:25, items:[
+    {name:'5', ico:'⭐', price:5, w:40, rar:'common'}, {name:'10', ico:'⭐', price:10, w:25, rar:'common'},
+    {name:'15', ico:'⭐', price:15, w:20, rar:'rare'}, {name:'50', ico:'🌟', price:50, w:10, rar:'rare'},
+    {name:'80', ico:'🌟', price:80, w:3.5, rar:'epic'}, {name:'110', ico:'💫', price:110, w:1.4, rar:'epic'},
     {name:'Лягушка', ico:'🐸', price:367, w:0.1, rar:'nft', isNFT:true}
   ]},
-  { id:'gift', name:'Подарочный', icon:'🎁', price:75, items:[
-    {name:'Звезды 15', ico:'⭐', price:15, w:40, rar:'common'},
-    {name:'Звезды 30', ico:'⭐', price:30, w:25, rar:'common'},
-    {name:'Звезды 45', ico:'⭐', price:45, w:20, rar:'rare'},
-    {name:'Звезды 150', ico:'🌟', price:150, w:10, rar:'rare'},
-    {name:'Звезды 240', ico:'🌟', price:240, w:3.5, rar:'epic'},
-    {name:'Звезды 330', ico:'💫', price:330, w:1.4, rar:'epic'},
+  { id:'g', name:'Подарочный', icon:'🎁', price:75, items:[
+    {name:'15', ico:'⭐', price:15, w:40, rar:'common'}, {name:'30', ico:'⭐', price:30, w:25, rar:'common'},
+    {name:'45', ico:'⭐', price:45, w:20, rar:'rare'}, {name:'150', ico:'🌟', price:150, w:10, rar:'rare'},
+    {name:'240', ico:'🌟', price:240, w:3.5, rar:'epic'}, {name:'330', ico:'💫', price:330, w:1.4, rar:'epic'},
     {name:'Леденец', ico:'🍭', price:367, w:0.1, rar:'nft', isNFT:true}
   ]},
-  { id:'premium', name:'Премиум', icon:'💎', price:200, items:[
-    {name:'Звезды 40', ico:'⭐', price:40, w:40, rar:'common'},
+  { id:'p', name:'Премиум', icon:'💎', price:200, items:[
+    {name:'40', ico:'⭐', price:40, w:40, rar:'common'}, {name:'80', ico:'⭐', price:80, w:25, rar:'common'},
+    {name:'120', ico:'⭐', price:120, w:20, rar:'rare'}, {name:'400', ico:'🌟', price:400, w:10, rar:'rare'},
+    {name:'640', ico:'🌟', price:640, w:3.5, rar:'epic'}, {name:'880', ico:'💫', price:880, w:1.4, rar:'epic'},
+    {name:'Меч', ico:'🔫', price:500, w:0.1, rar:'nft', isNFT:true}
+  ]},
+  { id:'r', name:'Королевский', icon:'👑', price:350, items:[
+    {name:'70', ico:'⭐', price:70, w:40, rar:'common'}, {name:'140', ico:'⭐', price:140, w:25, rar:'common'},
+    {name:'210', ico:'⭐', price:210, w:20, rar:'rare'}, {name:'700', ico:'🌟', price:700, w:10, rar:'rare'},
+    {name:'1120', ico:'🌟', price:1120, w:3.5, rar:'epic'}, {name:'1540', ico:'💫', price:1540, w:1.4, rar:'epic'},
+    {name:'Шут', ico:'🤡', price:367, w:0.1, rar:'nft', isNFT:true}
+  ]},
+  { id:'b', name:'Boom UP', icon:'🚀', price:500, items:[
+    {name:'100', ico:'⭐', price:100, w:40, rar:'common'}, {name:'200', ico:'⭐', price:200, w:25, rar:'common'},
+    {name:'300', ico:'⭐', price:300, w:20, rar:'rare'}, {name:'1000', ico:'🌟', price:1000, w:10, rar:'rare'},
+    {name:'1600', ico:'🌟', price:1600, w:3.5, rar:'epic'}, {name:'2200', ico:'💫', price:2200, w:1.4, rar:'epic'},
+    {name:'Мишка', ico:'🧸', price:1050, w:0.1, rar:'nft', isNFT:true}
+  ]}
+];
+
+let state = { balance: 0, inv: [], opened: 0, spent: 0, promoUsed: false, activeCase: 0, isSpinning: false };
+const $ = id => document.getElementById(id);
+const toast = (msg) => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2500); };
+const fmt = n => n.toLocaleString('ru-RU');
+
+function updateBalance() { $('balanceVal').textContent = fmt(state.balance); $('upgMaxShow').textContent = fmt(state.balance); $('upgRange').max = Math.max(2, state.balance); }
+
+function updateInv() {
+  $('invNavText').textContent = `Инвентарь (${state.inv.length})`;
+  $('invSummary').textContent = `Предметов: ${state.inv.length} • На сумму: ${fmt(state.inv.reduce((a,b)=>a+b.price,0))} ⭐`;
+  $('invEmpty').style.display = state.inv.length ? 'none' : 'block';
+  $('invGrid').innerHTML = state.inv.map((item, i) => `<div class="gc"><div class="e">${item.ico}</div><div class="n">${item.name}</div><div class="p">${fmt(item.price)} ⭐</div><button class="sb" onclick="sellItem(${i})">Продать</button></div>`).join('');
+}
+window.sellItem = (i) => { const item = state.inv[i]; state.balance += item.price; state.inv.splice(i, 1); updateBalance(); updateInv(); toast(`Продан ${item.name} за ${fmt(item.price)} ⭐`); };
+
+function initCases() {
+  $('casesList').innerHTML = CASES.map((c, i) => `<div class="ci ${i === state.activeCase ? 'act' : ''}" onclick="selectCase(${i})"
