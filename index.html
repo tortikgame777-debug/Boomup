@@ -104,7 +104,9 @@ body{margin:0;font-family:sans-serif;background:radial-gradient(circle at 15% -1
       <div class="gg" id="caseGiftsGrid"></div>
     </div>
   </div>
-</section><section class="tp" id="tab-upgrade">
+</section>
+
+<section class="tp" id="tab-upgrade">
   <div class="ws">
     <svg class="wsvg" viewBox="0 0 240 240">
       <defs><linearGradient id="winGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#9d6bff"/></linearGradient></defs>
@@ -151,6 +153,7 @@ body{margin:0;font-family:sans-serif;background:radial-gradient(circle at 15% -1
   </div>
 </section>
 
+<!-- ОБНОВЛЕННЫЙ ПРОФИЛЬ -->
 <section class="tp" id="tab-profile">
   <div class="card">
     <div class="pt"><div class="av" id="profAvatar" style="width:48px;height:48px;font-size:20px">B</div><div><div style="font-size:17px;font-weight:900" id="profName">Игрок</div><div class="mu" id="profTag">Гость</div></div></div>
@@ -158,11 +161,15 @@ body{margin:0;font-family:sans-serif;background:radial-gradient(circle at 15% -1
       <div class="st"><div class="l">Открыто кейсов</div><div class="v" id="stOpened">0</div></div>
       <div class="st"><div class="l">Потрачено ⭐</div><div class="v" id="stSpent" style="color:var(--gd)">0</div></div>
     </div>
+    
     <div class="wbx">
       <div style="font-weight:900;margin-bottom:4px">💸 Вывод средств</div>
-      <div class="mu" style="margin-bottom:10px">Напишите: <a class="atg" href="https://t.me/Boomupadmin" target="_blank">@Boomupadmin</a></div>
-      <button class="btn-g" id="openWithdrawBtn" style="padding:11px;font-size:14px">Подать заявку</button>
+      <div class="mu" style="margin-bottom:10px">Введите сумму и куда переводить (карта, TON или ваш @юзернейм).</div>
+      <input type="number" class="inp" id="withdrawAmount" placeholder="Сумма вывода (⭐)" style="margin-bottom:8px"/>
+      <input type="text" class="inp" id="withdrawDetails" placeholder="Реквизиты (карта / TON / @ник)" style="margin-bottom:10px"/>
+      <button class="btn-g" id="openWithdrawBtn" style="padding:11px;font-size:14px">Подать заявку на вывод</button>
     </div>
+    
     <div class="mu" style="margin-top:16px">Промокод (ADMIN)</div>
     <div class="prw"><input type="text" class="inp" id="promoInput" placeholder="Введите промокод"/><button class="btn-s" id="promoBtn" style="white-space:nowrap">Ввод</button></div>
     <div style="margin-top:16px;text-align:center"><button class="btn-s" id="resetBtn" style="color:var(--rd)">Сбросить прогресс</button></div>
@@ -179,7 +186,7 @@ body{margin:0;font-family:sans-serif;background:radial-gradient(circle at 15% -1
 
 <div class="mb" id="topupModal"><div class="md"><h3>⭐ Пополнение</h3><div class="tg"><button class="btn-s tpck" data-amt="100">+100 ⭐</button><button class="btn-s tpck" data-amt="250">+250 ⭐</button><button class="btn-s tpck" data-amt="500">+500 ⭐</button><button class="btn-s tpck" data-amt="1500">+1500 ⭐</button></div><button class="btn-p" id="closeTopupBtn">Закрыть</button></div></div>
 
-<div class="mb" id="withdrawModal"><div class="md"><h3>💸 Вывод</h3><div class="mu" style="margin-bottom:12px">Напишите: <a class="atg" href="https://t.me/Boomupadmin" target="_blank">@Boomupadmin</a></div><button class="btn-p" id="closeWithdrawBtn">Понятно</button></div></div>
+<div class="mb" id="withdrawModal"><div class="md"><h3>💸 Вывод</h3><div class="mu" style="margin-bottom:12px">Заявка отправлена админу. Ожидайте зачисления!</div><button class="btn-p" id="closeWithdrawBtn">Понятно</button></div></div>
 
 <div class="tst" id="toast"></div><script>
 // --- ДАННЫЕ ---
@@ -313,6 +320,8 @@ $('promoBtn').addEventListener('click', () => {
     state.balance += 5; state.promoUsed = true; updateBalance(); toast('Промокод активирован: +5 ⭐'); $('promoInput').value = '';
   } else { toast('Неверный промокод'); }
 });
+
+// --- ПОПОЛНЕНИЕ ---
 $('openTopupBtn').addEventListener('click', () => $('topupModal').classList.add('open'));
 $('closeTopupBtn').addEventListener('click', () => $('topupModal').classList.remove('open'));
 document.querySelectorAll('.tpck').forEach(btn => {
@@ -321,14 +330,41 @@ document.querySelectorAll('.tpck').forEach(btn => {
     $('topupModal').classList.remove('open'); toast(`Баланс пополнен на ${btn.dataset.amt} ⭐`);
   });
 });
-$('openWithdrawBtn').addEventListener('click', () => $('withdrawModal').classList.add('open'));
+
+// --- НОВАЯ ЛОГИКА ВЫВОДА С ОТПРАВКОЙ В БОТА ---
+$('openWithdrawBtn').addEventListener('click', () => {
+  const amount = parseInt($('withdrawAmount').value);
+  const details = $('withdrawDetails').value.trim();
+  
+  if (!amount || amount < 50) return toast('Минимальная сумма вывода: 50 ⭐');
+  if (amount > state.balance) return toast('Недостаточно средств на балансе!');
+  if (!details) return toast('Введите реквизиты для вывода!');
+
+  // Отправка сообщения админу через Telegram WebApp
+  const user = Telegram.WebApp.initDataUnsafe?.user;
+  const username = user?.username ? `@${user.username}` : 'Нет юзернейма';
+  const userId = user?.id || 'Неизвестно';
+  
+  const message = `💸 **Новая заявка на вывод!**\n\n👤 От: ${username} (ID: ${userId})\n💰 Сумма: ${amount} ⭐\n📝 Реквизиты: ${details}`;
+  
+  // Открываем чат с ботом (твоим админом) и подставляем текст
+  Telegram.WebApp.openTelegramLink(`https://t.me/Boomupadmin?text=${encodeURIComponent(message)}`);
+
+  // Списываем баланс и закрываем
+  state.balance -= amount;
+  updateBalance();
+  $('withdrawAmount').value = '';
+  $('withdrawDetails').value = '';
+  $('withdrawModal').classList.add('open');
+});
+
 $('closeWithdrawBtn').addEventListener('click', () => $('withdrawModal').classList.remove('open'));
+
 $('resetBtn').addEventListener('click', () => {
   if(confirm('Сбросить весь прогресс?')) { state = { balance: 0, inv: [], opened: 0, spent: 0, promoUsed: false, activeCase: 0, isSpinning: false }; updateBalance(); updateInv(); toast('Прогресс сброшен'); }
 });
 
 initCases(); initUpgrade(); updateBalance(); updateInv();
-// ФИКС: Принудительно обновляем шанс при загрузке
 setTimeout(updateUpgChance, 100);
 </script>
 </body>
