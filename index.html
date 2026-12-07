@@ -110,18 +110,46 @@
         }
 
         // Отправка суммы боту
-        function payCustom() {
-            let amount = document.getElementById('customAmount').value;
-            if (amount && amount > 0) {
-                // Отправляем данные в бота и закрываем сайт
-                tg.sendData(JSON.stringify({
-                    action: "topup",
-                    amount: parseInt(amount)
-                }));
-                // Закрываем окно (Телеграм сам закроет Mini App при sendData)
-            } else {
-                tg.showAlert("Введи сумму больше нуля!");
-            }
+        function payCustom() {let amount = document.getElementById('customAmount').value;
+if (amount && amount > 0) {
+    document.querySelector('.pay-btn').innerText = "Загрузка...";
+    
+    fetch('https://api.telegram.org/bot9029192527:AAGP3W8j9CLyzX8UPY40c8SEyVP62w5CASE/createInvoiceLink', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            title: "Пополнение баланса",
+            description: "Покупка звезд",
+            payload: "topup_" + amount,
+            currency: "XTR",
+            prices: [{ label: "Звезды", amount: parseInt(amount) }]
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.ok) {
+            tg.openInvoice(data.result, function(status) {
+                if (status === 'paid') {
+                    tg.showAlert("✅ Оплачено! Звезды зачислены.");
+                    document.querySelector('.pay-btn').innerText = "Оплатить звёздами";
+                    closeTopup();
+                } else {
+                    tg.showAlert("Оплата отменена.");
+                    document.querySelector('.pay-btn').innerText = "Оплатить звёздами";
+                }
+            });
+        } else {
+            tg.showAlert("Ошибка: " + data.description);
+        }
+    })
+    .catch(err => {
+        tg.showAlert("Ошибка сети. Попробуй еще раз.");
+        document.querySelector('.pay-btn').innerText = "Оплатить звёздами";
+    });
+} else {
+    tg.showAlert("Введи сумму больше нуля!");
+}
+            
         }
     </script>
 </body>
