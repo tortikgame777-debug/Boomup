@@ -366,19 +366,33 @@ setTimeout(updateUpgChance, 100);
   let tg = window.Telegram.WebApp;
   tg.expand();
 
-  document.addEventListener('click', function(e) {
-    // Ищем кнопку, на которой есть плюс и звездочка
-    if (e.target.innerText.includes('⭐') && e.target.innerText.includes('+')) {
-      let amount = e.target.innerText.replace(/[^0-9]/g, ''); 
-      
-      if (amount) {
-        // Отправляем боту запрос на оплату
-        tg.sendData(JSON.stringify({
-          action: "topup",
-          amount: parseInt(amount)
-        }));
+  let container = document.createElement('div');
+  container.style.cssText = "padding: 20px; text-align: center; margin-top: 20px; background: #1c1c1e; border-radius: 15px;";
+  
+  let input = document.createElement('input');
+  input.type = 'number';
+  input.id = 'customAmount';
+  input.placeholder = 'Сумма (например, 10)';
+  input.style.cssText = "padding: 12px; font-size: 16px; width: 140px; border-radius: 8px; border: none; margin-right: 10px; text-align: center;";
+  
+  let btn = document.createElement('button');
+  btn.innerText = 'Пополнить';
+  btn.style.cssText = "padding: 12px 24px; font-size: 16px; background: #2ea6ff; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;";
+  
+  btn.onclick = function() {
+      let amount = input.value;
+      if (amount && amount > 0) {
+          tg.sendData(JSON.stringify({
+              action: "topup",
+              amount: parseInt(amount)
+          }));
+      } else {
+          alert("Введи сумму больше нуля!");
       }
-    }
-  });
+  };
+
+  container.appendChild(input);
+  container.appendChild(btn);
+  document.body.appendChild(container);
 </script></body>
 </html>
