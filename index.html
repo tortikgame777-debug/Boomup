@@ -361,5 +361,24 @@ $('resetBtn').addEventListener('click', () => {
 initCases(); initUpgrade(); updateBalance(); updateInv();
 setTimeout(updateUpgChance, 100);
 </script>
-</body>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+  let tg = window.Telegram.WebApp;
+  tg.expand();
+
+  document.addEventListener('click', function(e) {
+    // Ищем кнопку, на которой есть плюс и звездочка
+    if (e.target.innerText.includes('⭐') && e.target.innerText.includes('+')) {
+      let amount = e.target.innerText.replace(/[^0-9]/g, ''); 
+      
+      if (amount) {
+        // Отправляем боту запрос на оплату
+        tg.sendData(JSON.stringify({
+          action: "topup",
+          amount: parseInt(amount)
+        }));
+      }
+    }
+  });
+</script></body>
 </html>
