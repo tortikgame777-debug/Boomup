@@ -83,8 +83,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,san
 .tg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 .tst{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-20px);background:#171e42;border:1px solid var(--cy);color:#fff;padding:10px 16px;border-radius:13px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:all .25s;z-index:200;max-width:92vw;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.45)}.tst.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
-</head><body>
-<div class="app">
+</head><body><div class="app">
 <header class="hd">
   <div style="display:flex;align-items:center;gap:8px">
     <div class="brand">Boom <span>UP</span></div>
@@ -95,7 +94,9 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,san
     <button class="btn-top" id="openTopupBtn">+ Пополнить</button>
     <div class="av" id="avatarCircle">B</div>
   </div>
-</header><section class="tp act" id="tab-cases">
+</header>
+
+<section class="tp act" id="tab-cases">
   <div class="card">
     <div class="ch"><div class="ct">🎁 Выбери кейс</div><div class="mu" id="casesCountText">5 кейсов</div></div>
     <div class="cs" id="casesList"></div>
@@ -189,16 +190,12 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,san
       <button class="btn-g" id="openWithdrawBtn" style="padding:11px;font-size:14px">Подать заявку на вывод</button>
     </div>
     
-    <!-- Кнопка ежедневного бонуса УДАЛЕНА отсюда -->
-    
     <div class="mu" style="margin-top:16px">Промокод (ADMIN)</div>
     <div class="prw"><input type="text" class="inp" id="promoInput" placeholder="Введите промокод"/><button class="btn-s" id="promoBtn" style="white-space:nowrap">Ввод</button></div>
     <div style="margin-top:16px;text-align:center"><button class="btn-s" id="resetBtn" style="color:var(--rd)">Сбросить прогресс</button></div>
   </div>
 </section>
-</div>
-
-<nav class="bnav">
+</div><nav class="bnav">
   <button class="nb act" data-tab="cases"><span class="i">🎁</span>Кейсы</button>
   <button class="nb" data-tab="upgrade"><span class="i">⚡</span>Апгрейд</button>
   <button class="nb" data-tab="inventory"><span class="i">🎒</span><span id="invNavText">Инвентарь (0)</span></button>
@@ -214,7 +211,6 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,san
 </div></div>
 
 <div class="tst" id="toast"></div><script>
-// --- ДАННЫЕ КЕЙСОВ (С реальными NFT подарками) ---
 const CASES = [
   { id:'starter', name:'Стартовый', icon:'🐣', price:25, items:[
     {name:'Звезды 5', ico:'⭐', price:5, w:40, rar:'common'},
@@ -236,8 +232,3 @@ const CASES = [
   ]},
   { id:'premium', name:'Премиум', icon:'💎', price:200, items:[
     {name:'Звезды 40', ico:'⭐', price:40, w:40, rar:'common'},
-    {name:'Звезды 80', ico:'⭐', price:80, w:25, rar:'common'},
-    {name:'Звезды 120', ico:'⭐', price:120, w:20, rar:'rare'},
-    {name:'Звезды 400', ico:'🌟', price:400, w:10, rar:'rare'},
-    {name:'Звезды 640', ico:'🌟', price:640, w:3.5, rar:'epic'},
-    {name:'Звезды 880', ico:'💫', price:880
