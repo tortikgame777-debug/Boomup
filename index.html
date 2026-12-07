@@ -7,33 +7,12 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{
-  --bg:#060813;
-  --card:rgba(16,20,42,.86);
-  --card2:rgba(24,30,62,.85);
-  --bd:rgba(124,106,255,.22);
-  --tx:#f5f7ff;
-  --mu:#8f99c4;
-  --ac:#6c4cff;
-  --ac2:#9d6bff;
-  --cy:#00e5ff;
-  --gd:#ffd24c;
-  --gr:#26e68a;
-  --rd:#ff4d6d;
+  --bg:#060813; --card:rgba(16,20,42,.86); --card2:rgba(24,30,62,.85);
+  --bd:rgba(124,106,255,.22); --tx:#f5f7ff; --mu:#8f99c4;
+  --ac:#6c4cff; --ac2:#9d6bff; --cy:#00e5ff; --gd:#ffd24c; --gr:#26e68a; --rd:#ff4d6d;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{
-  margin:0;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  background:
-    radial-gradient(circle at 15% -10%, rgba(108,76,255,.32), transparent 45%),
-    radial-gradient(circle at 85% 10%, rgba(0,229,255,.18), transparent 40%),
-    radial-gradient(circle at 50% 100%, rgba(255,210,76,.08), transparent 50%),
-    var(--bg);
-  color:var(--tx);
-  padding-bottom:92px;
-  min-height:100vh;
-  user-select:none;
-}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 15% -10%, rgba(108,76,255,.32), transparent 45%),radial-gradient(circle at 85% 10%, rgba(0,229,255,.18), transparent 40%),radial-gradient(circle at 50% 100%, rgba(255,210,76,.08), transparent 50%),var(--bg);color:var(--tx);padding-bottom:92px;min-height:100vh;user-select:none;}
 .app{max-width:520px;margin:0 auto;padding:12px}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px 14px}
 .brand{display:flex;align-items:center;gap:6px;font-weight:900;font-size:20px;letter-spacing:-.3px;text-shadow:0 0 18px rgba(157,107,255,.45)}
@@ -64,7 +43,7 @@ body{
 .rt{display:flex;align-items:center;gap:8px;will-change:transform}
 .rs{width:84px;height:86px;flex-shrink:0;border-radius:14px;background:rgba(23,29,58,.95);border:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;text-align:center}
 .rs .e{font-size:28px;line-height:1.1}.rs .n{font-size:10px;color:var(--mu);margin-top:4px;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rs .p{font-size:11px;font-weight:900;color:var(--gd)}
-.rar-common{border-bottom:3px solid #7f8fa6}.rar-rare{border-bottom:3px solid #00a8ff}.rar-epic{border-bottom:3px solid #9c88ff}.rar-legendary{border-bottom:3px solid #ffd24c;box-shadow:inset 0 -10px 18px rgba(255,210,76,.12)}
+.rar-common{border-bottom:3px solid #7f8fa6}.rar-rare{border-bottom:3px solid #00a8ff}.rar-epic{border-bottom:3px solid #9c88ff}.rar-legendary{border-bottom:3px solid #ffd24c;box-shadow:inset 0 -10px 18px rgba(255,210,76,.12)}.rar-nft{border-bottom:3px solid #ff4d6d;box-shadow:inset 0 -10px 18px rgba(255,77,109,.2)}
 .gg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .gc{background:var(--card2);border:1px solid var(--bd);border-radius:14px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
 .gc .e{font-size:27px}.gc .n{font-size:11px;font-weight:700;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gc .p{font-size:12px;font-weight:900;color:var(--gd)}
@@ -112,12 +91,11 @@ body{
     <div class="pill"><span class="dot"></span><span id="onlineCount">148</span></div>
   </div>
   <div class="hr">
-    <div class="pill">⭐ <span id="balanceVal">250</span></div>
+    <div class="pill">⭐ <span id="balanceVal">0</span></div>
     <button class="btn-top" id="openTopupBtn">+ Пополнить</button>
     <div class="av" id="avatarCircle">B</div>
   </div>
 </header>
-
 <section class="tp act" id="tab-cases">
   <div class="card">
     <div class="ch"><div class="ct">🎁 Выбери кейс</div><div class="mu" id="casesCountText">5 кейсов</div></div>
@@ -176,7 +154,7 @@ body{
   <div class="card">
     <div class="seg"><button class="segb act" id="upgModeStars">⭐ Балансом</button><button class="segb" id="upgModeGift">🎁 Подарком</button></div>
     <div id="upgStarsBox">
-      <div style="display:flex;justify-content:space-between;align-items:center"><span class="mu">Сумма баланса:</span><span style="font-weight:900"><span id="upgStakeShow">20</span> ⭐ <span class="mu">(макс. <span id="upgMaxShow">250</span>)</span></span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="mu">Сумма баланса:</span><span style="font-weight:900"><span id="upgStakeShow">20</span> ⭐ <span class="mu">(макс. <span id="upgMaxShow">0</span>)</span></span></div>
       <input type="range" class="rng" id="upgRange" min="2" max="250" value="20"/>
       <input type="number" class="inp" id="upgStake" value="20" min="2"/>
       <div class="qr"><button class="chip" data-act="min">Min</button><button class="chip" data-act="half">1/2</button><button class="chip" data-act="x2">2x</button><button class="chip" data-act="max">Max</button></div>
@@ -212,7 +190,7 @@ body{
       <button class="btn-g" id="openWithdrawBtn" style="padding:11px;font-size:14px">Подать заявку на вывод</button>
     </div>
     <button class="btn-p" id="bonusBtn" style="margin-bottom:12px">🎁 Ежедневный бонус (+100 ⭐)</button>
-    <div class="mu">Промокод (BOOM или START)</div>
+    <div class="mu">Промокод (ADMIN)</div>
     <div class="prw"><input type="text" class="inp" id="promoInput" placeholder="Введите промокод"/><button class="btn-s" id="promoBtn" style="white-space:nowrap">Ввод</button></div>
     <div style="margin-top:16px;text-align:center"><button class="btn-s" id="resetBtn" style="color:var(--rd)">Сбросить прогресс</button></div>
   </div>
@@ -230,465 +208,274 @@ body{
 
 <div class="mb" id="withdrawModal"><div class="md" style="text-align:left">
   <h3 style="text-align:center">💸 Заявка на вывод</h3>
-  <div class="mu" style="text-align:center;margin-bottom:12px">Админ для вывода: <span style="color:var(--gd);font-weight:900">@Boomupadmin</span></div>
-  <div class="mu" style="margin-bottom:4px">Что вывести?</div>
-  <select class="sel" id="wdTypeSelect" style="margin-bottom:10px"><option value="stars">Звёзды с баланса</option><option value="gift">Подарок из инвентаря</option></select>
-  <div id="wdStarsWrap" style="margin-bottom:10px"><div class="mu" style="margin-bottom:4px">Сумма звёзд (мин. 50 ⭐)</div><input type="number" class="inp" id="wdAmountInput" value="100" min="50"/></div>
-  <div id="wdGiftWrap" style="display:none;margin-bottom:10px"><div class="mu" style="margin-bottom:4px">Выберите подарок</div><select class="sel" id="wdGiftSelect"></select></div>
-  <div class="mu" style="margin-bottom:4px">Ваш Telegram @username</div>
-  <input type="text" class="inp" id="wdNickInput" placeholder="@ваш_ник" style="margin-bottom:12px"/>
-  <button class="btn-g" id="wdSubmitBtn" style="margin-bottom:8px"><span>Отправить заявку @Boomupadmin</span></button>
-  <button class="btn-s" id="closeWithdrawBtn" style="width:100%">Отмена</button>
+  <div class="mu" style="text-align:center;margin-bottom:12px">Напишите админу для получения выплаты: <a class="atg" href="https://t.me/Boomupadmin" target="_blank">@Boomupadmin</a></div>
+  <button class="btn-p" id="closeWithdrawBtn">Понятно</button>
 </div></div>
 
-<div class="mb" id="resultModal"><div class="md"><div id="resEmoji" style="font-size:52px;margin-bottom:6px">🎁</div><h3 id="resTitle">Вы выиграли!</h3><div class="mu" id="resSub" style="margin-bottom:14px">Добавлено в инвентарь</div><div style="display:flex;gap:8px"><button class="btn-s" id="resSellBtn" style="flex:1">Продать</button><button class="btn-p" id="resKeepBtn" style="flex:1;padding:10px">Оставить</button></div></div></div>
 <div class="tst" id="toast"></div><script>
-(function(){
-const DB_KEY="boomup_v4",ADMIN="Boomupadmin",UPGRADE_RTP=0.96,CIRC=2*Math.PI*88;
-const GIFTS=[
-  {key:"lollipop",name:"Леденец",emoji:"🍭",rarity:"common",price:15},
-  {key:"flower",name:"Букет",emoji:"💐",rarity:"common",price:22},
-  {key:"bear",name:"Мишка",emoji:"🧸",rarity:"common",price:35},
-  {key:"cake",name:"Тортик",emoji:"🎂",rarity:"common",price:50},
-  {key:"rocket",name:"Ракета",emoji:"🚀",rarity:"rare",price:80},
-  {key:"champagne",name:"Шампанское",emoji:"🍾",rarity:"rare",price:110},
-  {key:"trophy",name:"Кубок",emoji:"🏆",rarity:"rare",price:160},
-  {key:"ring",name:"Кольцо",emoji:"💍",rarity:"epic",price:260},
-  {key:"gem",name:"Кристалл",emoji:"💎",rarity:"epic",price:420},
-  {key:"crown",name:"Корона",emoji:"👑",rarity:"epic",price:680},
-  {key:"watch",name:"Часы",emoji:"⌚",rarity:"legendary",price:1100},
-  {key:"dragon",name:"Дракон",emoji:"🐉",rarity:"legendary",price:1850},
-  {key:"planet",name:"Сатурн",emoji:"🪐",rarity:"legendary",price:3200}
+// --- ДАННЫЕ КЕЙСОВ ---
+// Шансы (w) подобраны так, чтобы кейсы были интересными
+const CASES = [
+  { id:'starter', name:'Стартовый', icon:'🐣', price:25, items:[
+    {name:'Звезды 5', ico:'⭐', price:5, w:40, rar:'common'},
+    {name:'Звезды 10', ico:'⭐', price:10, w:25, rar:'common'},
+    {name:'Звезды 15', ico:'⭐', price:15, w:20, rar:'rare'},
+    {name:'Звезды 50', ico:'🌟', price:50, w:10, rar:'rare'},
+    {name:'Звезды 80', ico:'🌟', price:80, w:3.5, rar:'epic'},
+    {name:'Звезды 110', ico:'💫', price:110, w:1.4, rar:'epic'},
+    {name:'NFT Подарок', ico:'🎨', price:350, w:0.1, rar:'nft', isNFT:true}
+  ]},
+  { id:'gift', name:'Подарочный', icon:'🎁', price:75, items:[
+    {name:'Звезды 15', ico:'⭐', price:15, w:40, rar:'common'},
+    {name:'Звезды 30', ico:'⭐', price:30, w:25, rar:'common'},
+    {name:'Звезды 45', ico:'⭐', price:45, w:20, rar:'rare'},
+    {name:'Звезды 150', ico:'🌟', price:150, w:10, rar:'rare'},
+    {name:'Звезды 240', ico:'🌟', price:240, w:3.5, rar:'epic'},
+    {name:'Звезды 330', ico:'💫', price:330, w:1.4, rar:'epic'},
+    {name:'NFT Подарок', ico:'🎨', price:1050, w:0.1, rar:'nft', isNFT:true}
+  ]},
+  { id:'premium', name:'Премиум', icon:'💎', price:200, items:[
+    {name:'Звезды 40', ico:'⭐', price:40, w:40, rar:'common'},
+    {name:'Звезды 80', ico:'⭐', price:80, w:25, rar:'common'},
+    {name:'Звезды 120', ico:'⭐', price:120, w:20, rar:'rare'},
+    {name:'Звезды 400', ico:'🌟', price:400, w:10, rar:'rare'},
+    {name:'Звезды 640', ico:'🌟', price:640, w:3.5, rar:'epic'},
+    {name:'Звезды 880', ico:'💫', price:880, w:1.4, rar:'epic'},
+    {name:'NFT Подарок', ico:'🎨', price:2800, w:0.1, rar:'nft', isNFT:true}
+  ]},
+  { id:'royal', name:'Королевский', icon:'👑', price:350, items:[
+    {name:'Звезды 70', ico:'⭐', price:70, w:40, rar:'common'},
+    {name:'Звезды 140', ico:'⭐', price:140, w:25, rar:'common'},
+    {name:'Звезды 210', ico:'⭐', price:210, w:20, rar:'rare'},
+    {name:'Звезды 700', ico:'🌟', price:700, w:10, rar:'rare'},
+    {name:'Звезды 1120', ico:'🌟', price:1120, w:3.5, rar:'epic'},
+    {name:'Звезды 1540', ico:'💫', price:1540, w:1.4, rar:'epic'},
+    {name:'NFT Подарок', ico:'🎨', price:4900, w:0.1, rar:'nft', isNFT:true}
+  ]},
+  { id:'boomup', name:'Boom UP', icon:'🚀', price:500, items:[
+    {name:'Звезды 100', ico:'⭐', price:100, w:40, rar:'common'},
+    {name:'Звезды 200', ico:'⭐', price:200, w:25, rar:'common'},
+    {name:'Звезды 300', ico:'⭐', price:300, w:20, rar:'rare'},
+    {name:'Звезды 1000', ico:'🌟', price:1000, w:10, rar:'rare'},
+    {name:'Звезды 1600', ico:'🌟', price:1600, w:3.5, rar:'epic'},
+    {name:'Звезды 2200', ico:'💫', price:2200, w:1.4, rar:'epic'},
+    {name:'NFT Подарок', ico:'🎨', price:7000, w:0.1, rar:'nft', isNFT:true}
+  ]}
 ];
-const CASES=[
-  {id:"starter",name:"Стартовый",emoji:"🐣",price:25,items:[{key:"lollipop",w:40},{key:"flower",w:30},{key:"bear",w:18},{key:"cake",w:9},{key:"rocket",w:3}]},
-  {id:"gift",name:"Подарочный",emoji:"🎁",price:75,items:[{key:"bear",w:32},{key:"cake",w:28},{key:"rocket",w:22},{key:"champagne",w:12},{key:"trophy",w:5},{key:"ring",w:1}]},
-  {id:"premium",name:"Премиум",emoji:"💎",price:200,items:[{key:"rocket",w:30},{key:"champagne",w:28},{key:"trophy",w:22},{key:"ring",w:13},{key:"gem",w:6},{key:"crown",w:1}]},
-  {id:"royal",name:"Королевский",emoji:"👑",price:500,items:[{key:"trophy",w:28},{key:"ring",w:30},{key:"gem",w:24},{key:"crown",w:13},{key:"watch",w:4},{key:"dragon",w:1}]},
-  {id:"cosmic",name:"Космический",emoji:"🚀",price:1000,items:[{key:"gem",w:30},{key:"crown",w:30},{key:"watch",w:22},{key:"dragon",w:12},{key:"planet",w:6}]}
-];
-const PROMOS={BOOM:150,START:100};
 
-const $=id=>document.getElementById(id);
-const giftMap=Object.fromEntries(GIFTS.map(g=>[g.key,g]));
-const tg=window.Telegram&&window.Telegram.WebApp;
-if(tg){try{tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor("#060813");tg.setBackgroundColor&&tg.setBackgroundColor("#060813");}catch(e){}}
+// --- СОСТОЯНИЕ ---
+let state = { balance: 0, inv: [], opened: 0, spent: 0, promoUsed: false, activeCase: 0, isSpinning: false };
 
-function defState(){
-  return {balance:250,inv:[],opened:0,spent:0,lastBonus:0,promos:{},activeCase:CASES[0].id};
-}
-function loadState(){
-  try{
-    const raw=localStorage.getItem(DB_KEY);
-    if(!raw)return defState();
-    return Object.assign(defState(),JSON.parse(raw));
-  }catch(e){return defState();}
-}
-let S=loadState();
-let busy=false,upgMode="stars",upgMult=1.5,upgDuration=2000,wheelDeg=0,lastDropIdx=-1;
+const $ = id => document.getElementById(id);
+const toast = (msg) => {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+};
+const fmt = n => n.toLocaleString('ru-RU');
 
-function save(){try{localStorage.setItem(DB_KEY,JSON.stringify(S));}catch(e){}}
-let toastTimer=null;
-function toast(msg){
-  const el=$("toast");
-  el.textContent=msg;
-  el.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>el.classList.remove("show"),2400);
-}
-function activeCaseObj(){return CASES.find(c=>c.id===S.activeCase)||CASES[0];}
-function pickWeighted(items){
-  const total=items.reduce((a,b)=>a+b.w,0);
-  let r=Math.random()*total;
-  for(const it of items){r-=it.w;if(r<=0)return giftMap[it.key];}
-  return giftMap[items[0].key];
+function updateBalance() {
+  $('balanceVal').textContent = fmt(state.balance);
+  $('upgMaxShow').textContent = fmt(state.balance);
+  $('upgRange').max = Math.max(2, state.balance);
 }
 
-function renderTop(){
-  $("balanceVal").textContent=S.balance;
-  $("invNavText").textContent="Инвентарь ("+S.inv.length+")";
-  $("stOpened").textContent=S.opened;
-  $("stSpent").textContent=S.spent;
-  const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
-  const name=u?((u.first_name||"")+" "+(u.last_name||"")).trim()||"Игрок":"Игрок";
-  const tag=u&&u.username?"@"+u.username:"Telegram Mini App";
-  const ch=(name[0]||"B").toUpperCase();
-  $("profName").textContent=name;
-  $("profTag").textContent=tag;
-  $("avatarCircle").textContent=ch;
-  $("profAvatar").textContent=ch;
-  if(u&&u.username&&!$("wdNickInput").value)$("wdNickInput").value="@"+u.username;
+function updateInv() {
+  $('invNavText').textContent = `Инвентарь (${state.inv.length})`;
+  $('invSummary').textContent = `Предметов: ${state.inv.length} • На сумму: ${fmt(state.inv.reduce((a,b)=>a+b.price,0))} ⭐`;
+  $('invEmpty').style.display = state.inv.length ? 'none' : 'block';
+  $('invGrid').innerHTML = state.inv.map((item, i) => `
+    <div class="gc">
+      <div class="e">${item.ico}</div>
+      <div class="n">${item.name}</div>
+      <div class="p">${fmt(item.price)} ⭐</div>
+      <button class="sb" onclick="sellItem(${i})">Продать</button>
+    </div>
+  `).join('');
 }
 
-function renderCases(){
-  $("casesCountText").textContent=CASES.length+" кейсов";
-  $("casesList").innerHTML=CASES.map(c=>`
-    <div class="ci ${c.id===S.activeCase?"act":""}" data-cid="${c.id}">
-      <div class="ce">${c.emoji}</div>
-      <div class="cn">${c.name}</div>
-      <div class="cp">${c.price} ⭐</div>
-    </div>`).join("");
-  document.querySelectorAll(".ci").forEach(el=>el.onclick=()=>{
-    if(busy)return;
-    S.activeCase=el.dataset.cid;
-    save();renderCases();
-  });
-  const c=activeCaseObj();
-  $("activeCaseTitle").textContent=c.emoji+" "+c.name;
-  $("activeCasePrice").textContent=c.price;
-  $("spinBtn").textContent="Открыть за "+c.price+" ⭐";
-  $("caseGiftsGrid").innerHTML=c.items.map(it=>{
-    const g=giftMap[it.key];
-    return `<div class="gc rar-${g.rarity}"><div class="e">${g.emoji}</div><div class="n">${g.name}</div><div class="p">${g.price} ⭐</div></div>`;
-  }).join("");
-  fillIdleRoulette(c);
-}
-
-function slotHtml(g){
-  return `<div class="rs rar-${g.rarity}"><div class="e">${g.emoji}</div><div class="n">${g.name}</div><div class="p">${g.price} ⭐</div></div>`;
-}
-function fillIdleRoulette(c){
-  const tr=$("rouletteTrack");
-  tr.style.transition="none";
-  tr.style.transform="translateX(0px)";
-  let html="";
-  for(let i=0;i<14;i++)html+=slotHtml(pickWeighted(c.items));
-  tr.innerHTML=html;
-}
-
-$("spinBtn").onclick=function(){
-  if(busy)return;
-  const c=activeCaseObj();
-  if(S.balance<c.price){toast("Недостаточно ⭐! Пополни баланс.");$("topupModal").classList.add("open");return;}
-  busy=true;
-  $("spinBtn").disabled=true;
-  S.balance-=c.price;S.opened+=1;S.spent+=c.price;
-  save();renderTop();
-  const winGift=pickWeighted(c.items);
-  const winIdx=38,totalSlots=48;
-  let html="";
-  for(let i=0;i<totalSlots;i++){
-    html+=slotHtml(i===winIdx?winGift:pickWeighted(c.items));
-  }
-  const tr=$("rouletteTrack"),vp=$("rouletteViewport");
-  tr.style.transition="none";
-  tr.style.transform="translateX(0px)";
-  tr.innerHTML=html;
-  void tr.offsetWidth;
-  const jitter=(Math.random()-0.5)*46;
-  const targetX=-(winIdx*92+42+jitter-vp.clientWidth/2);
-  tr.style.transition="transform 3.4s cubic-bezier(.12,.85,.18,1)";
-  tr.style.transform=`translateX(${targetX}px)`;
-  setTimeout(()=>{
-    S.inv.push({id:Date.now()+Math.random(),key:winGift.key});
-    lastDropIdx=S.inv.length-1;
-    save();renderAll();
-    $("resEmoji").textContent=winGift.emoji;
-    $("resTitle").textContent="Выпал: "+winGift.name+"!";
-    $("resSub").textContent="Стоимость: "+winGift.price+" ⭐ • Добавлено в инвентарь";
-    $("resSellBtn").textContent="Продать (+"+winGift.price+" ⭐)";
-    $("resSellBtn").style.display="block";
-    $("resultModal").classList.add("open");
-    busy=false;$("spinBtn").disabled=false;
-  },3500);
-};function clamp(v,min,max){return Math.max(min,Math.min(max,v));}
-function calcChance(stake,target){
-  if(stake<=0||target<=stake)return 0;
-  return clamp((stake/target)*UPGRADE_RTP*100,1,88);
-}
-
-function getUpgData(){
-  if(upgMode==="stars"){
-    const maxB=Math.max(2,S.balance);
-    let stake=parseInt($("upgStake").value,10)||2;
-    stake=clamp(stake,2,maxB);
-    const target=Math.round(stake*upgMult);
-    const chance=S.balance>=2?calcChance(stake,target):0;
-    return {ok:S.balance>=stake&&stake>=2,stake,target,chance,leftIco:"⭐",leftMain:stake+" ⭐",leftSub:"Ваша ставка",rightIco:"⏫",rightMain:target+" ⭐",rightSub:"Цель ("+upgMult+"x)"};
-  }
-  const srcIdx=parseInt($("upgSrcSelect").value,10);
-  const srcItem=S.inv[srcIdx];
-  if(!srcItem)return {ok:false,chance:0,leftIco:"🎁",leftMain:"Нет предмета",leftSub:"Откройте кейс",rightIco:"⏫",rightMain:"—",rightSub:"Нет цели"};
-  const srcG=giftMap[srcItem.key];
-  const dstKey=$("upgDstSelect").value;
-  const dstG=giftMap[dstKey];
-  if(!dstG||dstG.price<=srcG.price)return {ok:false,chance:0,leftIco:srcG.emoji,leftMain:srcG.name,leftSub:srcG.price+" ⭐",rightIco:"👑",rightMain:"Максимум",rightSub:"Нет подарка дороже"};
-  const chance=calcChance(srcG.price,dstG.price);
-  return {ok:true,srcIdx,srcG,dstG,chance,leftIco:srcG.emoji,leftMain:srcG.name,leftSub:srcG.price+" ⭐",rightIco:dstG.emoji,rightMain:dstG.name,rightSub:dstG.price+" ⭐"};
-}
-
-function renderUpgradeSelects(){
-  const srcSel=$("upgSrcSelect"),dstSel=$("upgDstSelect");
-  const prevSrc=srcSel.value;
-  if(!S.inv.length){
-    srcSel.innerHTML=`<option value="-1">Инвентарь пуст</option>`;
-    dstSel.innerHTML=`<option value="">Нет доступных целей</option>`;
-    return;
-  }
-  srcSel.innerHTML=S.inv.map((it,i)=>{
-    const g=giftMap[it.key];
-    return `<option value="${i}">${g.emoji} ${g.name} (${g.price} ⭐)</option>`;
-  }).join("");
-  if(prevSrc&&S.inv[prevSrc])srcSel.value=prevSrc;
-  const curSrc=giftMap[S.inv[parseInt(srcSel.value,10)||0].key];
-  const targets=GIFTS.filter(g=>g.price>curSrc.price);
-  if(!targets.length){
-    dstSel.innerHTML=`<option value="">Это самый дорогой подарок</option>`;
-  }else{
-    const prevDst=dstSel.value;
-    dstSel.innerHTML=targets.map(g=>`<option value="${g.key}">${g.emoji} ${g.name} (${g.price} ⭐)</option>`).join("");
-    if(targets.some(g=>g.key===prevDst))dstSel.value=prevDst;
-  }
-}
-
-function renderUpgrade(){
-  const maxB=Math.max(2,S.balance);
-  $("upgMaxShow").textContent=S.balance;
-  $("upgRange").max=maxB;
-  let val=clamp(parseInt($("upgStake").value,10)||2,2,maxB);
-  $("upgStake").value=val;
-  $("upgRange").value=val;
-  $("upgStakeShow").textContent=val;
-
-  const d=getUpgData();
-  const chText=d.chance.toFixed(1)+"%";
-  $("wheelPctText").textContent=chText;
-  $("wheelSubText").textContent=d.ok?(upgDuration===1000?"быстрый 1с":"обычный 2с"):"недоступно";
-  const dash=(d.chance/100)*CIRC;
-  $("wheelWinArc").setAttribute("stroke-dasharray",`${dash.toFixed(2)} ${CIRC.toFixed(2)}`);
-
-  $("leftCardIco").textContent=d.leftIco;
-  $("leftCardMain").textContent=d.leftMain;
-  $("leftCardSub").textContent=d.leftSub;
-  $("rightCardIco").textContent=d.rightIco;
-  $("rightCardMain").textContent=d.rightMain;
-  $("rightCardSub").textContent=d.rightSub;
-
-  $("upgBtnSub").textContent=d.ok?`шанс ${chText} • ${upgDuration/1000} сек`:"выберите доступную ставку";
-  $("upgRunBtn").disabled=!d.ok||busy;
-}
-
-$("upgSpeedNormal").onclick=$("upgSpeedFast").onclick=function(){
-  if(busy)return;
-  upgDuration=parseInt(this.dataset.speed,10);
-  $("upgSpeedNormal").classList.toggle("act",upgDuration===2000);
-  $("upgSpeedFast").classList.toggle("act",upgDuration===1000);
-  renderUpgrade();
+window.sellItem = (i) => {
+  const item = state.inv[i];
+  state.balance += item.price;
+  state.inv.splice(i, 1);
+  updateBalance(); updateInv(); toast(`Продан ${item.name} за ${fmt(item.price)} ⭐`);
 };
 
-$("upgModeStars").onclick=function(){
-  if(busy)return;
-  upgMode="stars";
-  this.classList.add("act");$("upgModeGift").classList.remove("act");
-  $("upgStarsBox").style.display="block";$("upgGiftBox").style.display="none";
-  renderUpgrade();
+// --- КЕЙСЫ ---
+function initCases() {
+  $('casesList').innerHTML = CASES.map((c, i) => `
+    <div class="ci ${i === state.activeCase ? 'act' : ''}" onclick="selectCase(${i})">
+      <div class="ce">${c.icon}</div><div class="cn">${c.name}</div><div class="cp">${fmt(c.price)} ⭐</div>
+    </div>
+  `).join('');
+  renderCaseGrid();
+}
+
+window.selectCase = (i) => {
+  if(state.isSpinning) return;
+  state.activeCase = i; const c = CASES[i];
+  $('activeCaseTitle').textContent = `${c.icon} ${c.name}`;
+  $('activeCasePrice').textContent = c.price;
+  $('spinBtn').textContent = `Открыть за ${fmt(c.price)} ⭐`;
+  initCases();
 };
-$("upgModeGift").onclick=function(){
-  if(busy)return;
-  upgMode="gift";
-  this.classList.add("act");$("upgModeStars").classList.remove("act");
-  $("upgStarsBox").style.display="none";$("upgGiftBox").style.display="block";
-  renderUpgradeSelects();renderUpgrade();
-};
 
-$("upgRange").oninput=function(){$("upgStake").value=this.value;renderUpgrade();};
-$("upgStake").oninput=function(){renderUpgrade();};
-$("upgSrcSelect").onchange=function(){renderUpgradeSelects();renderUpgrade();};
-$("upgDstSelect").onchange=renderUpgrade;
+function renderCaseGrid() {
+  const c = CASES[state.activeCase];
+  $('caseGiftsGrid').innerHTML = c.items.map(item => `
+    <div class="gc"><div class="e">${item.ico}</div><div class="n">${item.name}</div><div class="p">${fmt(item.price)} ⭐</div></div>
+  `).join('');
+}
 
-document.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{
-  if(busy)return;
-  const maxB=Math.max(2,S.balance),cur=parseInt($("upgStake").value,10)||2;
-  let next=cur;
-  if(b.dataset.act==="min")next=2;
-  if(b.dataset.act==="half")next=Math.max(2,Math.floor(cur/2));
-  if(b.dataset.act==="x2")next=Math.min(maxB,cur*2);
-  if(b.dataset.act==="max")next=maxB;
-  $("upgStake").value=next;
-  renderUpgrade();
-});
-document.querySelectorAll("#upgMultRow .chip").forEach(b=>b.onclick=()=>{
-  if(busy)return;
-  document.querySelectorAll("#upgMultRow .chip").forEach(x=>x.classList.remove("act"));
-  b.classList.add("act");
-  upgMult=parseFloat(b.dataset.mult);
-  renderUpgrade();
-});
+// --- РУЛЕТКА ---
+function spin() {
+  if (state.isSpinning) return;
+  const c = CASES[state.activeCase];
+  if (state.balance < c.price) { toast('Недостаточно звёзд!'); return; }
+  
+  state.isSpinning = true; state.balance -= c.price; state.spent += c.price; state.opened++;
+  updateBalance();
+  $('stOpened').textContent = state.opened;
+  $('stSpent').textContent = fmt(state.spent);
+  $('spinBtn').disabled = true;
 
-$("upgRunBtn").onclick=function(){
-  if(busy)return;
-  const d=getUpgData();
-  if(!d.ok)return;
-  busy=true;$("upgRunBtn").disabled=true;
+  const totalW = c.items.reduce((a,b)=>a+b.w, 0);
+  let rand = Math.random() * totalW;
+  let winItem = c.items[0];
+  for(let item of c.items) { if(rand < item.w) { winItem = item; break; } rand -= item.w; }
 
-  if(upgMode==="stars"){S.balance-=d.stake;S.spent+=d.stake;}
-  else{S.inv.splice(d.srcIdx,1);}
-  save();renderTop();
+  const track = $('rouletteTrack');
+  const itemW = 92;
+  const vpW = $('rouletteViewport').offsetWidth;
+  const centerOffset = (vpW / 2) - (itemW / 2);
+  
+  let itemsHtml = ''; const totalItems = 50; const winIndex = 46;
+  
+  for(let i=0; i<totalItems; i++) {
+    let itm = i === winIndex ? winItem : c.items[Math.floor(Math.random()*c.items.length)];
+    itemsHtml += `<div class="rs rar-${itm.rar}"><div class="e">${itm.ico}</div><div class="n">${itm.name}</div><div class="p">${fmt(itm.price)}</div></div>`;
+  }
+  track.innerHTML = itemsHtml;
+  track.style.transition = 'none';
+  track.style.transform = `translateX(0px)`;
 
-  const isWin=Math.random()*100<d.chance;
-  const winAngle=(d.chance/100)*360;
-  const targetAngle=isWin
-    ?(2+Math.random()*Math.max(1,winAngle-4))
-    :(winAngle+2+Math.random()*Math.max(1,356-winAngle));
-  const spins=upgDuration===1000?3:5;
-  const delta=((targetAngle-(wheelDeg%360))+360)%360;
-  wheelDeg+=spins*360+delta;
+  setTimeout(() => {
+    const targetPos = (winIndex * itemW) - centerOffset + (Math.random() * 40 - 20);
+    track.style.transition = 'transform 4s cubic-bezier(0.12, 0.8, 0.15, 1)';
+    track.style.transform = `translateX(-${targetPos}px)`;
 
-  const aw=$("wheelArrowWrap");
-  aw.style.transition=`transform ${upgDuration}ms cubic-bezier(.12,.84,.18,1)`;
-  aw.style.transform=`rotate(${wheelDeg}deg)`;
-
-  setTimeout(()=>{
-    if(isWin){
-      if(upgMode==="stars"){
-        S.balance+=d.target;
-        toast("🔥 Апгрейд залетел! +"+d.target+" ⭐");
-      }else{
-        S.inv.push({id:Date.now()+Math.random(),key:d.dstG.key});
-        toast("🔥 Успех! Получен "+d.dstG.emoji+" "+d.dstG.name);
+    setTimeout(() => {
+      state.isSpinning = false; $('spinBtn').disabled = false;
+      if(winItem.isNFT) {
+        state.inv.push(winItem); updateInv(); toast(`🎉 Вы выбили NFT ${winItem.name} (${fmt(winItem.price)} ⭐)!`);
+      } else {
+        state.balance += winItem.price; updateBalance(); toast(`Вы выиграли ${fmt(winItem.price)} ⭐!`);
       }
-    }else{
-      toast("💥 Не повезло! Попробуй ещё раз");
-    }
-    save();
-    busy=false;
-    renderAll();
-  },upgDuration+80);
-};
+    }, 4100);
+  }, 50);
+}
 
-function renderInventory(){
-  const sum=S.inv.reduce((a,it)=>a+giftMap[it.key].price,0);
-  $("invSummary").textContent=`Предметов: ${S.inv.length} • На сумму: ${sum} ⭐`;
-  $("invEmpty").style.display=S.inv.length?"none":"block";
-  $("invGrid").innerHTML=S.inv.map((it,idx)=>{
-    const g=giftMap[it.key];
-    return `<div class="gc rar-${g.rarity}">
-      <div class="e">${g.emoji}</div><div class="n">${g.name}</div><div class="p">${g.price} ⭐</div>
-      <button class="sb" data-sell="${idx}">Продать</button>
-    </div>`;
-  }).join("");
-  document.querySelectorAll("[data-sell]").forEach(b=>b.onclick=()=>{
-    if(busy)return;
-    const i=parseInt(b.dataset.sell,10),it=S.inv[i];
-    if(!it)return;
-    const g=giftMap[it.key];
-    S.inv.splice(i,1);S.balance+=g.price;
-    save();renderAll();
-    toast("Продано: +"+g.price+" ⭐");
+// --- АПГРЕЙД ---
+function initUpgrade() {
+  $('upgRange').addEventListener('input', (e) => {
+    $('upgStake').value = e.target.value; $('upgStakeShow').textContent = e.target.value; updateUpgChance();
   });
+  $('upgStake').addEventListener('input', (e) => {
+    $('upgRange').value = e.target.value; $('upgStakeShow').textContent = e.target.value; updateUpgChance();
+  });
+  document.querySelectorAll('#upgMultRow .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#upgMultRow .chip').forEach(c => c.classList.remove('act'));
+      chip.classList.add('act'); updateUpgChance();
+    });
+  });
+  $('upgRunBtn').addEventListener('click', doUpgrade);
 }
 
-$("sellAllBtn").onclick=function(){
-  if(busy||!S.inv.length)return toast("Инвентарь пуст");
-  const sum=S.inv.reduce((a,it)=>a+giftMap[it.key].price,0);
-  S.balance+=sum;S.inv=[];
-  save();renderAll();
-  toast("Всё продано за "+sum+" ⭐");
-};
+function updateUpgChance() {
+  const stake = parseInt($('upgStake').value) || 0;
+  const mult = parseFloat(document.querySelector('#upgMultRow .chip.act').dataset.mult);
+  const target = stake * mult; const chance = Math.min(95, (stake / target) * 100);
+  $('upgBtnSub').textContent = `шанс ${chance.toFixed(1)}%`;
+  $('leftCardMain').textContent = `${stake} ⭐`; $('rightCardMain').textContent = `${target} ⭐`;
+  $('wheelPctText').textContent = `${chance.toFixed(0)}%`;
+  const arc = document.getElementById('wheelWinArc'); const circ = 553;
+  arc.setAttribute('stroke-dasharray', `${(chance/100)*circ} ${circ}`);
+}
 
-document.querySelectorAll(".nb").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll(".nb").forEach(x=>x.classList.remove("act"));
-  document.querySelectorAll(".tp").forEach(x=>x.classList.remove("act"));
-  b.classList.add("act");
-  $("tab-"+b.dataset.tab).classList.add("act");
-  if(b.dataset.tab==="upgrade"){renderUpgradeSelects();renderUpgrade();}
-  if(b.dataset.tab==="inventory")renderInventory();
+function doUpgrade() {
+  const stake = parseInt($('upgStake').value) || 0;
+  if(stake < 2) return toast('Мин. ставка 2 ⭐');
+  if(state.balance < stake) return toast('Недостаточно средств!');
+  const mult = parseFloat(document.querySelector('#upgMultRow .chip.act').dataset.mult);
+  const chance = (1 / mult) * 100;
+  state.balance -= stake; updateBalance();
+  $('upgRunBtn').disabled = true;
+  const speed = 2000;
+  const arrowWrap = $('wheelArrowWrap');
+  arrowWrap.style.transition = `transform ${speed}ms cubic-bezier(0.1, 0.9, 0.2, 1)`;
+  const targetDeg = 360 * 5 + Math.random() * 360;
+  arrowWrap.style.transform = `rotate(${targetDeg}deg)`;
+
+  setTimeout(() => {
+    $('upgRunBtn').disabled = false;
+    const win = Math.random() * 100 < chance;
+    if(win) { state.balance += stake * mult; toast(`🎉 Апгрейд успешен! +${stake * mult} ⭐`); }
+    else { toast(`😔 Не повезло. Вы потеряли ${stake} ⭐`); }
+    updateBalance();
+    arrowWrap.style.transition = 'none'; arrowWrap.style.transform = 'rotate(0deg)';
+  }, speed);
+}
+
+// --- ИНТЕРФЕЙС ---
+document.querySelectorAll('.nb').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nb').forEach(b => b.classList.remove('act'));
+    document.querySelectorAll('.tp').forEach(t => t.classList.remove('act'));
+    btn.classList.add('act'); $(`tab-${btn.dataset.tab}`).classList.add('act');
+  });
 });
 
-$("openTopupBtn").onclick=()=>$("topupModal").classList.add("open");
-$("closeTopupBtn").onclick=()=>$("topupModal").classList.remove("open");
-document.querySelectorAll(".tpck").forEach(b=>b.onclick=()=>{
-  const amt=parseInt(b.dataset.amt,10);
-  S.balance+=amt;save();renderAll();
-  $("topupModal").classList.remove("open");
-  toast("Баланс пополнен на +"+amt+" ⭐");
+$('spinBtn').addEventListener('click', spin);
+$('sellAllBtn').addEventListener('click', () => {
+  if(!state.inv.length) return toast('Инвентарь пуст');
+  const sum = state.inv.reduce((a,b)=>a+b.price,0);
+  state.balance += sum; state.inv = []; updateBalance(); updateInv(); toast(`Все подарки проданы за ${fmt(sum)} ⭐`);
 });
 
-function openWithdraw(){
-  const sel=$("wdGiftSelect");
-  sel.innerHTML=S.inv.length
-    ?S.inv.map((it,i)=>{const g=giftMap[it.key];return `<option value="${i}">${g.emoji} ${g.name} (${g.price} ⭐)</option>`;}).join("")
-    :`<option value="-1">Нет подарков в инвентаре</option>`;
-  $("withdrawModal").classList.add("open");
-}
-$("openWithdrawBtn").onclick=$("invWithdrawBtn").onclick=openWithdraw;
-$("closeWithdrawBtn").onclick=()=>$("withdrawModal").classList.remove("open");
-$("wdTypeSelect").onchange=function(){
-  $("wdStarsWrap").style.display=this.value==="stars"?"block":"none";
-  $("wdGiftWrap").style.display=this.value==="gift"?"block":"none";
-};
-$("wdSubmitBtn").onclick=function(){
-  const nick=$("wdNickInput").value.trim();
-  if(!nick||nick.length<3)return toast("Укажите ваш @username");
-  let text="";
-  if($("wdTypeSelect").value==="stars"){
-    const amt=parseInt($("wdAmountInput").value,10)||0;
-    if(amt<50)return toast("Минимум для вывода 50 ⭐");
-    if(amt>S.balance)return toast("Недостаточно звёзд на балансе");
-    S.balance-=amt;
-    text=`Привет! Заявка на вывод ${amt} ⭐ из Boom UP. Мой ник: ${nick}`;
-  }else{
-    const idx=parseInt($("wdGiftSelect").value,10),it=S.inv[idx];
-    if(!it)return toast("Нет подарка для вывода");
-    const g=giftMap[it.key];
-    S.inv.splice(idx,1);
-    text=`Привет! Заявка на вывод подарка ${g.emoji} ${g.name} (${g.price} ⭐) из Boom UP. Мой ник: ${nick}`;
+$('bonusBtn').addEventListener('click', () => {
+  state.balance += 100; updateBalance(); toast('🎁 Бонус получен: +100 ⭐');
+});
+
+$('promoBtn').addEventListener('click', () => {
+  const val = $('promoInput').value.trim().toUpperCase();
+  if (val === 'ADMIN') {
+    if (state.promoUsed) return toast('Вы уже использовали этот промокод');
+    state.balance += 5; state.promoUsed = true; updateBalance(); toast('Промокод активирован: +5 ⭐');
+    $('promoInput').value = '';
+  } else { toast('Неверный промокод'); }
+});
+
+$('openTopupBtn').addEventListener('click', () => $('topupModal').classList.add('open'));
+$('closeTopupBtn').addEventListener('click', () => $('topupModal').classList.remove('open'));
+document.querySelectorAll('.tpck').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.balance += parseInt(btn.dataset.amt); updateBalance();
+    $('topupModal').classList.remove('open'); toast(`Баланс пополнен на ${btn.dataset.amt} ⭐`);
+  });
+});
+
+$('openWithdrawBtn').addEventListener('click', () => $('withdrawModal').classList.add('open'));
+$('closeWithdrawBtn').addEventListener('click', () => $('withdrawModal').classList.remove('open'));
+
+$('resetBtn').addEventListener('click', () => {
+  if(confirm('Сбросить весь прогресс?')) {
+    state = { balance: 0, inv: [], opened: 0, spent: 0, promoUsed: false, activeCase: 0, isSpinning: false };
+    updateBalance(); updateInv(); toast('Прогресс сброшен');
   }
-  save();renderAll();
-  $("withdrawModal").classList.remove("open");
-  toast("Заявка создана! Открой чат с @"+ADMIN);
-  const url="https://t.me/"+ADMIN+"?text="+encodeURIComponent(text);
-  if(tg&&tg.openTelegramLink)tg.openTelegramLink(url);else window.open(url,"_blank");
-};
+});
 
-$("resKeepBtn").onclick=()=>$("resultModal").classList.remove("open");
-$("resSellBtn").onclick=function(){
-  if(lastDropIdx>=0&&S.inv[lastDropIdx]){
-    const g=giftMap[S.inv[lastDropIdx].key];
-    S.inv.splice(lastDropIdx,1);S.balance+=g.price;lastDropIdx=-1;
-    save();renderAll();
-    toast("Продано: +"+g.price+" ⭐");
-  }
-  $("resultModal").classList.remove("open");
-};
-
-$("bonusBtn").onclick=function(){
-  const now=Date.now(),day=86400000;
-  if(now-S.lastBonus<day){
-    const hrs=Math.ceil((day-(now-S.lastBonus))/3600000);
-    return toast("Бонус будет доступен через ~"+hrs+" ч.");
-  }
-  S.lastBonus=now;S.balance+=100;save();renderAll();
-  toast("Ежедневный бонус +100 ⭐ получен!");
-};
-
-$("promoBtn").onclick=function(){
-  const code=$("promoInput").value.trim().toUpperCase();
-  if(!code)return toast("Введите промокод");
-  if(S.promos[code])return toast("Промокод уже активирован");
-  if(!PROMOS[code])return toast("Промокод не найден");
-  S.promos[code]=true;S.balance+=PROMOS[code];
-  $("promoInput").value="";
-  save();renderAll();
-  toast("Промокод активирован! +"+PROMOS[code]+" ⭐");
-};
-
-$("resetBtn").onclick=function(){
-  if(busy)return;
-  S=defState();save();renderAll();
-  toast("Прогресс сброшен");
-};
-
-setInterval(()=>{
-  const base=135+Math.floor(Math.random()*38);
-  $("onlineCount").textContent=base;
-},5000);
-
-function renderAll(){
-  renderTop();renderCases();renderUpgradeSelects();renderUpgrade();renderInventory();
-}
-renderAll();
-})();
+// --- ЗАПУСК ---
+initCases(); initUpgrade(); updateBalance(); updateInv();
 </script>
 </body>
 </html>
