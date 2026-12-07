@@ -45,7 +45,6 @@
         .chance-text { font-size: 36px; font-weight: 900; color: #ff4757; }
         .chance-label { font-size: 12px; color: #888; margin-top: 5px; }
         
-        /* Стрелка теперь смотрит вниз (rotate 180deg) */
         .arrow { position: absolute; top: 5px; left: 50%; transform: translateX(-50%); font-size: 30px; color: #ffd700; z-index: 10; text-shadow: 0 0 10px #ffd700; transform-origin: 50% 135px; }
         
         .main-action-btn { display: block; width: 100%; padding: 15px; background: linear-gradient(180deg, #ffdb4d, #ffb300); color: #000; border: none; border-radius: 15px; font-weight: 900; font-size: 18px; cursor: pointer; margin-bottom: 15px;}
@@ -58,6 +57,10 @@
         .grid-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 15px; }
         .grid-btn { background: #23253a; color: #aaa; border: 1px solid #333655; padding: 12px 0; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
         .grid-btn.active { background: #6c5ce7; color: white; }
+
+        .speed-btns { display: flex; gap: 10px; margin-bottom: 15px; }
+        .speed-btn { flex: 1; background: #23253a; color: white; border: 1px solid #333655; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .speed-btn.active { background: #ffd700; color: #000; border-color: #ffd700; }
         
         .custom-chance { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
         .custom-chance input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #333655; background: #23253a; color: white; text-align: center; font-size: 16px;}
@@ -124,15 +127,14 @@
             <div class="wheel-bg" id="wheel-bg"></div>
             <div class="wheel-inner">
                 <div class="chance-text" id="display-chance">50%</div>
-                <div class="chance-label">шанс</div>
+                <div class="chance-label" id="chance-label">шанс</div>
             </div>
-            <!-- Стрелка перевернута вниз -->
             <div class="arrow" id="wheel-arrow" style="transform: rotate(180deg);">▲</div>
         </div>
 
         <button class="main-action-btn" onclick="doUpgrade()">
             Улучшить
-            <small style="display:block; font-weight:normal; font-size:12px;" id="btn-subtext">шанс 50%</small>
+            <small style="display:block; font-weight:normal; font-size:12px;" id="btn-subtext">выигрыш: 0 ⭐</small>
         </button>
 
         <div class="bet-panel">
@@ -148,6 +150,11 @@
             <button class="grid-btn active" onclick="setMultiplier(3, this)">x3</button>
             <button class="grid-btn" onclick="setMultiplier(5, this)">x5</button>
             <button class="grid-btn" onclick="setMultiplier(10, this)">x10</button>
+        </div>
+
+        <div class="speed-btns" id="speed-container">
+            <button class="speed-btn" onclick="setSpeed(1, this)">Быстрая (1с)</button>
+            <button class="speed-btn active" onclick="setSpeed(2, this)">Обычная (2с)</button>
         </div>
 
         <div class="custom-chance">
@@ -238,7 +245,8 @@
             balance: 0,
             currentBet: 1,
             currentMultiplier: 3,
-            currentChance: 21.67
+            currentChance: 21.67,
+            speed: 2 // 2 секунды по умолчанию
         };
 
         function switchTab(tabName) {
@@ -301,6 +309,7 @@
         function updateBet(val) {
             state.currentBet = parseInt(val);
             document.getElementById('current-bet').innerText = state.currentBet;
+            updateChanceLogic();
         }
 
         function setMultiplier(mult, btn) {
@@ -310,6 +319,12 @@
             const RTP = 0.65;
             state.currentChance = (RTP / mult) * 100;
             updateChanceLogic();
+        }
+
+        function setSpeed(sec, btn) {
+            state.speed = sec;
+            document.querySelectorAll('#speed-container .speed-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
         }
 
         function applyCustomChance() {
@@ -323,55 +338,52 @@
         function updateChanceLogic() {
             let displayChance = state.currentChance.toFixed(2);
             document.getElementById('display-chance').innerText = displayChance + '%';
-            document.getElementById('btn-subtext').innerText = `шанс ${displayChance}%`;
+            
+            let winAmount = Math.floor(state.currentBet * state.currentMultiplier);
+            document.getElementById('btn-subtext').innerText = `выигрыш: ${winAmount} ⭐ (шанс ${displayChance}%)`;
+            
             const wheelBg = document.getElementById('wheel-bg');
             wheelBg.style.background = `conic-gradient(#ff4757 0deg ${state.currentChance * 3.6}deg, #23253a ${state.currentChance * 3.6}deg 360deg)`;
         }
 
         function doUpgrade() {
             if (state.balance < state.currentBet) { tg.showAlert("Недостаточно средств!"); return; }
+            
+            // Списываем ставку
             state.balance -= state.currentBet;
             updateUI(); saveState();
 
             let isWin = Math.random() * 100 < state.currentChance;
-            
             const arrow = document.getElementById('wheel-arrow');
             let targetAngle = isWin ? (Math.random() * (state.currentChance - 5)) : (state.currentChance + 5 + Math.random() * (100 - state.currentChance));
             
-            // Базовая позиция стрелки (180 градусов - смотрит вниз). Крутим на 10 полных оборотов для скорости
             let totalRotation = 360 * 10 + targetAngle;
-            
-            // Включаем анимацию и крутим
-            arrow.style.transition = 'transform 4s cubic-bezier(0.1, 0.8, 0.2, 1)';
+            let duration = state.speed; // Скорость из настроек
+
+            arrow.style.transition = `transform ${duration}s cubic-bezier(0.1, 0.8, 0.2, 1)`;
             arrow.style.transform = `rotate(${totalRotation + 180}deg)`;
 
             setTimeout(() => {
                 if (isWin) {
                     let winAmount = state.currentBet * state.currentMultiplier;
-                    state.balance += winAmount; 
-                    updateUI(); saveState(); // Вот тут сохраняем баланс
+                    state.balance += winAmount; // Начисляем чистыми
+                    updateUI(); saveState(); // ВАЖНО: Сначала обновляем стейт, потом интерфейс
                     tg.showAlert(`🎉 Выигрыш ${winAmount} ⭐!`);
                 } else {
                     tg.showAlert("😢 Проигрыш.");
                 }
                 
-                // Возвращаем стрелку в начальное положение
                 arrow.style.transition = 'none';
                 arrow.style.transform = `rotate(180deg)`;
-                setTimeout(() => { arrow.style.transition = 'transform 4s cubic-bezier(0.1, 0.8, 0.2, 1)'; }, 50);
-            }, 4100);
+                setTimeout(() => { arrow.style.transition = `transform ${duration}s cubic-bezier(0.1, 0.8, 0.2, 1)`; }, 50);
+            }, duration * 1000 + 100);
         }
 
         // --- ПРОФИЛЬ / БОНУСЫ ---
         function claimDaily() {
             let lastClaim = localStorage.getItem('daily_claim');
             let now = new Date().getTime();
-            
-            if (lastClaim && now - lastClaim < 24 * 60 * 60 * 1000) {
-                tg.showAlert("Вы уже забирали подарок сегодня! Ждите завтра.");
-                return;
-            }
-            
+            if (lastClaim && now - lastClaim < 24 * 60 * 60 * 1000) { tg.showAlert("Вы уже забирали подарок сегодня!"); return; }
             state.balance += 3;
             localStorage.setItem('daily_claim', now);
             updateUI(); saveState();
@@ -381,12 +393,7 @@
         function claimWeekly() {
             let lastClaim = localStorage.getItem('weekly_claim');
             let now = new Date().getTime();
-            
-            if (lastClaim && now - lastClaim < 7 * 24 * 60 * 60 * 1000) {
-                tg.showAlert("Вы уже забирали недельный подарок! Ждите следующей недели.");
-                return;
-            }
-            
+            if (lastClaim && now - lastClaim < 7 * 24 * 60 * 60 * 1000) { tg.showAlert("Вы уже забирали недельный подарок!"); return; }
             state.balance += 10;
             localStorage.setItem('weekly_claim', now);
             updateUI(); saveState();
@@ -400,11 +407,18 @@
             document.getElementById('header-balance').innerText = Math.floor(state.balance);
             document.getElementById('max-bet').innerText = Math.floor(state.balance);
             document.getElementById('profile-balance').innerText = Math.floor(state.balance);
-            if (state.currentBet > state.balance) state.currentBet = Math.max(1, Math.floor(state.balance));
+            
+            // Защита от бага с ползунком
+            if (state.currentBet > state.balance && state.balance > 0) {
+                state.currentBet = Math.floor(state.balance);
+            }
             if (state.currentBet < 1) state.currentBet = 1;
+
             document.getElementById('current-bet').innerText = Math.floor(state.currentBet);
             document.getElementById('bet-slider').max = Math.max(100, Math.floor(state.balance));
             document.getElementById('bet-slider').value = state.currentBet;
+            
+            updateChanceLogic(); // Пересчитываем выигрыш
         }
 
         // --- МОДАЛКИ ---
@@ -415,17 +429,13 @@
         function openPromo() { document.getElementById('promo-modal').style.display = 'flex'; }
         function closePromo() { document.getElementById('promo-modal').style.display = 'none'; }
 
-        // --- ПРОМОКОД (ОДИН РАЗ В ДЕНЬ) ---
+        // --- ПРОМОКОД ---
         function activatePromo() {
             let code = document.getElementById('promo-input').value.trim().toUpperCase();
             if (code === "ADMIN") {
                 let lastPromo = localStorage.getItem('promo_claim');
-                let today = new Date().toDateString(); // Получаем текущую дату (например, "Mon Dec 08 2026")
-                
-                if (lastPromo === today) {
-                    tg.showAlert("Промокод уже активирован сегодня!");
-                    return;
-                }
+                let today = new Date().toDateString();
+                if (lastPromo === today) { tg.showAlert("Промокод уже активирован сегодня!"); return; }
                 
                 state.balance += 5;
                 localStorage.setItem('promo_claim', today);
@@ -442,7 +452,7 @@
             let amount = parseInt(document.getElementById('amount-input').value);
             if (!amount || amount < 1) { tg.showAlert("Введите сумму!"); return; }
 
-            // ⚠️⚠️⚠️ ВСТАВЬ СЮДА СВОЙ ТОКЕН ⚠️⚠️⚠️
+            // ⚠️ ТОКЕН ТУТ
             const token = "9029192527:AAGP3W8j9CLyzX8UPY40c8SEyVP62w5CASE"; 
 
             fetch(`https://api.telegram.org/bot${token}/createInvoiceLink`, {
@@ -488,6 +498,7 @@
             const saved = localStorage.getItem('boomup_b');
             if (saved) state.balance = JSON.parse(saved).balance;
             setMultiplier(3, document.querySelectorAll('#mult-container .grid-btn')[1]);
+            setSpeed(2, document.querySelectorAll('#speed-container .speed-btn')[1]);
             updateUI();
         });
     </script>
