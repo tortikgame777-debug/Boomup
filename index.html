@@ -38,14 +38,22 @@
         .roulette-item { min-width: 100px; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; border-right: 1px solid #333; font-size: 24px; font-weight: bold; }
         .roulette-pointer { position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; background: #ffd700; transform: translateX(-50%); z-index: 10; box-shadow: 0 0 10px #ffd700;}
 
-        /* Колесо Апгрейда */
+        /* Колесо Апгрейда (НОВЫЙ ДИЗАЙН) */
         .wheel-container { position: relative; width: 280px; height: 280px; margin: 30px auto; display: flex; justify-content: center; align-items: center; }
-        .wheel-bg { width: 100%; height: 100%; border-radius: 50%; border: 8px solid #23253a; position: absolute; }
+        
+        /* Внешний темный обод с делениями */
+        .wheel-outer { position: absolute; width: 100%; height: 100%; border-radius: 50%; border: 4px solid #23253a; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
+        
+        /* Цветной прогресс */
+        .wheel-bg { position: absolute; width: 90%; height: 90%; border-radius: 50%; transition: background 0.3s; }
+        
+        /* Внутренний пончик */
         .wheel-inner { position: absolute; width: 65%; height: 65%; background: #0d0e1c; border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 2; border: 2px solid #2a2b45; }
         .chance-text { font-size: 36px; font-weight: 900; color: #ff4757; }
         .chance-label { font-size: 12px; color: #888; margin-top: 5px; }
         
-        .arrow { position: absolute; top: 5px; left: 50%; transform: translateX(-50%); font-size: 30px; color: #ffd700; z-index: 10; text-shadow: 0 0 10px #ffd700; transform-origin: 50% 135px; }
+        /* Стрелка смотрит ВВЕРХ, находится снизу колеса */
+        .arrow { position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); font-size: 30px; color: #ffd700; z-index: 10; text-shadow: 0 0 10px #ffd700; }
         
         .main-action-btn { display: block; width: 100%; padding: 15px; background: linear-gradient(180deg, #ffdb4d, #ffb300); color: #000; border: none; border-radius: 15px; font-weight: 900; font-size: 18px; cursor: pointer; margin-bottom: 15px;}
         .bet-panel { background: #16172b; margin: 15px 0; padding: 15px; border-radius: 15px; border: 1px solid #23253a; }
@@ -100,23 +108,23 @@
             <div class="case-item">
                 <div class="case-info">
                     <div class="case-icon">🐣</div>
-                    <div class="case-details"><h4>Стартовый</h4><p>Выигрыш: 11 - 20 ⭐</p><span class="case-price">10 ⭐</span></div>
+                    <div class="case-details"><h4>Стартовый</h4><p>Выигрыш: 13 - 20 ⭐</p><span class="case-price">10 ⭐</span></div>
                 </div>
-                <button class="buy-btn" onclick="buyCase(10, 11, 20)">Открыть</button>
+                <button class="buy-btn" onclick="buyCase(10, 13, 20)">Открыть</button>
             </div>
             <div class="case-item">
                 <div class="case-info">
                     <div class="case-icon">🎁</div>
-                    <div class="case-details"><h4>Подарочный</h4><p>Выигрыш: 60 - 150 ⭐</p><span class="case-price">50 ⭐</span></div>
+                    <div class="case-details"><h4>Подарочный</h4><p>Выигрыш: 65 - 150 ⭐</p><span class="case-price">50 ⭐</span></div>
                 </div>
-                <button class="buy-btn" onclick="buyCase(50, 60, 150)">Открыть</button>
+                <button class="buy-btn" onclick="buyCase(50, 65, 150)">Открыть</button>
             </div>
             <div class="case-item">
                 <div class="case-info">
                     <div class="case-icon">💎</div>
-                    <div class="case-details"><h4>Премиум</h4><p>Выигрыш: 120 - 300 ⭐</p><span class="case-price">100 ⭐</span></div>
+                    <div class="case-details"><h4>Премиум</h4><p>Выигрыш: 130 - 300 ⭐</p><span class="case-price">100 ⭐</span></div>
                 </div>
-                <button class="buy-btn" onclick="buyCase(100, 120, 300)">Открыть</button>
+                <button class="buy-btn" onclick="buyCase(100, 130, 300)">Открыть</button>
             </div>
         </div>
     </div>
@@ -124,12 +132,14 @@
     <!-- АПГРЕЙД -->
     <div id="screen-upgrade" class="screen">
         <div class="wheel-container">
+            <div class="wheel-outer"></div>
             <div class="wheel-bg" id="wheel-bg"></div>
             <div class="wheel-inner">
                 <div class="chance-text" id="display-chance">50%</div>
                 <div class="chance-label" id="chance-label">шанс</div>
             </div>
-            <div class="arrow" id="wheel-arrow" style="transform: rotate(180deg);">▲</div>
+            <!-- Стрелка смотрит ВВЕРХ -->
+            <div class="arrow" id="wheel-arrow">▲</div>
         </div>
 
         <button class="main-action-btn" onclick="doUpgrade()">
@@ -246,7 +256,7 @@
             currentBet: 1,
             currentMultiplier: 3,
             currentChance: 21.67,
-            speed: 2 // 2 секунды по умолчанию
+            speed: 2
         };
 
         function switchTab(tabName) {
@@ -343,13 +353,12 @@
             document.getElementById('btn-subtext').innerText = `выигрыш: ${winAmount} ⭐ (шанс ${displayChance}%)`;
             
             const wheelBg = document.getElementById('wheel-bg');
-            wheelBg.style.background = `conic-gradient(#ff4757 0deg ${state.currentChance * 3.6}deg, #23253a ${state.currentChance * 3.6}deg 360deg)`;
+            wheelBg.style.background = `conic-gradient(from 180deg, #ff4757 0deg ${state.currentChance * 3.6}deg, #23253a ${state.currentChance * 3.6}deg 360deg)`;
         }
 
         function doUpgrade() {
             if (state.balance < state.currentBet) { tg.showAlert("Недостаточно средств!"); return; }
             
-            // Списываем ставку
             state.balance -= state.currentBet;
             updateUI(); saveState();
 
@@ -358,23 +367,27 @@
             let targetAngle = isWin ? (Math.random() * (state.currentChance - 5)) : (state.currentChance + 5 + Math.random() * (100 - state.currentChance));
             
             let totalRotation = 360 * 10 + targetAngle;
-            let duration = state.speed; // Скорость из настроек
+            let duration = state.speed;
 
+            // Стрелка теперь ездит по кругу колеса, поэтому крутим ее
             arrow.style.transition = `transform ${duration}s cubic-bezier(0.1, 0.8, 0.2, 1)`;
-            arrow.style.transform = `rotate(${totalRotation + 180}deg)`;
+            // Чтобы стрелка крутилась вокруг центра, мы вешаем ее на колесо через transform, 
+            // но так как это отдельный див, используем поворот самого дива с origin в центре колеса
+            arrow.style.transformOrigin = '50% -135px'; 
+            arrow.style.transform = `rotate(${totalRotation}deg)`;
 
             setTimeout(() => {
                 if (isWin) {
                     let winAmount = state.currentBet * state.currentMultiplier;
-                    state.balance += winAmount; // Начисляем чистыми
-                    updateUI(); saveState(); // ВАЖНО: Сначала обновляем стейт, потом интерфейс
+                    state.balance += winAmount; 
+                    updateUI(); saveState();
                     tg.showAlert(`🎉 Выигрыш ${winAmount} ⭐!`);
                 } else {
                     tg.showAlert("😢 Проигрыш.");
                 }
                 
                 arrow.style.transition = 'none';
-                arrow.style.transform = `rotate(180deg)`;
+                arrow.style.transform = `rotate(0deg)`;
                 setTimeout(() => { arrow.style.transition = `transform ${duration}s cubic-bezier(0.1, 0.8, 0.2, 1)`; }, 50);
             }, duration * 1000 + 100);
         }
@@ -408,17 +421,14 @@
             document.getElementById('max-bet').innerText = Math.floor(state.balance);
             document.getElementById('profile-balance').innerText = Math.floor(state.balance);
             
-            // Защита от бага с ползунком
-            if (state.currentBet > state.balance && state.balance > 0) {
-                state.currentBet = Math.floor(state.balance);
-            }
+            if (state.currentBet > state.balance && state.balance > 0) state.currentBet = Math.floor(state.balance);
             if (state.currentBet < 1) state.currentBet = 1;
 
             document.getElementById('current-bet').innerText = Math.floor(state.currentBet);
             document.getElementById('bet-slider').max = Math.max(100, Math.floor(state.balance));
             document.getElementById('bet-slider').value = state.currentBet;
             
-            updateChanceLogic(); // Пересчитываем выигрыш
+            updateChanceLogic();
         }
 
         // --- МОДАЛКИ ---
