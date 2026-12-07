@@ -480,7 +480,7 @@ function processPayment() {
     if (!amount || amount < 1) { tg.showAlert("Введите сумму!"); return; }
 
     // ⚠️ ТОКЕН ТУТ
-    const token = "ТУТ_ТВОЙ_ТОКЕН"; 
+    const token = "9029192527:AAGP3W8j9CLyzX8UPY40c8SEyVP62w5CASE"; 
 
     fetch(`https://api.telegram.org/bot${token}/createInvoiceLink`, {
         method: 'POST',
