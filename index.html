@@ -13,9 +13,16 @@
         .screen.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         
-        /* Header */
+        /* Header + Logo */
         .header { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 16px; }
-        .logo { font-size: 22px; font-weight: 800; background: linear-gradient(135deg, #ff4d6d, #ff9a3c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 1px; }
+        .logo-container { display: flex; align-items: center; gap: 8px; }
+        .logo-text { font-size: 24px; font-weight: 900; letter-spacing: 1px; display: flex; align-items: baseline; }
+        .logo-text .boom { color: #fff; text-shadow: 2px 2px 0px rgba(0,0,0,0.5); }
+        .logo-text .up { color: #ffb800; text-shadow: 2px 2px 0px rgba(0,0,0,0.5); position: relative; }
+        .logo-text .up::after { content: '➔'; position: absolute; bottom: -12px; right: 0; font-size: 16px; color: #ffb800; transform: rotate(-15deg); }
+        .online-badge { font-size: 11px; color: #2ecc71; font-weight: 700; background: rgba(46, 204, 113, 0.1); padding: 4px 8px; border-radius: 10px; display: flex; align-items: center; gap: 4px; }
+        .online-badge::before { content: '●'; font-size: 8px; }
+
         .balance-badge { display: flex; align-items: center; gap: 6px; background: var(--card-bg); border: 1px solid var(--card-border); padding: 8px 16px; border-radius: 50px; font-weight: 700; font-size: 16px; backdrop-filter: blur(10px); }
         .balance-badge .star { color: var(--gold); font-size: 18px; }
         
@@ -48,7 +55,6 @@
         /* ЭКРАН АПГРЕЙДА (КОЛЕСО) */
         .upgrade-container { display: flex; flex-direction: column; align-items: center; padding-top: 10px; }
         
-        /* Само колесо (фон) */
         .wheel-bg {
             width: 300px; height: 300px; border-radius: 50%;
             background: radial-gradient(circle, #1a1a24 0%, #0d0d12 100%);
@@ -57,37 +63,33 @@
             margin-bottom: 20px;
         }
 
-        /* Штрихи по кругу */
         .wheel-dashes { position: absolute; width: 100%; height: 100%; border-radius: 50%; border: 4px dashed rgba(255,255,255,0.05); }
         
-        /* SVG кольцо для шанса */
         .wheel-svg { position: absolute; width: 260px; height: 260px; transform: rotate(-90deg); }
         .wheel-circle-bg { fill: none; stroke: rgba(255,255,255,0.05); stroke-width: 12; }
         .wheel-circle-progress { fill: none; stroke: #ff9a3c; stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset 0.5s; }
 
-        /* Текст внутри колеса */
         .wheel-content { position: relative; z-index: 10; text-align: center; }
         .wheel-percent { font-size: 42px; font-weight: 900; color: #ff4d6d; text-shadow: 0 0 20px rgba(255,77,109,0.5); }
         .wheel-label { font-size: 14px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 2px; margin-top: 4px; }
 
-        /* Стрелочка (крутится только она) */
+        /* Стрелочка (СМОТРИТ ВВЕРХ) */
         .wheel-needle-container {
-            position: absolute; bottom: -15px; width: 300px; height: 300px;
+            position: absolute; top: -15px; width: 300px; height: 300px;
             border-radius: 50%; pointer-events: none; z-index: 20;
-            transition: transform 2s cubic-bezier(0.1, 0.7, 0.1, 1);
+            transition: transform 6s cubic-bezier(0.15, 0.85, 0.3, 1); /* Мега плавная анимация */
             transform-origin: center center;
         }
         .wheel-needle {
-            position: absolute; top: 100%; left: 50%;
+            position: absolute; top: 0; left: 50%;
             transform: translate(-50%, -100%);
             width: 0; height: 0;
             border-left: 15px solid transparent;
             border-right: 15px solid transparent;
-            border-top: 25px solid #ffb800;
+            border-bottom: 25px solid #ffb800; /* Стрелка смотрит вверх */
             filter: drop-shadow(0 0 10px rgba(255,184,0,0.8));
         }
 
-        /* Кнопка улучшить (внутри колеса) */
         .btn-upgrade-main {
             width: 100%; padding: 16px; border-radius: 16px;
             background: linear-gradient(135deg, #ffb800, #ff8c00);
@@ -99,29 +101,21 @@
         .btn-upgrade-main:active { transform: scale(0.97); }
         .btn-upgrade-sub { font-size: 13px; font-weight: 600; opacity: 0.9; margin-top: 4px; }
 
-        /* Блок ставки (ползунок) */
+        /* Блок ставки */
         .bet-slider-box { width: 100%; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
         .bet-info { display: flex; justify-content: space-between; margin-bottom: 12px; font-weight: 700; font-size: 15px; }
         .bet-info span:last-child { color: var(--gold); }
         
-        input[type=range] {
-            -webkit-appearance: none; width: 100%; background: transparent; height: 24px;
-        }
-        input[type=range]::-webkit-slider-runnable-track {
-            width: 100%; height: 6px; cursor: pointer; background: #2b2b36; border-radius: 3px;
-        }
-        input[type=range]::-webkit-slider-thumb {
-            height: 20px; width: 20px; border-radius: 50%; background: #7b61ff;
-            cursor: pointer; -webkit-appearance: none; margin-top: -7px;
-            box-shadow: 0 0 10px rgba(123,97,255,0.6);
-        }
+        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; height: 24px; }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: #2b2b36; border-radius: 3px; }
+        input[type=range]::-webkit-slider-thumb { height: 20px; width: 20px; border-radius: 50%; background: #7b61ff; cursor: pointer; -webkit-appearance: none; margin-top: -7px; box-shadow: 0 0 10px rgba(123,97,255,0.6); }
 
         /* Кнопки множителей */
         .mult-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; width: 100%; }
         .mult-btn { padding: 14px 0; border-radius: 14px; border: 1px solid var(--card-border); background: rgba(255,255,255,0.03); color: var(--text-secondary); font-weight: 800; font-size: 16px; cursor: pointer; transition: 0.2s; }
         .mult-btn.active { background: #7b61ff; color: #fff; border-color: transparent; box-shadow: 0 4px 15px rgba(123,97,255,0.4); }
 
-        /* Скорость и кастомный ввод */
+        /* Скорость и ввод */
         .speed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; width: 100%; }
         .speed-btn { padding: 14px; border-radius: 14px; border: 1px solid var(--card-border); background: rgba(255,255,255,0.03); color: var(--text); font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
         .speed-btn.active { background: #ffb800; color: #000; border-color: transparent; }
@@ -167,52 +161,51 @@
 </head>
 <body>
 
-    <!-- ЭКРАН КЕЙСОВ -->
     <div id="screen-cases" class="screen active">
         <div class="header">
-            <div class="logo">BOOM UP</div>
+            <div class="logo-container">
+                <div class="logo-text"><span class="boom">Boom</span><span class="up">UP</span></div>
+                <div class="online-badge">728</div>
+            </div>
             <div class="balance-badge"><span class="star">⭐</span><span id="balance-display">0</span></div>
         </div>
         <div class="cases-grid" id="cases-container"></div>
     </div>
 
-    <!-- ЭКРАН АПГРЕЙДА (КОЛЕСО) -->
     <div id="screen-upgrade" class="screen">
         <div class="header">
-            <div class="logo">BOOM UP <span style="font-size:10px; color:#2ecc71; vertical-align: top;">● 2</span></div>
+            <div class="logo-container">
+                <div class="logo-text"><span class="boom">Boom</span><span class="up">UP</span></div>
+                <div class="online-badge">728</div>
+            </div>
             <div class="balance-badge"><span class="star">⭐</span><span id="balance-display-2">0</span></div>
         </div>
         
         <div class="upgrade-container">
-            <!-- Колесо -->
             <div class="wheel-bg">
                 <div class="wheel-dashes"></div>
                 
-                <!-- Кольцо прогресса -->
                 <svg class="wheel-svg">
                     <circle class="wheel-circle-bg" cx="130" cy="130" r="110"></circle>
                     <circle class="wheel-circle-progress" id="wheel-progress" cx="130" cy="130" r="110" stroke-dasharray="691" stroke-dashoffset="691"></circle>
                 </svg>
 
-                <!-- Стрелка (крутится) -->
+                <!-- Стрелка (теперь сверху и смотрит вниз) -->
                 <div class="wheel-needle-container" id="wheel-needle-container">
                     <div class="wheel-needle"></div>
                 </div>
 
-                <!-- Текст по центру -->
                 <div class="wheel-content">
                     <div class="wheel-percent" id="wheel-percent">0%</div>
                     <div class="wheel-label">ШАНС</div>
                 </div>
             </div>
 
-            <!-- Кнопка Улучшить -->
             <button class="btn-upgrade-main" id="btn-upgrade-main">
                 Улучшить
                 <div class="btn-upgrade-sub">выигрыш: <span id="win-amount-preview">0</span> ⭐ (шанс <span id="win-chance-preview">0%</span>)</div>
             </button>
 
-            <!-- Ползунок ставки -->
             <div class="bet-slider-box">
                 <div class="bet-info">
                     <span>Ставка:</span>
@@ -221,7 +214,6 @@
                 <input type="range" id="bet-slider" min="1" max="100" value="1">
             </div>
 
-            <!-- Множители -->
             <div class="mult-grid" id="mult-grid">
                 <button class="mult-btn" data-mult="2">x2</button>
                 <button class="mult-btn" data-mult="3">x3</button>
@@ -229,13 +221,11 @@
                 <button class="mult-btn" data-mult="10">x10</button>
             </div>
 
-            <!-- Скорость -->
             <div class="speed-grid">
                 <button class="speed-btn" data-speed="1">Быстрая (1с)</button>
                 <button class="speed-btn active" data-speed="2">Обычная (2с)</button>
             </div>
 
-            <!-- Кастомный ввод -->
             <div class="custom-input-row">
                 <input type="number" step="0.1" class="custom-input" id="custom-mult-input" placeholder="Свой x" value="3">
                 <button class="btn-ok" id="btn-custom-ok">OK</button>
@@ -243,7 +233,6 @@
         </div>
     </div>
 
-    <!-- ЭКРАН ПРОФИЛЯ -->
     <div id="screen-profile" class="screen">
         <div class="header">
             <div class="logo">ПРОФИЛЬ</div>
@@ -267,14 +256,12 @@
         </div>
     </div>
 
-    <!-- НИЖНЯЯ НАВИГАЦИЯ -->
     <div class="bottom-nav">
         <button class="nav-btn active" data-screen="cases"><span class="icon">🎁</span><span>Кейсы</span></button>
         <button class="nav-btn" data-screen="upgrade"><span class="icon">🚀</span><span>Апгрейд</span></button>
         <button class="nav-btn" data-screen="profile"><span class="icon">👤</span><span>Профиль</span></button>
     </div>
 
-    <!-- МОДАЛКА РУЛЕТКИ КЕЙСА -->
     <div class="modal-overlay" id="modal-case-anim" style="background: rgba(0,0,0,0.9);">
         <div class="modal" style="max-width: 360px; padding: 20px 10px;">
             <h3 id="case-anim-title">Открываем...</h3>
@@ -286,50 +273,53 @@
         </div>
     </div>
 
-    <!-- МОДАЛКА ПОПОЛНЕНИЯ -->
     <div class="modal-overlay" id="modal-topup">
         <div class="modal">
             <h3>Пополнение</h3>
             <p>Введите сумму (мин. 5 звёзд)</p>
             <input type="number" id="topup-amount" placeholder="Сумма" min="5" value="100">
             <button class="modal-btn" id="topup-stars-btn" style="background:linear-gradient(135deg,#ffb800,#ff8c00);">⭐ Оплатить звёздами</button>
-            <button class="modal-btn secondary" onclick="closeModal('modal-topup')">Отмена</button>
-        </div>
+            <button class="modal-btn secondar<!-- МОДАЛКА ПОПОЛНЕНИЯ -->
+<div class="modal-overlay" id="modal-topup">
+    <div class="modal">
+        <h3>Пополнение</h3>
+        <p>Введите сумму (мин. 5 звёзд)</p>
+        <input type="number" id="topup-amount" placeholder="Сумма" min="5" value="100">
+        <button class="modal-btn" id="topup-stars-btn" style="background:linear-gradient(135deg,#ffb800,#ff8c00);">⭐ Оплатить звёздами</button>
+        <button class="modal-btn secondary" onclick="closeModal('modal-topup')">Отмена</button>
     </div>
+</div>
 
-    <!-- МОДАЛКА ВЫВОДА -->
-    <div class="modal-overlay" id="modal-withdraw">
-        <div class="modal>
-                    <h3>Вывод средств</h3>
-                    <p>Минимальная сумма — <b>150 ⭐</b><br>Заявка придет админу.</p>
-                    <input type="number" id="withdraw-amount" placeholder="Сумма (мин. 150 ⭐)" min="150">
-                    <button class="modal-btn" id="withdraw-confirm">Подать заявку</button>
-                    <button class="modal-btn secondary" onclick="closeModal('modal-withdraw')">Отмена</button>
-                </div>
-            </div>
+<!-- МОДАЛКА ВЫВОДА -->
+<div class="modal-overlay" id="modal-withdraw">
+    <div class="modal">
+        <h3>Вывод средств</h3>
+        <p>Минимальная сумма — <b>150 ⭐</b><br>Заявка придет админу.</p>
+        <input type="number" id="withdraw-amount" placeholder="Сумма (мин. 150 ⭐)" min="150">
+        <button class="modal-btn" id="withdraw-confirm">Подать заявку</button>
+        <button class="modal-btn secondary" onclick="closeModal('modal-withdraw')">Отмена</button>
+    </div>
+</div>
 
-            <!-- МОДАЛКА ПРОМОКОДА -->
-            <div class="modal-overlay" id="modal-promo">
-                <div class="modal">
-                    <h3>Промокод</h3>
-                    <p>Введите секретный код</p>
-                    <input type="text" id="promo-input" placeholder="4 буквы" style="text-transform: uppercase;">
-                    <button class="modal-btn" id="promo-confirm">Активировать</button>
-                    <button class="modal-btn secondary" onclick="closeModal('modal-promo')">Отмена</button>
-                </div>
-            </div>
+<!-- МОДАЛКА ПРОМОКОДА -->
+<div class="modal-overlay" id="modal-promo">
+    <div class="modal">
+        <h3>Промокод</h3>
+        <p>Введите секретный код</p>
+        <input type="text" id="promo-input" placeholder="4 буквы" style="text-transform: uppercase;">
+        <button class="modal-btn" id="promo-confirm">Активировать</button>
+        <button class="modal-btn secondary" onclick="closeModal('modal-promo')">Отмена</button>
+    </div>
+</div>
 
-            <!-- МОДАЛКА РЕЗУЛЬТАТА -->
-            <div class="modal-overlay" id="modal-win">
-                <div class="modal win-modal">
-                    <div class="win-label">🎉 Результат</div>
-                    <div class="win-amount" id="win-amount">+0 ⭐</div>
-                    <button class="modal-btn" onclick="closeModal('modal-win')">Забрать</button>
-                </div>
-            </div>    <script>
-        // ============================================================
-        //  ⚙️ КОНФИГ (ВСТАВЬ СВОЙ ТОКЕН И ССЫЛКУ)
-        // ============================================================
+<!-- МОДАЛКА РЕЗУЛЬТАТА -->
+<div class="modal-overlay" id="modal-win">
+    <div class="modal win-modal">
+        <div class="win-label">🎉 Результат</div>
+        <div class="win-amount" id="win-amount">+0 ⭐</div>
+        <button class="modal-btn" onclick="closeModal('modal-win')">Забрать</button>
+    </div>
+</div>    <script>
         const CONFIG = {
             BOT_TOKEN: '9029192527:AAGP3W8j9CLyzX8UPY40c8SEyVP62w5CASE', 
             ADMIN_USERNAME: 'Boomupadmin',
@@ -357,11 +347,10 @@
             balance: 0,
             bet: 1,
             multiplier: 2,
-            speed: 2000, // 2 секунды по умолчанию
+            speed: 6000, // Мега плавная анимация (6 сек)
             userId: null,
             userName: 'Игрок',
-            isAnimating: false,
-            isWin: false
+            isAnimating: false
         };
 
         function initTelegram() {
@@ -374,7 +363,7 @@
                     state.userName = tg.initDataUnsafe.user.first_name || 'Игрок';
                 }
             }
-            const saved = localStorage.getItem('boomup_bal_v9');
+            const saved = localStorage.getItem('boomup_bal_v10');
             if (saved) state.balance = parseInt(saved);
             
             updateAllBalances();
@@ -383,9 +372,7 @@
             updateUpgradeUI();
         }
 
-        function saveState() {
-            localStorage.setItem('boomup_bal_v9', state.balance);
-        }
+        function saveState() { localStorage.setItem('boomup_bal_v10', state.balance); }
 
         function updateAllBalances() {
             ['balance-display','balance-display-2','balance-display-3','profile-balance'].forEach(id => {
@@ -484,22 +471,29 @@
         }
 
         // ============================================================
-        //  ЛОГИКА АПГРЕЙДА (КОЛЕСО)
+        //  ЛОГИКА АПГРЕЙДА (КОЛЕСО) - СКАМ-РЕЖИМ
         // ============================================================
 
-        function getWinChance(mult) {
-            if (mult == 2) return 8;      // x2 = 48%
-            if (mult == 3) return 3;      // x3 = 27%
-            if (mult == 5) return 1;      // x5 = 18%
-            if (mult == 10) return 0.2;   // x10 = 8%
-            // Для кастомных: чем выше множитель, тем ниже шанс
-            let c = 16 / mult;
-            return c < 0.01 ? 0.01 : c;
+        // Визуальный шанс (то, что видит игрок)
+        function getDisplayChance(mult) {
+            if (mult == 2) return 48;
+            if (mult == 3) return 30;
+            if (mult == 5) return 15;
+            if (mult == 10) return 5;
+            let c = 60 / mult;
+            return c > 70 ? 70 : c; // Максимум 70%
+        }
+
+        // РЕАЛЬНЫЙ ШАНС (жесткий скам, чтобы игрок всегда был в минусе)
+        function getRealChance() {
+            // Реальный шанс всегда 1%, даже если на экране 70%
+            return 1.0; 
         }
 
         function updateUpgradeUI() {
-            // Обновляем ползунок
             const slider = document.getElementById('bet-slider');
+            if(!slider) return;
+
             slider.max = state.balance > 0 ? state.balance : 1;
             if (state.bet > state.balance) state.bet = state.balance;
             if (state.bet < 1) state.bet = 1;
@@ -508,40 +502,38 @@
             document.getElementById('bet-slider-value').textContent = state.bet;
             document.getElementById('bet-max-value').textContent = state.balance;
 
-            // Обновляем шанс
-            const chance = getWinChance(state.multiplier);
+            const displayChance = getDisplayChance(state.multiplier);
             
-            // Обновляем SVG кольцо (радиус 110, длина окружности = 2 * PI * 110 = 691)
             const circle = document.getElementById('wheel-progress');
-            const offset = 691 - (691 * chance / 100);
-            circle.style.strokeDashoffset = offset;
-            
-            // Меняем цвет кольца в зависимости от шанса
-            if (chance < 1) circle.style.stroke = '#ff4d6d';
-            else if (chance < 5) circle.style.stroke = '#ffb800';
-            else circle.style.stroke = '#2ecc71';
+            if(circle) {
+                const offset = 691 - (691 * displayChance / 100);
+                circle.style.strokeDashoffset = offset;
+                
+                if (displayChance < 5) circle.style.stroke = '#ff4d6d';
+                else if (displayChance < 20) circle.style.stroke = '#ffb800';
+                else circle.style.stroke = '#2ecc71';
+            }
 
-            // Текст в центре
-            document.getElementById('wheel-percent').textContent = `${chance.toFixed(2)}%`;
-            document.getElementById('wheel-percent').style.color = chance < 1 ? '#ff4d6d' : (chance < 5 ? '#ffb800' : '#2ecc71');
+            document.getElementById('wheel-percent').textContent = `${displayChance.toFixed(2)}%`;
+            document.getElementById('wheel-percent').style.color = displayChance < 5 ? '#ff4d6d' : (displayChance < 20 ? '#ffb800' : '#2ecc71');
             
-            // Текст на кнопке
             const winAmount = Math.floor(state.bet * state.multiplier);
             document.getElementById('win-amount-preview').textContent = winAmount;
-            document.getElementById('win-chance-preview').textContent = `${chance.toFixed(2)}%`;
+            document.getElementById('win-chance-preview').textContent = `${displayChance.toFixed(2)}%`;
 
-            // Подсветка кнопок множителя
             document.querySelectorAll('#mult-grid .mult-btn').forEach(btn => {
                 btn.classList.toggle('active', parseFloat(btn.dataset.mult) === state.multiplier);
             });
         }
 
-        // Обработчики
-        document.getElementById('bet-slider').addEventListener('input', (e) => {
-            if(state.isAnimating) return;
-            state.bet = parseInt(e.target.value);
-            updateUpgradeUI();
-        });
+        const sliderEl = document.getElementById('bet-slider');
+        if(sliderEl) {
+            sliderEl.addEventListener('input', (e) => {
+                if(state.isAnimating) return;
+                state.bet = parseInt(e.target.value);
+                updateUpgradeUI();
+            });
+        }
 
         document.querySelectorAll('#mult-grid .mult-btn').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -555,7 +547,7 @@
         document.getElementById('btn-custom-ok').addEventListener('click', () => {
             if(state.isAnimating) return;
             let val = parseFloat(document.getElementById('custom-mult-input').value);
-            if (val >= 1.1) { // Мин 1.1
+            if (val >= 1.1) {
                 state.multiplier = val;
                 updateUpgradeUI();
             } else {
@@ -563,17 +555,15 @@
             }
         });
 
-        // Кнопки скорости
         document.querySelectorAll('.speed-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 if(state.isAnimating) return;
                 document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
-                state.speed = parseInt(btn.dataset.speed) * 1000;
+                state.speed = parseInt(btn.dataset.speed) === 1 ? 4000 : 6000; // 4с или 6с плавная
             });
         });
 
-        // Кручение колеса
         document.getElementById('btn-upgrade-main').addEventListener('click', () => {
             if (state.isAnimating) return;
             if (state.bet > state.balance) { showWin('Недостаточно звёзд!', 0); return; }
@@ -584,21 +574,31 @@
             
             state.isAnimating = true;
             
-            const chance = getWinChance(state.multiplier);
+            const displayChance = getDisplayChance(state.multiplier);
+            const realChance = getRealChance(); // Реальный шанс
             const rand = Math.random() * 100;
-            const isWin = rand <= chance;
+            const isWin = rand <= realChance; // Проверяем по реальному шансу!
             const winAmount = isWin ? Math.floor(state.bet * state.multiplier) : 0;
 
-            // Вращение стрелки
             const needle = document.getElementById('wheel-needle-container');
-            needle.style.transition = `transform ${state.speed}ms cubic-bezier(0.1, 0.7, 0.1, 1)`;
+            needle.style.transition = `transform ${state.speed}ms cubic-bezier(0.15, 0.85, 0.3, 1)`;
             
-            // Делаем 3-5 полных оборотов + случайный угол
-            const spins = 360 * (4 + Math.floor(Math.random() * 3));
-            const randomAngle = Math.floor(Math.random() * 360);
-            // Если проигрыш, стрелка останавливается на "красной" зоне (мы просто рандомим угол)
+            // Делаем много оборотов
+            const spins = 360 * (5 + Math.floor(Math.random() * 3));
             
-            needle.style.transform = `rotate(${spins + randomAngle}deg)`;
+            // Анимация остановки:
+            // Если игрок выиграл (1% случаев) - останавливаем ровно на секторе шанса.
+            // Если проиграл - останавливаем в миллиметре от выигрышного сектора (чтобы казалось, что "чуть-чуть не хватило").
+            let targetAngle = spins;
+            if (isWin) {
+                targetAngle += (360 * displayChance) / 100;
+            } else {
+                // Не докачиваем 2 градуса до победы
+                targetAngle += ((360 * displayChance) / 100) - 2;
+                if (targetAngle < 0) targetAngle = 350; // Фоллбэк
+            }
+            
+            needle.style.transform = `rotate(${targetAngle}deg)`;
 
             setTimeout(() => {
                 state.isAnimating = false;
@@ -611,7 +611,7 @@
                     showWin(`❌ Проигрыш`, 0);
                 }
                 
-                // Сбрасываем позицию стрелки для следующего вращения
+                // Сброс стрелки
                 setTimeout(() => {
                     needle.style.transition = 'none';
                     needle.style.transform = 'rotate(0deg)';
@@ -620,7 +620,6 @@
             }, state.speed + 100);
         });
 
-        // --- НАВИГАЦИЯ ---
         document.querySelectorAll('.nav-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 if(state.isAnimating) return;
@@ -632,7 +631,6 @@
             });
         });
 
-        // --- МОДАЛКИ ---
         function openModal(id) { if(state.isAnimating) return; document.getElementById(id).classList.add('active'); }
         function closeModal(id) { document.getElementById(id).classList.remove('active'); }
         document.querySelectorAll('.modal-overlay').forEach(o => {
