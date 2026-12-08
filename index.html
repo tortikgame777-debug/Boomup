@@ -42,7 +42,7 @@
         .roulette-item { min-width: 100px; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; border-right: 1px solid #333; font-size: 24px; font-weight: bold; }
         .roulette-pointer { position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; background: #ffd700; transform: translateX(-50%); z-index: 10; box-shadow: 0 0 10px #ffd700;}
 
-        /* НОВОЕ КОЛЕСО АПГРЕЙДА */
+        /* НОВОЕ КОЛЕСО */
         .wheel-container { position: relative; width: 320px; height: 320px; margin: 30px auto; display: flex; justify-content: center; align-items: center; aspect-ratio: 1 / 1; flex-shrink: 0; }
         .wheel-outer { position: absolute; width: 100%; height: 100%; border-radius: 50%; background: repeating-conic-gradient(#2a2b45 0deg 2deg, transparent 2deg 10deg); -webkit-mask-image: radial-gradient(transparent 62%, black 63%); mask-image: radial-gradient(transparent 62%, black 63%); }
         .wheel-bg { position: absolute; width: 80%; height: 80%; border-radius: 50%; background: conic-gradient(from 90deg, #ff4757 0%, #23253a 0%); transition: background 0.3s; -webkit-mask-image: radial-gradient(transparent 62%, black 63%); mask-image: radial-gradient(transparent 62%, black 63%); box-shadow: inset 0 0 20px rgba(0,0,0,0.5); }
@@ -319,8 +319,7 @@
             state.currentMultiplier = mult;
             document.querySelectorAll('#mult-container .grid-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            const RTP = 1.18; 
-            state.currentC            state.currentChance = (RTP / mult) * 100;
+            const RTP = 1.18;            state.currentChance = (RTP / mult) * 100;
             const customInput = document.getElementById('custom-chance-input');
             if(customInput) customInput.value = state.currentChance.toFixed(2);
             updateChanceLogic();
@@ -570,4 +569,5 @@
         });
     </script>
 </body>
-</html>
+</html> 
+            
