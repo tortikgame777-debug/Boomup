@@ -488,10 +488,10 @@
         // ============================================================
 
         function getWinChance(mult) {
-            if (mult == 2) return 8;      // x2 = 20%
-            if (mult == 3) return 3;      // x3 = 9%
-            if (mult == 5) return 1;      // x5 = 5%
-            if (mult == 10) return 0.2;   // x10 = 3%
+            if (mult == 2) return 8;      // x2 = 48%
+            if (mult == 3) return 3;      // x3 = 27%
+            if (mult == 5) return 1;      // x5 = 18%
+            if (mult == 10) return 0.2;   // x10 = 8%
             // Для кастомных: чем выше множитель, тем ниже шанс
             let c = 16 / mult;
             return c < 0.01 ? 0.01 : c;
