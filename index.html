@@ -35,16 +35,16 @@
         .case-4 { --case-color1: #f093fb; --case-color2: #f5576c; }
         .case-5 { --case-color1: #ff9a3c; --case-color2: #ff4d6d; }
 
-        /* Рулетка кейсов */
-        .reel-window { width: 100%; height: 120px; background: rgba(0,0,0,0.5); border-radius: 16px; overflow: hidden; position: relative; margin: 20px 0; border: 1px solid var(--card-border); }
+        /* Рулетки */
+        .reel-window { width: 100%; height: 100px; background: rgba(0,0,0,0.5); border-radius: 16px; overflow: hidden; position: relative; margin: 10px 0; border: 1px solid var(--card-border); }
         .reel-track { display: flex; align-items: center; height: 100%; position: absolute; left: 0; top: 0; }
-        .reel-item { width: 100px; height: 100px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border-right: 1px solid rgba(255,255,255,0.05); font-weight: 800; font-size: 18px; color: var(--gold); }
-        .reel-item::before { content: '⭐'; font-size: 24px; margin-bottom: 4px; }
+        .reel-item { width: 90px; height: 80px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border-right: 1px solid rgba(255,255,255,0.05); font-weight: 800; font-size: 16px; color: var(--gold); margin: 0 5px; border-radius: 10px; background: rgba(255,255,255,0.03); }
+        .reel-item.star-item::before { content: '⭐'; font-size: 20px; margin-bottom: 2px; }
         .reel-center-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; background: var(--accent); transform: translateX(-50%); z-index: 10; box-shadow: 0 0 15px var(--accent); border-radius: 2px; }
 
         /* Апгрейд */
-        .upgrade-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 24px 20px; backdrop-filter: blur(12px); }
-        .upgrade-title { font-size: 20px; font-weight: 800; margin-bottom: 20px; text-align: center; }
+        .upgrade-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 20px; backdrop-filter: blur(12px); }
+        .upgrade-title { font-size: 20px; font-weight: 800; margin-bottom: 16px; text-align: center; }
         .upgrade-balance { text-align: center; margin-bottom: 16px; font-size: 15px; color: var(--text-secondary); }
         .bet-controls { display: flex; gap: 10px; margin-bottom: 16px; }
         .bet-btn { flex: 1; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--card-border); border-radius: 14px; color: var(--text); font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
@@ -55,15 +55,12 @@
         .mult-btn.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; box-shadow: 0 4px 20px rgba(255,77,109,0.4); }
         .mult-btn:active { transform: scale(0.95); }
         
-        .custom-mult-input { width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--card-border); background: rgba(255,255,255,0.05); color: #fff; font-size: 16px; margin-bottom: 20px; outline: none; text-align: center; }
+        .custom-mult-input { width: 100%; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--card-border); background: rgba(255,255,255,0.05); color: #fff; font-size: 16px; margin-bottom: 16px; outline: none; text-align: center; }
         .custom-mult-input:focus { border-color: var(--accent); }
 
         .upgrade-action { width: 100%; padding: 16px; border-radius: 16px; border: none; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; font-weight: 800; font-size: 17px; cursor: pointer; box-shadow: 0 6px 25px rgba(255,77,109,0.4); transition: 0.2s; display: flex; justify-content: center; align-items: center; min-height: 56px; }
         .upgrade-action:active { transform: scale(0.97); }
         .upgrade-action:disabled { opacity: 0.7; cursor: not-allowed; }
-        .upgrade-result { margin-top: 16px; text-align: center; font-size: 24px; min-height: 36px; font-weight: 900; transition: color 0.3s; }
-        .rolling-text { color: var(--accent2); animation: pulse 0.2s infinite alternate; }
-        @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.05); } }
 
         /* Профиль */
         .profile-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 24px 20px; backdrop-filter: blur(12px); }
@@ -91,7 +88,7 @@
         @keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
         .modal h3 { font-size: 20px; margin-bottom: 16px; text-align: center; }
         .modal p { color: var(--text-secondary); font-size: 14px; text-align: center; margin-bottom: 16px; }
-        .modal input { width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--card-border); background: rgba(255,255,255,0.05); color: #fff; font-size: 16px; margin-bottom: 12px; outline: none; }
+        .modal input { width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--card-border); background: rgba(255,255,255,0.05); color: #fff; font-size: 16px; margin-bottom: 12px; outline: none; text-align: center; }
         .modal input:focus { border-color: var(--accent); }
         .modal-btn { width: 100%; padding: 14px; border-radius: 14px; border: none; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; font-weight: 700; font-size: 16px; cursor: pointer; margin-bottom: 8px; }
         .modal-btn.secondary { background: rgba(255,255,255,0.06); border: 1px solid var(--card-border); }
@@ -132,12 +129,11 @@
                 <button class="mult-btn" data-mult="10">x10</button>
             </div>
             
-            <input type="number" step="0.1" id="custom-mult" class="custom-mult-input" placeholder="Свой множитель (например 3.5)">
+            <input type="number" step="0.1" id="custom-mult" class="custom-mult-input" placeholder="Свой множитель (напр. 3.5)">
             
             <button class="upgrade-action" id="upgrade-btn">
                 <span id="upgrade-btn-text">Улучшить</span>
             </button>
-            <div class="upgrade-result" id="upgrade-result"></div>
         </div>
     </div>
 
@@ -155,9 +151,11 @@
                 </div>
             </div>
             <div class="profile-balance"><span class="label">Баланс</span><span class="value"><span id="profile-balance">0</span> ⭐</span></div>
+            
             <div class="profile-actions">
                 <button class="profile-btn" id="topup-btn">💳 Пополнить</button>
                 <button class="profile-btn" id="withdraw-btn">📤 Вывести</button>
+                <button class="profile-btn" id="promo-btn" style="grid-column: span 2;">🎁 Ввести промокод</button>
             </div>
         </div>
     </div>
@@ -168,57 +166,80 @@
         <button class="nav-btn" data-screen="profile"><span class="icon">👤</span><span>Профиль</span></button>
     </div>
 
-    <!-- МОДАЛКА РУЛЕТКИ КЕЙСА -->
     <div class="modal-overlay" id="modal-case-anim" style="background: rgba(0,0,0,0.9);">
         <div class="modal" style="max-width: 360px; padding: 20px 10px;">
             <h3 id="case-anim-title">Открываем...</h3>
             <div class="reel-window">
                 <div class="reel-center-line"></div>
-                <div class="reel-track" id="reel-track"></div>
+                <div class="reel-track" id="case-reel-track"></div>
             </div>
             <div style="text-align:center; color:var(--text-secondary); font-size:14px; margin-top:10px;">Удача решает всё...</div>
         </div>
     </div>
 
-    <!-- МОДАЛКА ПОПОЛНЕНИЯ -->
+    <div class="modal-overlay" id="modal-upgrade-anim" style="background: rgba(0,0,0,0.9);">
+        <div class="modal" style="max-width: 360px; padding: 20px 10px;">
+            <h3 id="upgrade-anim-title">Улучшаем...</h3>
+            <div class="reel-window">
+                <div class="reel-center-line"></div>
+                <div class="reel-track" id="upgrade-reel-track"></div>
+            </div>
+            <div style="text-align:center; color:var(--text-secondary); font-size:14px; margin-top:10px;">Ждем результат...</div>
+        </div>
+    </div>
+
     <div class="modal-overlay" id="modal-topup">
         <div class="modal">
             <h3>Пополнение</h3>
-            <p>Купить настоящие звёзды</p>
-            <button class="modal-btn" id="topup-stars-btn" style="background:linear-gradient(135deg,#ffb800,#ff8c00); font-size: 18px; padding: 18px;">⭐ Оплатить 100 звёзд</button>
+            <p>Введите сумму (мин. 5 звёзд)</p>
+            <input type="number" id="topup-amount" placeholder="Сумма" min="5" value="100">
+            <button class="modal-btn" id="topup-stars-btn" style="background:linear-gradient(135deg,#ffb800,#ff8c00);">⭐ Оплатить звёздами</button>
             <button class="modal-btn secondary" onclick="closeModal('modal-topup')">Отмена</button>
         </div>
     </div>
 
-    <!-- МОДАЛКА ВЫВОДА -->
     <div class="modal-overlay" id="modal-withdraw">
         <div class="modal">
             <h3>Вывод средств</h3>
-            <p>Минимальная сумма вывода — <b>150 ⭐</b><br>После вывода вы будете перенаправлены к админу.</p>
+            <p>Минимальная сумма — <b>150 ⭐</b><br>Заявка придет админу.</p>
             <input type="number" id="withdraw-amount" placeholder="Сумма (мин. 150 ⭐)" min="150">
             <button class="modal-btn" id="withdraw-confirm">Подать заявку</button>
             <button class="modal-btn secondary" onclick="closeModal('modal-withdraw')">Отмена</button>
         </div>
     </div>
 
-    <!-- МОДАЛКА РЕЗУЛЬТАТА -->
+    <div class="modal-overlay" id="modal-promo">
+        <div class="modal">
+            <h3>Промокод</h3>
+            <p>Введите секретный код</p>
+            <input type="text" id="promo-input" placeholder="4 буквы" style="text-transform: uppercase;">
+            <button class="modal-btn" id="promo-confirm">Активировать</button>
+            <button class="modal-btn secondary" onclick="closeModal('modal-promo')">Отмена</button>
+        </div>
+    </div>
+
     <div class="modal-overlay" id="modal-win">
         <div class="modal win-modal">
             <div class="win-label">🎉 Результат</div>
             <div class="win-amount" id="win-amount">+0 ⭐</div>
             <button class="modal-btn" onclick="closeModal('modal-win')">Забрать</button>
         </div>
-    </div>
-
-    <script>
-        // ============================================================
-        //  ВСТАВЬ СВОЙ ТОКЕН И ССЫЛКУ ЗДЕСЬ!
-        // ============================================================
+    </div>    <script>
+        // ВСТАВЬ СВОЙ ТОКЕН И ССЫЛКУ ЗДЕСЬ!
         const CONFIG = {
             BOT_TOKEN: '9029192527:AAGP3W8j9CLyzX8UPY40c8SEyVP62w5CASE', 
             ADMIN_USERNAME: 'Boomupadmin',
-            API_URL: 'https://mitchell-housing-statewide-davidson.trycloudflare.com',
+            API_URL: 'API_URL: 'https://mitchell-housing-statewide-davidson.trycloudflare.com',',
             MIN_WITHDRAW: 150,
+        };
+
+        // 25 ПРОМОКОДОВ (по 4 буквы, дают 10 звезд)
+        const PROMO_CODES = {
+            'BOOM': 10, 'STAR': 10, 'GOLD': 10, 'RICH': 10, 'MAKS': 10,
+            'STAS': 10, 'GAME': 10, 'FAST': 10, 'FIRE': 10, 'MOON': 10,
+            'KING': 10, 'BOSS': 10, 'DEMO': 10, 'TEST': 10, 'CASH': 10,
+            'MEGA': 10, 'VIPS': 10, 'WINS': 10, 'BETS': 10, 'SPIN': 10,
+            'DROP': 10, 'COIN': 10, 'GIFT': 10, 'FREE': 10, 'SANTA': 10
         };
 
         const cases = [
@@ -248,7 +269,7 @@
                     state.userName = tg.initDataUnsafe.user.first_name || 'Игрок';
                 }
             }
-            const saved = localStorage.getItem('boomup_bal_v6');
+            const saved = localStorage.getItem('boomup_bal_v8');
             if (saved) state.balance = parseInt(saved);
             const sb = localStorage.getItem('boomup_bet');
             if (sb) state.bet = parseInt(sb);
@@ -263,7 +284,7 @@
         }
 
         function saveState() {
-            localStorage.setItem('boomup_bal_v6', state.balance);
+            localStorage.setItem('boomup_bal_v8', state.balance);
             localStorage.setItem('boomup_bet', state.bet);
             localStorage.setItem('boomup_mult', state.multiplier);
         }
@@ -323,18 +344,18 @@
             }
 
             state.isAnimating = true;
-            const track = document.getElementById('reel-track');
+            const track = document.getElementById('case-reel-track');
             document.getElementById('case-anim-title').textContent = `Открываем: ${c.name}`;
             
             track.innerHTML = '';
-            const itemWidth = 100;
+            const itemWidth = 100; 
             const winIndex = 45;
 
             for (let i = 0; i < 50; i++) {
                 let amount = c.payouts[Math.floor(Math.random() * c.payouts.length)];
                 if (i === winIndex) amount = winAmount;
                 const item = document.createElement('div');
-                item.className = 'reel-item';
+                item.className = 'reel-item star-item';
                 item.textContent = amount;
                 track.appendChild(item);
             }
@@ -363,7 +384,6 @@
             document.getElementById('modal-win').classList.add('active');
         }
 
-        // --- АПГРЕЙД ---
         document.querySelectorAll('#bet-controls .bet-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 if(state.isAnimating) return;
@@ -389,7 +409,7 @@
         document.getElementById('custom-mult').addEventListener('input', (e) => {
             if(state.isAnimating) return;
             let val = parseFloat(e.target.value);
-            if (val >= 1.1 && val <= 100) {
+            if (val >= 1.1 && val <= 1000) {
                 state.multiplier = val;
                 document.querySelectorAll('#multiplier-grid .mult-btn').forEach(b => b.classList.remove('active'));
                 saveState();
@@ -412,9 +432,7 @@
             if (state.isAnimating) return;
             const bet = state.bet;
             if (state.balance < bet) {
-                const el = document.getElementById('upgrade-result');
-                el.textContent = '❌ Недостаточно звёзд';
-                el.style.color = '#ff4d6d';
+                showWin('Недостаточно звёзд!', 0);
                 return;
             }
             
@@ -422,44 +440,70 @@
             updateAllBalances(); saveState();
             
             state.isAnimating = true;
-            document.getElementById('upgrade-btn-text').textContent = 'Крутим...';
-            document.getElementById('upgrade-btn').disabled = true;
             
-            const el = document.getElementById('upgrade-result');
-            el.classList.add('rolling-text');
-            el.style.color = '';
+            const targetMult = state.multiplier;
+            let winChance = 0;
+            if (targetMult === 2) winChance = 15;
+            else if (targetMult === 3) winChance = 1;
+            else if (targetMult === 5) winChance = 0.2;
+            else if (targetMult === 10) winChance = 0.05;
+            else winChance = Math.max(0.01, 100 / (targetMult * 100));
+
+            const rand = Math.random() * 100;
+            const isWin = rand <= winChance;
+            const winAmount = isWin ? Math.floor(bet * targetMult) : 0;
             
-            let rollInterval = setInterval(() => {
-                el.textContent = `x${(Math.random() * 9 + 1.1).toFixed(2)}`;
+            const track = document.getElementById('upgrade-reel-track');
+            document.getElementById('upgrade-anim-title').textContent = `Ставка: ${bet} ⭐`;
+            
+            track.innerHTML = '';
+            const itemWidth = 100; 
+            const winIndex = 45;
+            
+            const bgMults = [1.2, 1.5, 2, 0.5, 3, 10, 1.1, 1.8, 5, 0.2];
+
+            for (let i = 0; i < 50; i++) {
+                let text = '';
+                let color = '#fff';
+                
+                if (i === winIndex) {
+                    text = isWin ? `x${targetMult}` : `x0`;
+                    color = isWin ? '#2ecc71' : '#ff4d6d';
+                } else {
+                    let rMult = bgMults[Math.floor(Math.random() * bgMults.length)];
+                    text = `x${rMult}`;
+                    if (rMult < 1) color = '#ff4d6d';
+                }
+                
+                const item = document.createElement('div');
+                item.className = 'reel-item';
+                item.style.color = color;
+                item.textContent = text;
+                track.appendChild(item);
+            }
+
+            track.style.transition = 'none';
+            track.style.transform = 'translateX(0)';
+            document.getElementById('modal-upgrade-anim').classList.add('active');
+
+            setTimeout(() => {
+                track.style.transition = 'transform 4s cubic-bezier(0.1, 0.7, 0.1, 1)';
+                const offset = (winIndex * itemWidth) - 150 + (itemWidth / 2); 
+                track.style.transform = `translateX(-${offset}px)`;
             }, 50);
 
             setTimeout(() => {
-                clearInterval(rollInterval); 
-                el.classList.remove('rolling-text');
-                
-                const targetMult = state.multiplier;
-                let chance = (100 / targetMult) * 0.95;
-                if (chance > 90) chance = 90;
-                
-                const rand = Math.random() * 100;
-                const win = rand <= chance;
-
-                document.getElementById('upgrade-btn-text').textContent = 'Улучшить';
-                document.getElementById('upgrade-btn').disabled = false;
+                document.getElementById('modal-upgrade-anim').classList.remove('active');
                 state.isAnimating = false;
-
-                if (win) {
-                    const wa = Math.floor(bet * targetMult);
-                    state.balance += wa;
+                
+                if (isWin) {
+                    state.balance += winAmount;
                     updateAllBalances(); saveState();
-                    el.textContent = `✅ Выигрыш x${targetMult}: +${wa} ⭐`;
-                    el.style.color = '#2ecc71';
-                    showWin(`+${wa} ⭐`, wa);
+                    showWin(`+${winAmount} ⭐`, winAmount);
                 } else {
-                    el.textContent = `❌ Проигрыш: -${bet} ⭐`;
-                    el.style.color = '#ff4d6d';
+                    showWin(`❌ Проигрыш`, 0);
                 }
-            }, 1500); 
+            }, 4100); 
         });
 
         document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -476,20 +520,28 @@
         function openModal(id) { if(state.isAnimating) return; document.getElementById(id).classList.add('active'); }
         function closeModal(id) { document.getElementById(id).classList.remove('active'); }
         document.querySelectorAll('.modal-overlay').forEach(o => {
-            o.addEventListener('click', (e) => { if (e.target === o && o.id !== 'modal-case-anim') o.classList.remove('active'); });
+            o.addEventListener('click', (e) => { if (e.target === o && !o.id.includes('anim')) o.classList.remove('active'); });
         });
         
         document.getElementById('topup-btn').addEventListener('click', () => openModal('modal-topup'));
         document.getElementById('withdraw-btn').addEventListener('click', () => openModal('modal-withdraw'));
+        document.getElementById('promo-btn').addEventListener('click', () => openModal('modal-promo'));
 
         document.getElementById('topup-stars-btn').addEventListener('click', async () => {
             const apiUrl = CONFIG.API_URL;
-            if (!apiUrl) { alert('⚠️ Ошибка: Нет API_URL'); return; }
+            const amount = parseInt(document.getElementById('topup-amount').value);
+            
+            if (!amount || amount < 5) {
+                alert('Минимальная сумма пополнения — 5 звёзд!');
+                return;
+            }
+            
+            if (!apiUrl || apiUrl.includes('СЮДА')) { alert('⚠️ Ошибка: Нет API_URL'); return; }
             try {
                 const res = await fetch(`${apiUrl}/create-invoice`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ user_id: state.userId, stars: 100 })
+                    body: JSON.stringify({ user_id: state.userId, stars: amount })
                 });
                 const data = await res.json();
                 
@@ -497,9 +549,9 @@
                     if (window.Telegram && Telegram.WebApp) {
                         Telegram.WebApp.openInvoice(data.result, (status) => {
                             if (status === 'paid') {
-                                state.balance += 100;
+                                state.balance += amount;
                                 updateAllBalances(); saveState();
-                                showWin(`Пополнено на 100 ⭐`, 100);
+                                showWin(`Пополнено на ${amount} ⭐`, amount);
                                 closeModal('modal-topup');
                             }
                         });
@@ -512,7 +564,7 @@
             }
         });
 
-        document.getElementById('withdraw-confirm').addEventListener('click', () => {
+        document.getElementById('withdraw-confirm').addEventListener('click', async () => {
             const amount = parseInt(document.getElementById('withdraw-amount').value);
 
             if (!amount || amount < CONFIG.MIN_WITHDRAW) { alert('Минимальная сумма — 150 ⭐'); return; }
@@ -524,9 +576,46 @@
             closeModal('modal-withdraw');
             document.getElementById('withdraw-amount').value = '';
 
-            alert(`Заявка на ${amount} ⭐ создана! Сейчас вы перейдете к админу, отправьте ему это сообщение.`);
-            const msg = encodeURIComponent(`Заявка на вывод: ${amount} ⭐\nМой ID: ${state.userId}`);
-            window.location.href = `https://t.me/${CONFIG.ADMIN_USERNAME}?text=${msg}`;
+            // Отправляем запрос серверу, чтобы он кинул сообщение АДМИНУ
+            try {
+                const apiUrl = CONFIG.API_URL;
+                await fetch(`${apiUrl}/notify-withdraw`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ user_id: state.userId, amount: amount })
+                });
+                showWin(`Заявка на ${amount} ⭐ отправлена админу!`, 0);
+            } catch(e) {
+                alert('Ошибка сервера. Напишите админу вручную.');
+                const msg = encodeURIComponent(`Заявка на вывод: ${amount} ⭐\nМой ID: ${state.userId}`);
+                window.location.href = `https://t.me/${CONFIG.ADMIN_USERNAME}?text=${msg}`;
+            }
+        });
+
+        document.getElementById('promo-confirm').addEventListener('click', () => {
+            const code = document.getElementById('promo-input').value.trim().toUpperCase();
+            if (!code) return;
+
+            let usedPromos = JSON.parse(localStorage.getItem('used_promos') || '[]');
+            if (usedPromos.includes(code)) {
+                alert('Вы уже активировали этот промокод!');
+                return;
+            }
+
+            if (PROMO_CODES[code]) {
+                const reward = PROMO_CODES[code];
+                state.balance += reward;
+                updateAllBalances(); saveState();
+                
+                usedPromos.push(code);
+                localStorage.setItem('used_promos', JSON.stringify(usedPromos));
+                
+                closeModal('modal-promo');
+                document.getElementById('promo-input').value = '';
+                showWin(`Промокод активирован! +${reward} ⭐`, reward);
+            } else {
+                alert('Неверный или устаревший промокод');
+            }
         });
 
         initTelegram();
