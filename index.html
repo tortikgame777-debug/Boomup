@@ -317,7 +317,7 @@
             'PLAY': 10, 'GAME': 10, 'FAST': 10, 'FIRE': 10, 'MOON': 10,
             'KING': 10, 'BOSS': 10, 'DEMO': 10, 'TEST': 10, 'CASH': 10,
             'MEGA': 10, 'VIPS': 10, 'WINS': 10, 'BETS': 10, 'SPIN': 10,
-            'DROP': 10, 'COIN': 10, 'GIFT': 10, 'FREE': 10, 'ZOOM': 10
+            'DROP': 10, 'COIN': 10, 'GIFT': 10, 'FREE': 10, 'STAS': 10
         };
 
         const cases = [
@@ -566,25 +566,23 @@
             
             const displayChance = getDisplayChance(state.multiplier);
             
-            // --- СКРЫТАЯ МАТЕМАТИКА ---
-            // Считаем, сколько казино заработало на игроке (Чистая прибыль казино)
-            let houseProfit = state.totalBet - state.totalWon;
-            let realChance = 1.0; // Базовый шанс 1% (жесткий)
+            // --- НОВАЯ МАТЕМАТИКА (1 ИЗ 10 ДЛЯ 5X И 10X) ---
+let realChance = 0;
 
-            // Если игрок в плюсе (казино в минусе) - душим его
-            if (houseProfit < 0) {
-                realChance = 0.1; // 0.1% шанс на выигрыш
-            } 
-            // Если игрок проиграл много - даем ему "конфетку", чтобы он не ушел
-            else if (houseProfit > 500) {
-                realChance = 15.0; // Даем выиграть
-            } else if (houseProfit > 150) {
-                realChance = 5.0;
-            }
+if (state.multiplier >= 10) {
+    realChance = 10.0; // 10% на 10x
+} else if (state.multiplier >= 5) {
+    realChance = 10.0; // 10% на 5x
+} else if (state.multiplier == 3) {
+    realChance = 30.0; // 30% на 3x
+} else if (state.multiplier == 2) {
+    realChance = 48.0; // 48% на 2x
+} else {
+    realChance = 10.0; // Для остальных множителей
+}
 
-            // Добавляем немного рандома, чтобы игрок не заметил четкой системы
-            realChance += (Math.random() * 2) - 1; 
-            if (realChance < 0) realChance = 0.01;
+// Добавляем каплю рандома
+realChance += (Math.random() * 1) - 0.5;
 
             const rand = Math.random() * 100;
             const isWin = rand <= realChance; // Проверка по скрытому шансу
