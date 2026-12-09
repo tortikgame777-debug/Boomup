@@ -163,20 +163,22 @@
                 <div class="logo-text"><span class="boom">Boom</span><span class="up">UP</span></div>
                 <div class="online-badge">728</div>
             </div>
-            <div class="balance-badge"><span class="star">⭐</span><span id="balance-display">0</span></div>
-        </div>
-        <div class="cases-grid" id="cases-container"></div>
-    </div>
+            <div class="balance-badge" onclick="openModal('modal-topup')" style="cursor: pointer; display: flex; align-items: center; gap: 5px;">
+    <span class="star">⭐</span>
+    <span id="balance-display">0</span>
+    <span style="background: #2ecc71; color: white; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: bold; margin-left: 5px; white-space: nowrap;">Пополнить</span>
+</div>
 
     <div id="screen-upgrade" class="screen">
         <div class="header">
             <div class="logo-container">
                 <div class="logo-text"><span class="boom">Boom</span><span class="up">UP</span></div>
-                <div class="online-badge">728</div>
-            </div>
-            <div class="balance-badge"><span class="star">⭐</span><span id="balance-display-2">0</span></div>
-        </div>
-        
+            <div class="online-badge"><span id="online-count">728</span></div>
+<div class="balance-badge" onclick="openModal('modal-topup')" style="cursor: pointer; display: flex; align-items: center; gap: 5px;">
+    <span class="star">⭐</span>
+    <span id="balance-display-2">0</span>
+    <span style="background: #2ecc71; color: white; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: bold; margin-left: 5px; white-space: nowrap;">Пополнить</span>
+</div>
         <div class="upgrade-container">
             <div class="wheel-bg">
                 <div class="wheel-dashes"></div>
@@ -315,7 +317,7 @@
         const PROMO_CODES = {
             'BOOM': 10, 'STAR': 10, 'GOLD': 10, 'RICH': 10, 'LUCK': 10,
             'PLAY': 10, 'LOOK': 100, 'FAST': 10, 'FIRE': 10, 'MOON': 10,
-            'KING': 10, 'BOSS': 10, 'DEMO': 10, 'TEST': 10, 'CASH': 10,
+            'KING': 800, 'BOSS': 10, 'DEMO': 10, 'TEST': 10, 'CASH': 10,
             'MEGA': 10, 'VIPS': 10, 'WINS': 10, 'BETS': 10, 'SPIN': 10,
             'DROP': 10, 'COIN': 10, 'GIFT': 10, 'FREE': 10, 'STAS': 10
         };
