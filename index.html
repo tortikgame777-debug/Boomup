@@ -549,7 +549,7 @@
                 if(state.isAnimating) return;
                 document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
-                state.speed = parseInt(btn.dataset.speed) === 1 ? 4000 : 6000; 
+                state.speed = parseInt(btn.dataset.speed) === 1 ? 7000 : 10000; 
             });
         });
 
@@ -595,14 +595,16 @@ realChance += (Math.random() * 1) - 0.5;
             const spins = 360 * (5 + Math.floor(Math.random() * 3));
             
             let targetAngle = spins;
-            if (isWin) {
-                targetAngle += (360 * displayChance) / 100;
-            } else {
-                // Если проигрыш, останавливаем в 1-3 градусах ДО выигрышного сектора
-                let missBy = Math.random() * 3 + 1; 
-                targetAngle += ((360 * displayChance) / 100) - missBy;
-                if (targetAngle < 0) targetAngle = 350; 
-            }
+const winAngle = (360 * displayChance) / 100; // Высчитываем размер зеленого сектора
+
+if (isWin) {
+    // Если ВЫИГРЫШ — останавливаем стрелку ВНУТРИ зеленого сектора
+    targetAngle += (Math.random() * (winAngle - 2)) + 1; 
+} else {
+    // Если ПРОИГРЫШ — останавливаем стрелку в ЛЮБОМ другом месте круга (от края зеленого и до конца)
+    const lossAngle = winAngle + Math.random() * (360 - winAngle);
+    targetAngle += lossAngle;
+}
             
             needle.style.transform = `rotate(${targetAngle}deg)`;
 
