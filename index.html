@@ -606,26 +606,32 @@ if (isWin) {
     targetAngle += lossAngle;
 }
             
-            needle.style.transform = `rotate(${targetAngle}deg)`;
+            needle.offsetHeight; // ВАЖНО: заставляет анимацию запускаться мгновенно, без лагов
+needle.style.transform = `rotate(${targetAngle}deg)`;
 
-            setTimeout(() => {
-                state.isAnimating = false;
-                
-                if (isWin) {
-                    state.balance += winAmount;
-                    state.totalWon += winAmount;
-                    updateAllBalances(); saveState();
-                    showWin(`+${winAmount} ⭐`, winAmount);
-                } else {
-                    showWin(`❌ Проигрыш`, 0);
-                }
-                
-                setTimeout(() => {
-                    needle.style.transition = 'none';
-                    needle.style.transform = 'rotate(0deg)';
-                }, 1000);
+setTimeout(() => {
+    // state.isAnimating = false; <-- Мы убрали её отсюда, чтобы кнопка не разблокировалась раньше времени
 
-            }, state.speed + 100);
+    if (isWin) {
+        state.balance += winAmount;
+        state.totalWon += winAmount;
+        updateAllBalances(); saveState();
+        showWin(`+$${winAmount} ⭐`, winAmount);
+    } else {
+        showWin(`❌ Проигрыш`, 0);
+    }
+
+    setTimeout(() => {
+        needle.style.transition = 'none';
+        needle.style.transform = 'rotate(0deg)';
+        
+        // Разблокируем кнопку только после того, как колесо вернулось на 0
+        setTimeout(() => {
+            state.isAnimating = false;
+        }, 100);
+
+    }, 1000);
+}, state.speed + 100);
         });
 
         document.querySelectorAll('.nav-btn').forEach(btn => {
