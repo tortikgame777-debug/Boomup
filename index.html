@@ -711,16 +711,24 @@ setTimeout(() => {
             closeModal('modal-withdraw');
             document.getElementById('withdraw-amount').value = '';
 
-            try {
-                const apiUrl = CONFIG.API_URL;
-                await fetch(`${apiUrl}/notify-withdraw`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ user_id: state.userId, user_name: state.userName, amount: amount })
-                });
-                showWin(`Заявка на ${amount} ⭐ (комиссия ${CONFIG.GIFT_FEE}⭐) отправлена админу!`, 0);
-            } catch(e) { alert('Ошибка сервера. Напишите админу.'); }
-        });
+            
+
+    // Формируем текст сообщения для тебя
+    const userId = state.userId || (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe.user ? window.Telegram.WebApp.initDataUnsafe.user.id : 'неизвестен');
+    const messageText = `Здравствуйте! Хочу вывести ${amount} звезд. Мой ID: ${userId}`;
+    const encodedText = encodeURIComponent(messageText);
+
+    // Перекидываем игрока в твой чат (@Boomupadmin)
+    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+        window.Telegram.WebApp.openTelegramLink(`https://t.me/Boomupadmin?text=${encodedText}`);
+    } else {
+        window.open(`https://t.me/Boomupadmin?text=${encodedText}`, '_blank');
+    }
+    
+    // Показываем сообщение об успехе
+    showWin(`Вы перенаправлены в чат с админом для вывода ${amount} ⭐`, 0);
+
+}); // <--- ВОТ ЭТА СКОБКА ЗАКРЫВАЕТ КНОПКУ ВЫВОДА
 
         // ПРОМОКОДЫ
         document.getElementById('promo-confirm').addEventListener('click', () => {
@@ -744,4 +752,3 @@ setTimeout(() => {
     </script>
 </body>
 </html>
-          
