@@ -646,14 +646,14 @@
     });
 
     document.querySelectorAll('.speed-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            if(state.isAnimating) return;
-            document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            state.speed = parseInt(btn.dataset.speed) === 1 ? 10000 : 12000; 
-        });
+    btn.addEventListener('click', () => {
+        if(state.isAnimating) return;
+        document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        // 2000 мс = 2 сек (Быстрая), 5000 мс = 5 сек (Обычная)
+        state.speed = parseInt(btn.dataset.speed) === 1 ? 2000 : 5000; 
     });
-
+});
     document.getElementById('btn-upgrade-main').addEventListener('click', () => {
         if (state.isAnimating) return;
         if (state.bet > state.balance) { showWin('Недостаточно звёзд!', 0); return; }
@@ -676,7 +676,7 @@
 
         const needle = document.getElementById('wheel-needle-container');
         
-        // Плавная анимация 120 FPS
+        // Плавная анимация 30 FPS
         needle.style.willChange = 'transform';
         needle.style.transition = `transform ${state.speed}ms cubic-bezier(0.1, 0.8, 0.2, 1)`;
         
