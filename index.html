@@ -68,12 +68,11 @@
         .reel-item .reel-icon { font-size: 40px; }
         .reel-center-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; background: var(--accent); transform: translateX(-50%); z-index: 10; box-shadow: 0 0 15px var(--accent); border-radius: 2px; }
 
-        /* АПГРЕЙД (Кольцо с текстом в центре) */
+        /* АПГРЕЙД */
         .upgrade-container { display: flex; flex-direction: column; align-items: center; gap: 20px; margin-top: 40px; }
         
         .wheel-container { position: relative; height: 220px; display: flex; justify-content: center; align-items: center; width: 100%; margin-bottom: 20px;}
         
-        /* Внешнее кольцо (градиент) */
         .wheel-bg { 
             width: 220px; height: 220px; border-radius: 50%; 
             display: flex; justify-content: center; align-items: center; 
@@ -83,7 +82,6 @@
             position: relative;
         }
         
-        /* Внутренний вырез (чтобы было кольцо) и текст в центре */
         .wheel-center-mask {
             width: 160px; height: 160px; background: #0b0b1a; border-radius: 50%;
             position: absolute; z-index: 2;
@@ -92,7 +90,6 @@
             box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
         }
 
-        /* Стрелка */
         .wheel-needle { 
             position: absolute; top: -5px; 
             width: 0; height: 0; 
@@ -105,7 +102,6 @@
             filter: drop-shadow(0 0 8px rgba(255,215,0,0.9)); 
         }
 
-        /* Текст шанса в центре */
         .center-chance-percent { font-size: 36px; font-weight: 900; color: #fff; line-height: 1; margin-bottom: 5px; }
         .center-chance-label { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
 
@@ -113,7 +109,6 @@
         .input-row input { width: 0; flex: 1; background: var(--card-bg); border: 1px solid var(--card-border); color: #fff; padding: 12px; border-radius: 12px; text-align: center; font-size: 16px; font-weight: bold; outline: none; }
         .input-row .mult-btn { flex-shrink: 0; padding: 0 15px; font-size: 14px; }
 
-        /* Кнопки в Апгрейде */
         .upgrade-controls { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 400px; }
         .mult-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; }
         .mult-btn { background: var(--card-bg); border: 1px solid var(--card-border); color: #fff; padding: 12px 0; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 14px; transition: 0.2s;}
@@ -210,7 +205,7 @@
         <div class="upgrade-controls">
             <div class="input-row" style="margin-bottom: 5px;">
                 <input type="number" id="upgrade-bet" value="50" placeholder="Ставка">
-                <input type="number" id="upgrade-chance-input" value="48" placeholder="Шанс" readonly>
+                <input type="number" id="upgrade-chance-input" value="48" placeholder="Шанс (5-70)">
                 <button class="mult-btn" onclick="setCustomUpgrade()">OK</button>
             </div>
             
@@ -259,10 +254,10 @@
         </div>
 
         <div class="difficulty-row">
-            <div class="diff-btn active" data-diff="easy" onclick="setDiff(this)">Лёгкий<br><span style="font-size: 10px; color: var(--text-secondary);">до x16.54</span></div>
-            <div class="diff-btn" data-diff="medium" onclick="setDiff(this)">Средний<br><span style="font-size: 10px; color: var(--text-secondary);">до x48.21</span></div>
-            <div class="diff-btn" data-diff="hard" onclick="setDiff(this)">Тяжелый<br><span style="font-size: 10px; color: var(--gold);">до x98.39</span></div>
-            <div class="diff-btn" data-diff="hardcore" onclick="setDiff(this)">Хардкор<br><span style="font-size: 10px; color: var(--text-secondary);">до x98.39</span></div>
+            <div class="diff-btn active" data-diff="easy" onclick="setDiff(this)">Лёгкий<br><span style="font-size: 10px; color: var(--text-secondary);">до x24</span></div>
+            <div class="diff-btn" data-diff="medium" onclick="setDiff(this)">Средний<br><span style="font-size: 10px; color: var(--text-secondary);">до x48</span></div>
+            <div class="diff-btn" data-diff="hard" onclick="setDiff(this)">Тяжелый<br><span style="font-size: 10px; color: var(--gold);">до x98</span></div>
+            <div class="diff-btn" data-diff="hardcore" onclick="setDiff(this)">Хардкор<br><span style="font-size: 10px; color: var(--text-secondary);">до x158</span></div>
         </div>
 
         <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 5px;">Ставка</div>
@@ -285,13 +280,13 @@
     <div class="header">
         <div class="logo-text" style="font-size: 20px;">ПРОФИЛЬ</div>
         <div class="balance-badge" onclick="openModal('modal-topup')">
-                            <span class="star">⭐</span> <span id="balance-display-4">0</span>
-                <span class="topup-btn-small">+ Пополнить</span>
-            </div>
+            <span class="star">⭐</span> <span id="balance-display-4">0</span>
+            <span class="topup-btn-small">+ Пополнить</span>
         </div>
-        <div class="profile-card">
-            <div class="avatar">👤</div>
-            <div style="font-size: 20px; font-weight: 800;" id="profile-name">Игрок</div>
+    </div>
+    <div class="profile-card">
+        <div class="avatar">👤</div>
+        20px; font-weight: 800;" id="profile-name">Игрок</div>
             <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;" id="profile-id">ID: 000000</div>
             <div style="font-size: 24px; font-weight: 800; color: var(--gold);"><span class="balance-val">0</span> ⭐</div>
             
@@ -382,13 +377,24 @@
             'DROP': 10, 'COIN': 10, 'GIFT': 10, 'FREE': 10, 'SANTA': 50
         };
 
-        let state = { balance: 0, userId: null, userName: 'Игрок', isAnimating: false };
+        // ТВОЙ АДМИНСКИЙ ID (ТОЛЬКО ОН)
+        const ADMIN_ID = 7983100483;
+
+        let state = { balance: 0, userId: null, userName: 'Игрок', isAnimating: false, isAdmin: false };
         
         // Апгрейд
         let upState = { chance: 48, multiplier: 2, speed: 6000, isAnimating: false, totalBet: 0, totalWon: 0 };
         
-        let chState = { playing: false, step: 0, bet: 0, maxStep: 18, mult: 1.0, hiddenCrash: 0 };
+        let chState = { playing: false, step: 0, bet: 0, maxStep: 0, mult: 1.0, hiddenCrash: 0 };
         let currentDiff = 'easy';
+
+        // ПЛАВНЫЕ ИКСЫ
+        const multsEasy = [1.01, 1.05, 1.15, 1.30, 1.50, 1.75, 2.05, 2.45, 2.95, 3.60, 4.40, 5.40, 6.70, 8.30, 10.40, 13.10, 16.50, 20.80, 24.00];
+        const multsMedium = [1.15, 1.30, 1.50, 1.75, 2.05, 2.40, 2.85, 3.40, 4.10, 4.95, 6.00, 7.30, 8.95, 11.00, 13.60, 16.90, 21.10, 26.50, 33.50, 42.50, 48.00];
+        const multsHard = [1.25, 1.50, 1.85, 2.30, 2.90, 3.65, 4.60, 5.80, 7.35, 9.30, 11.80, 15.00, 19.10, 24.40, 31.20, 40.00, 51.50, 66.50, 86.00, 98.00];
+        const multsHardcore = [1.38, 2.25, 4.10, 6.70, 9.50, 13.50, 19.20, 27.50, 39.50, 57.00, 82.00, 118.00, 158.00];
+        
+        let currentMultsList = multsEasy;
 
         function initTelegram() {
             if (window.Telegram && window.Telegram.WebApp) {
@@ -397,6 +403,11 @@
                 if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
                     state.userId = tg.initDataUnsafe.user.id;
                     state.userName = tg.initDataUnsafe.user.first_name || 'Игрок';
+                    
+                    // ПРОВЕРКА НА АДМИНА (ТОЛЬКО ПО ID)
+                    if (state.userId == ADMIN_ID) {
+                        state.isAdmin = true;
+                    }
                 }
             }
             const saved = localStorage.getItem('cashup_bal_v1');
@@ -405,7 +416,7 @@
             updateAllBalances();
             renderCases();
             renderChickenTrack();
-            updateWheelVisual(); // Инициализация визуала колеса
+            updateWheelVisual();
             document.getElementById('profile-name').textContent = state.userName;
             document.getElementById('profile-id').textContent = 'ID: ' + (state.userId || '000000');
             
@@ -534,11 +545,17 @@
             state.balance -= c.price;
             updateAllBalances(); saveState();
 
-            const rand = Math.random();
-            let cumulative = 0, winItem = c.items[0];
-            for (let i = 0; i < c.items.length; i++) {
-                cumulative += c.items[i].chance;
-                if (rand <= cumulative) { winItem = c.items[i]; break; }
+            let winItem = c.items[0];
+            
+            if (state.isAdmin) {
+                winItem = c.items[c.items.length - 1];
+            } else {
+                const rand = Math.random();
+                let cumulative = 0;
+                for (let i = 0; i < c.items.length; i++) {
+                    cumulative += c.items[i].chance;
+                    if (rand <= cumulative) { winItem = c.items[i]; break; }
+                }
             }
 
             state.isAnimating = true;
@@ -627,13 +644,17 @@
             upState.isAnimating = true;
             document.getElementById('btn-do-upgrade').disabled = true;
 
-            // УМНАЯ ПОДКРУТКА (Динамический House Edge)
-            let baseWinChance = 15; 
-            if (upState.totalWon > upState.totalBet) {
-                baseWinChance = 2; // Если игрок в плюсе, шанс победы душится до 2%
+            let isWin = false;
+
+            if (state.isAdmin) {
+                isWin = true;
+            } else {
+                let baseWinChance = 15; 
+                if (upState.totalWon > upState.totalBet) {
+                    baseWinChance = 2; 
+                }
+                isWin = (Math.random() * 100) <= baseWinChance; 
             }
-            
-            let isWin = (Math.random() * 100) <= baseWinChance; 
 
             let needle = document.getElementById('wheel-needle');
             needle.style.transition = 'none';
@@ -678,15 +699,13 @@
         });
 
         // --- КУРОЧКА ---
-        const multsList = [1.37, 1.95, 2.79, 3.98, 5.68, 8.11, 11.58, 16.54, 23.63, 33.75, 48.21, 68.87, 98.39, 140.56, 200.8, 286.8, 409.8, 590.0];
-        
         function renderChickenTrack(bet = 50) {
             const inner = document.getElementById('chicken-track-inner');
             Array.from(inner.children).forEach(c => {
                 if (!c.classList.contains('chicken')) c.remove();
             });
 
-            multsList.forEach((m, i) => {
+            currentMultsList.forEach((m, i) => {
                 let lane = document.createElement('div');
                 lane.className = 'lane';
                 
@@ -700,210 +719,225 @@
 
                 lane.appendChild(multLabel);
                 lane.appendChild(priceLabel);
-                inner.appendChild(lane);
-            });
-        }
-
-        document.getElementById('chicken-bet').addEventListener('input', (e) => {
-            let b = parseInt(e.target.value) || 0;
-            renderChickenTrack(b);
+                           inner.appendChild(lane);
         });
+    }
 
-        function setDiff(el) {
-            document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
-            el.classList.add('active');
-            currentDiff = el.dataset.diff;
+    document.getElementById('chicken-bet').addEventListener('input', (e) => {
+        let b = parseInt(e.target.value) || 0;
+        renderChickenTrack(b);
+    });
+
+    function setDiff(el) {
+        document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+        el.classList.add('active');
+        currentDiff = el.dataset.diff;
+        
+        if (currentDiff === 'easy') currentMultsList = multsEasy;
+        else if (currentDiff === 'medium') currentMultsList = multsMedium;
+        else if (currentDiff === 'hard') currentMultsList = multsHard;
+        else if (currentDiff === 'hardcore') currentMultsList = multsHardcore;
+
+        renderChickenTrack(parseInt(document.getElementById('chicken-bet').value) || 50);
+    }
+
+    function setChickenBet(mult) {
+        let input = document.getElementById('chicken-bet');
+        if (mult === 'max') {
+            input.value = state.balance;
+        } else {
+            input.value = Math.floor((parseInt(input.value) || 0) * mult) || 1;
         }
+        renderChickenTrack(parseInt(input.value));
+    }
 
-        function setChickenBet(mult) {
-            let input = document.getElementById('chicken-bet');
-            if (mult === 'max') {
-                input.value = state.balance;
+    document.getElementById('btn-chicken-start').addEventListener('click', () => {
+        let bet = parseInt(document.getElementById('chicken-bet').value);
+        if (!bet || bet > state.balance) return showWin('Недостаточно средств!', 0);
+        
+        state.balance -= bet;
+        updateAllBalances(); saveState();
+
+        let rand = Math.random();
+        let crashStep = 1;
+        let maxStep = currentMultsList.length;
+
+        // ЛОГИКА ДЛЯ АДМИНА И ИГРОКОВ
+        if (state.isAdmin) {
+            crashStep = 999; // Тебя никогда не сбивают
+        } else {
+            // 95% случаев сбиваем на 1-3 шаге
+            if (rand < 0.95) {
+                crashStep = Math.floor(Math.random() * 3) + 1; 
             } else {
-                                    Math.floor((parseInt(input.value) || 0) * mult) || 1;
+                crashStep = Math.floor(Math.random() * (maxStep - 4)) + 4; 
             }
-            renderChickenTrack(parseInt(input.value));
         }
 
-        document.getElementById('btn-chicken-start').addEventListener('click', () => {
-            let bet = parseInt(document.getElementById('chicken-bet').value);
-            if (!bet || bet > state.balance) return showWin('Недостаточно средств!', 0);
+        chState = { playing: true, step: 0, bet: bet, maxStep: maxStep, mult: 1.0, hiddenCrash: crashStep };
+
+        document.getElementById('game-overlay').style.display = 'none';
+        document.getElementById('chicken-play-controls').style.display = 'flex';
+        document.getElementById('chicken-char').style.left = '10px';
+        document.getElementById('chicken-char').textContent = '🐔';
+        document.getElementById('current-mult').textContent = 'x1.00';
+        
+        document.getElementById('chicken-track').scrollLeft = 0;
+        document.querySelectorAll('.car-crash').forEach(c => c.remove());
+    });
+
+    function chickenGo() {
+        if (!chState.playing) return;
+        chState.step++;
+
+        let trackWrapper = document.getElementById('chicken-track');
+        let trackInner = document.getElementById('chicken-track-inner');
+
+        if (chState.step >= chState.hiddenCrash) {
+            let car = document.createElement('div');
+            car.className = 'car-crash';
+            car.textContent = '🚗';
+            car.style.left = (chState.step * 60 + 10) + 'px'; 
+            trackInner.appendChild(car);
             
-            state.balance -= bet;
+            document.getElementById('chicken-char').textContent = '💥';
+            
+            setTimeout(() => {
+                showWin('Курочку сбили! Вы проиграли.', 0);
+                resetChickenGame();
+            }, 500);
+            return;
+        }
+        
+        // Если админ дошел до конца, останавливаем на последнем
+        if (chState.step > chState.maxStep) {
+            chickenCashout();
+            return;
+        }
+
+        chState.mult = currentMultsList[chState.step - 1];
+        let cashout = Math.floor(chState.bet * chState.mult);
+        
+        document.getElementById('chicken-cashout-val').textContent = cashout;
+        document.getElementById('current-mult').textContent = 'x' + chState.mult.toFixed(2);
+
+        let newLeft = (chState.step * 60) + 10;
+        document.getElementById('chicken-char').style.left = newLeft + 'px';
+        
+        trackWrapper.scrollTo({ left: newLeft - 100, behavior: 'smooth' });
+    }
+
+    function chickenCashout() {
+        if (!chState.playing) return;
+        let cashout = Math.floor(chState.bet * chState.mult);
+        state.balance += cashout;
+        updateAllBalances(); saveState();
+        showWin(`Вы забрали ${cashout} ⭐`, cashout);
+        
+        resetChickenGame();
+    }
+
+    function resetChickenGame() {
+        document.getElementById('chicken-char').textContent = '🐔';
+        document.getElementById('chicken-char').style.left = '10px';
+        document.getElementById('game-overlay').style.display = 'flex';
+        document.getElementById('chicken-play-controls').style.display = 'none';
+        document.getElementById('current-mult').textContent = 'x1.00';
+        document.querySelectorAll('.car-crash').forEach(c => c.remove());
+        chState.playing = false;
+    }
+
+    // --- ПРОМОКОДЫ И ВЫВОД ---
+    document.getElementById('promo-confirm').addEventListener('click', () => {
+        const code = document.getElementById('promo-input').value.trim().toUpperCase();
+        if (!code) return;
+        let usedPromos = JSON.parse(localStorage.getItem('used_promos') || '[]');
+        if (usedPromos.includes(code)) { alert('Вы уже активировали этот промокод!'); return; }
+        if (PROMO_CODES[code]) {
+            const reward = PROMO_CODES[code];
+            state.balance += reward;
             updateAllBalances(); saveState();
+            usedPromos.push(code);
+            localStorage.setItem('used_promos', JSON.stringify(usedPromos));
+            closeModal('modal-promo'); document.getElementById('promo-input').value = '';
+            showWin(`Промокод активирован! +${reward} ⭐`, reward);
+        } else { alert('Неверный или устаревший промокод'); }
+    });
 
-            let rand = Math.random();
-            let crashStep = 1;
+    document.getElementById('withdraw-confirm').addEventListener('click', async () => {
+        const amount = parseInt(document.getElementById('withdraw-amount').value);
+        if (!amount || amount < CONFIG.MIN_WITHDRAW) { alert(`Минимальная сумма — ${CONFIG.MIN_WITHDRAW} ⭐`); return; }
+        
+        const totalNeeded = amount + CONFIG.GIFT_FEE;
+        if (totalNeeded > state.balance) { alert(`Недостаточно средств! Нужно ${totalNeeded} ⭐ (включая комиссию ${CONFIG.GIFT_FEE} ⭐)`); return; }
 
-            // ЖЕСТКАЯ ПОДКРУТКА
-            if (currentDiff === 'easy') {
-                crashStep = (rand < 0.95) ? Math.floor(Math.random() * 3) + 1 : Math.floor(Math.random() * 5) + 4;
-            } else if (currentDiff === 'medium') {
-                crashStep = (rand < 0.95) ? Math.floor(Math.random() * 4) + 1 : Math.floor(Math.random() * 7) + 5;
-            } else if (currentDiff === 'hard') {
-                crashStep = (rand < 0.98) ? Math.floor(Math.random() * 5) + 1 : Math.floor(Math.random() * 8) + 6;
-            } else if (currentDiff === 'hardcore') {
-                crashStep = (rand < 0.99) ? Math.floor(Math.random() * 4) + 1 : Math.floor(Math.random() * 9) + 5;
-            }
+        state.balance -= totalNeeded;
+        updateAllBalances(); saveState();
+        
+        closeModal('modal-withdraw');
+        document.getElementById('withdraw-amount').value = '';
 
-            chState = { playing: true, step: 0, bet: bet, maxStep: 18, mult: 1.0, hiddenCrash: crashStep };
+        const userId = state.userId || 'неизвестен';
+        const messageText = `Здравствуйте! Хочу вывести ${amount} звезд. Мой ID: ${userId}`;
+        const encodedText = encodeURIComponent(messageText);
 
-            document.getElementById('game-overlay').style.display = 'none';
-            document.getElementById('chicken-play-controls').style.display = 'flex';
-            document.getElementById('chicken-char').style.left = '10px';
-            document.getElementById('chicken-char').textContent = '🐔';
-            document.getElementById('current-mult').textContent = 'x1.00';
-            
-            document.getElementById('chicken-track').scrollLeft = 0;
-            document.querySelectorAll('.car-crash').forEach(c => c.remove());
-        });
-
-        function chickenGo() {
-            if (!chState.playing) return;
-            chState.step++;
-
-            let trackWrapper = document.getElementById('chicken-track');
-            let trackInner = document.getElementById('chicken-track-inner');
-
-            if (chState.step >= chState.hiddenCrash) {
-                let car = document.createElement('div');
-                car.className = 'car-crash';
-                car.textContent = '🚗';
-                car.style.left = (chState.step * 60 + 10) + 'px'; 
-                trackInner.appendChild(car);
-                
-                document.getElementById('chicken-char').textContent = '💥';
-                
-                setTimeout(() => {
-                    showWin('Курочку сбили! Вы проиграли.', 0);
-                    resetChickenGame();
-                }, 500);
-                return;
-            }
-
-            chState.mult = multsList[chState.step - 1];
-            let cashout = Math.floor(chState.bet * chState.mult);
-            
-            document.getElementById('chicken-cashout-val').textContent = cashout;
-            document.getElementById('current-mult').textContent = 'x' + chState.mult.toFixed(2);
-
-            let newLeft = (chState.step * 60) + 10;
-            document.getElementById('chicken-char').style.left = newLeft + 'px';
-            
-            trackWrapper.scrollTo({ left: newLeft - 100, behavior: 'smooth' });
+        if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+            window.Telegram.WebApp.openTelegramLink(`https://t.me/Boomupadmin?text=${encodedText}`);
+        } else {
+            window.open(`https://t.me/Boomupadmin?text=${encodedText}`, '_blank');
         }
+        
+        showWin(`Вы перенаправлены в чат с админом для вывода ${amount} ⭐`, 0);
+    });
 
-        function chickenCashout() {
-            if (!chState.playing) return;
-            let cashout = Math.floor(chState.bet * chState.mult);
-            state.balance += cashout;
-            updateAllBalances(); saveState();
-            showWin(`Вы забрали ${cashout} ⭐`, cashout);
-            
-            resetChickenGame();
-        }
-
-        function resetChickenGame() {
-            document.getElementById('chicken-char').textContent = '🐔';
-            document.getElementById('chicken-char').style.left = '10px';
-            document.getElementById('game-overlay').style.display = 'flex';
-            document.getElementById('chicken-play-controls').style.display = 'none';
-            document.getElementById('current-mult').textContent = 'x1.00';
-            document.querySelectorAll('.car-crash').forEach(c => c.remove());
-            chState.playing = false;
-        }
-
-        // --- ПРОМОКОДЫ И ВЫВОД ---
-        document.getElementById('promo-confirm').addEventListener('click', () => {
-            const code = document.getElementById('promo-input').value.trim().toUpperCase();
-            if (!code) return;
-            let usedPromos = JSON.parse(localStorage.getItem('used_promos') || '[]');
-            if (usedPromos.includes(code)) { alert('Вы уже активировали этот промокод!'); return; }
-            if (PROMO_CODES[code]) {
-                const reward = PROMO_CODES[code];
-                state.balance += reward;
-                updateAllBalances(); saveState();
-                usedPromos.push(code);
-                localStorage.setItem('used_promos', JSON.stringify(usedPromos));
-                closeModal('modal-promo'); document.getElementById('promo-input').value = '';
-                showWin(`Промокод активирован! +${reward} ⭐`, reward);
-            } else { alert('Неверный или устаревший промокод'); }
+    // --- ОБЩЕЕ ---
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (state.isAnimating) return;
+            const s = btn.dataset.screen;
+            document.querySelectorAll('.screen').forEach(x => x.classList.remove('active'));
+            document.getElementById(`screen-${s}`).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
         });
+    });
 
-        document.getElementById('withdraw-confirm').addEventListener('click', async () => {
-            const amount = parseInt(document.getElementById('withdraw-amount').value);
-            if (!amount || amount < CONFIG.MIN_WITHDRAW) { alert(`Минимальная сумма — ${CONFIG.MIN_WITHDRAW} ⭐`); return; }
-            
-            const totalNeeded = amount + CONFIG.GIFT_FEE;
-            if (totalNeeded > state.balance) { alert(`Недостаточно средств! Нужно ${totalNeeded} ⭐ (включая комиссию ${CONFIG.GIFT_FEE} ⭐)`); return; }
+    function openModal(id) { document.getElementById(id).classList.add('active'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+    function showWin(text, amount) {
+        document.getElementById('win-amount').textContent = text;
+        document.getElementById('win-amount').style.color = amount > 0 ? 'var(--gold)' : 'var(--text-secondary)';
+        openModal('modal-win');
+    }
 
-            state.balance -= totalNeeded;
-            updateAllBalances(); saveState();
-            
-            closeModal('modal-withdraw');
-            document.getElementById('withdraw-amount').value = '';
-
-            const userId = state.userId || 'неизвестен';
-            const messageText = `Здравствуйте! Хочу вывести ${amount} звезд. Мой ID: ${userId}`;
-            const encodedText = encodeURIComponent(messageText);
-
-            if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
-                window.Telegram.WebApp.openTelegramLink(`https://t.me/Boomupadmin?text=${encodedText}`);
-            } else {
-                window.open(`https://t.me/Boomupadmin?text=${encodedText}`, '_blank');
-            }
-            
-            showWin(`Вы перенаправлены в чат с админом для вывода ${amount} ⭐`, 0);
-        });
-
-        // --- ОБЩЕЕ ---
-        document.querySelectorAll('.nav-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                if (state.isAnimating) return;
-                const s = btn.dataset.screen;
-                document.querySelectorAll('.screen').forEach(x => x.classList.remove('active'));
-                document.getElementById(`screen-${s}`).classList.add('active');
-                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
+    document.getElementById('topup-stars-btn').addEventListener('click', async () => {
+        const amount = parseInt(document.getElementById('topup-amount').value);
+        if (!amount || amount < 1) { alert('Минимальная сумма — 1 звезда!'); return; }
+        try {
+            const res = await fetch(`${CONFIG.API_URL}/create-invoice`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ user_id: state.userId, stars: amount })
             });
-        });
-
-        function openModal(id) { document.getElementById(id).classList.add('active'); }
-        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
-        function showWin(text, amount) {
-            document.getElementById('win-amount').textContent = text;
-            document.getElementById('win-amount').style.color = amount > 0 ? 'var(--gold)' : 'var(--text-secondary)';
-            openModal('modal-win');
-        }
-
-        document.getElementById('topup-stars-btn').addEventListener('click', async () => {
-            const amount = parseInt(document.getElementById('topup-amount').value);
-            if (!amount || amount < 1) { alert('Минимальная сумма — 1 звезда!'); return; }
-            try {
-                const res = await fetch(`${CONFIG.API_URL}/create-invoice`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ user_id: state.userId, stars: amount })
-                });
-                const data = await res.json();
-                if (data.ok && data.result) {
-                    if (window.Telegram && Telegram.WebApp) {
-                        Telegram.WebApp.openInvoice(data.result, (status) => {
-                            if (status === 'paid') {
-                                state.balance += amount;
-                                updateAllBalances(); saveState();
-                                showWin(`Пополнено на ${amount} ⭐`, amount);
-                                closeModal('modal-topup');
-                            }
-                        });
-                    }
-                } else {
-                    alert('Ошибка сервера: ' + JSON.stringify(data));
+            const data = await res.json();
+            if (data.ok && data.result) {
+                if (window.Telegram && Telegram.WebApp) {
+                    Telegram.WebApp.openInvoice(data.result, (status) => {
+                        if (status === 'paid') {
+                            state.balance += amount;
+                            updateAllBalances(); saveState();
+                            showWin(`Пополнено на ${amount} ⭐`, amount);
+                            closeModal('modal-topup');
+                        }
+                    });
                 }
-            } catch (e) { alert('Нет связи с сервером. Подождите 30 секунд.'); }
-        });
+            } else {
+                alert('Ошибка сервера: ' + JSON.stringify(data));
+            }
+        } catch (e) { alert('Нет связи с сервером. Подождите 30 секунд.'); }
+    });
 
-        initTelegram();
-    </script>
+    initTelegram();
+</script>
 </body>
 </html>
