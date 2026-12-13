@@ -17,7 +17,7 @@
             --accent2: #9c6aff; 
             --success: #2ecc71; 
             --gold: #ffd700; 
-            --danger: #ff4d4d;
+            --orange: #ffb800;
             --radius: 20px; 
         }
         body { 
@@ -68,13 +68,47 @@
         .reel-item .reel-icon { font-size: 40px; }
         .reel-center-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; background: var(--accent); transform: translateX(-50%); z-index: 10; box-shadow: 0 0 15px var(--accent); border-radius: 2px; }
 
-        /* АПГРЕЙД (Центрированный) */
-        .upgrade-container { display: flex; flex-direction: column; align-items: center; gap: 20px; margin-top: 50px; }
+        /* АПГРЕЙД (Кольцо с текстом в центре) */
+        .upgrade-container { display: flex; flex-direction: column; align-items: center; gap: 20px; margin-top: 40px; }
         
-        .wheel-container { position: relative; height: 180px; display: flex; justify-content: center; align-items: center; width: 100%; margin-bottom: 20px;}
-        .wheel-bg { width: 180px; height: 180px; border-radius: 50%; border: 4px solid #2b2b45; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: inset 0 0 20px rgba(0,0,0,0.5); }
-        .wheel-needle { position: absolute; top: 0px; width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 22px solid var(--gold); transform-origin: 50% 90px; transition: transform 6s cubic-bezier(0.1, 0.8, 0.2, 1); z-index: 10; filter: drop-shadow(0 0 5px rgba(255,215,0,0.8)); }
+        .wheel-container { position: relative; height: 220px; display: flex; justify-content: center; align-items: center; width: 100%; margin-bottom: 20px;}
         
+        /* Внешнее кольцо (градиент) */
+        .wheel-bg { 
+            width: 220px; height: 220px; border-radius: 50%; 
+            display: flex; justify-content: center; align-items: center; 
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            background: conic-gradient(var(--orange) 0deg, #2b2b45 0deg);
+            transition: background 0.3s;
+            position: relative;
+        }
+        
+        /* Внутренний вырез (чтобы было кольцо) и текст в центре */
+        .wheel-center-mask {
+            width: 160px; height: 160px; background: #0b0b1a; border-radius: 50%;
+            position: absolute; z-index: 2;
+            border: 2px solid rgba(255,255,255,0.05);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        /* Стрелка */
+        .wheel-needle { 
+            position: absolute; top: -5px; 
+            width: 0; height: 0; 
+            border-left: 16px solid transparent; 
+            border-right: 16px solid transparent; 
+            border-top: 26px solid var(--gold); 
+            transform-origin: 50% 115px; 
+            transition: transform 6s cubic-bezier(0.1, 0.8, 0.2, 1); 
+            z-index: 10; 
+            filter: drop-shadow(0 0 8px rgba(255,215,0,0.9)); 
+        }
+
+        /* Текст шанса в центре */
+        .center-chance-percent { font-size: 36px; font-weight: 900; color: #fff; line-height: 1; margin-bottom: 5px; }
+        .center-chance-label { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
+
         .input-row { display: flex; gap: 8px; width: 100%; max-width: 400px; }
         .input-row input { width: 0; flex: 1; background: var(--card-bg); border: 1px solid var(--card-border); color: #fff; padding: 12px; border-radius: 12px; text-align: center; font-size: 16px; font-weight: bold; outline: none; }
         .input-row .mult-btn { flex-shrink: 0; padding: 0 15px; font-size: 14px; }
@@ -82,12 +116,14 @@
         /* Кнопки в Апгрейде */
         .upgrade-controls { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 400px; }
         .mult-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; }
-        .mult-btn { background: var(--card-bg); border: 1px solid var(--card-border); color: #fff; padding: 12px 0; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 14px; }
+        .mult-btn { background: var(--card-bg); border: 1px solid var(--card-border); color: #fff; padding: 12px 0; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 14px; transition: 0.2s;}
+        .mult-btn:active { background: #2b2b45; }
         .speed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
         .speed-btn { background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text-secondary); padding: 12px 0; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 14px; transition: 0.2s; }
         .speed-btn.active { background: var(--accent); color: #fff; border-color: transparent; }
 
         .btn-main { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border: none; padding: 16px; border-radius: 12px; font-weight: bold; font-size: 16px; width: 100%; max-width: 400px; cursor: pointer; margin-top: 10px; }
+        .btn-main:disabled { opacity: 0.5; cursor: not-allowed; }
 
         /* КУРОЧКА */
         .chicken-game { display: flex; flex-direction: column; gap: 15px; width: 100%; }
@@ -98,7 +134,7 @@
         .lane-mult { font-size: 12px; color: var(--text-secondary); font-weight: bold; background: rgba(255,255,255,0.05); padding: 2px 6px; border-radius: 10px; margin-bottom: 5px;}
         .lane-price { font-size: 13px; color: var(--gold); font-weight: bold; display: flex; align-items: center; gap: 2px; }
         
-        .chicken { position: absolute; bottom: 90px; font-size: 40px; transition: left 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); z-index: 5; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.6)); left: 10px; }
+        .chicken { position: absolute; bottom: 90px; font-size: 40px; transition: left 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); z-index: 5; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.6)); left: 10px; }
         .car-crash { position: absolute; font-size: 45px; z-index: 10; bottom: 90px; transform: translateX(-50%); }
         
         .game-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(11, 11, 26, 0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 20; backdrop-filter: blur(3px); }
@@ -111,7 +147,6 @@
         .avatar { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 10px; }
         .profile-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
         .profile-btn { padding: 14px; border-radius: 14px; border: 1px solid var(--card-border); background: rgba(255,255,255,0.04); color: var(--text); font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
-        .profile-btn:active { transform: scale(0.96); }
 
         /* Нижнее меню */
         .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-around; padding: 12px 0 20px; background: rgba(11,11,26,0.95); backdrop-filter: blur(20px); border-top: 1px solid var(--card-border); z-index: 100; }
@@ -162,19 +197,20 @@
     </div>
 
     <div class="upgrade-container">
-        
         <div class="wheel-container">
             <div class="wheel-needle" id="wheel-needle"></div>
-            <div class="wheel-bg">
-                <div style="font-size: 36px; font-weight: 900;" id="wheel-chance">48%</div>
-                <div style="font-size: 12px; color: var(--text-secondary);">ШАНС</div>
+            <div class="wheel-bg" id="wheel-visual">
+                <div class="wheel-center-mask">
+                    <div class="center-chance-percent" id="wheel-chance-text">48%</div>
+                    <div class="center-chance-label">ШАНС</div>
+                </div>
             </div>
         </div>
 
         <div class="upgrade-controls">
             <div class="input-row" style="margin-bottom: 5px;">
                 <input type="number" id="upgrade-bet" value="50" placeholder="Ставка">
-                <input type="number" id="upgrade-chance-input" value="48" placeholder="Шанс">
+                <input type="number" id="upgrade-chance-input" value="48" placeholder="Шанс" readonly>
                 <button class="mult-btn" onclick="setCustomUpgrade()">OK</button>
             </div>
             
@@ -223,10 +259,10 @@
         </div>
 
         <div class="difficulty-row">
-            <div class="diff-btn active" data-diff="easy" onclick="setDiff(this)">Лёгкий<br><span style="font-size: 10px; color: var(--text-secondary);">до x14</span></div>
-            <div class="diff-btn" data-diff="medium" onclick="setDiff(this)">Средний<br><span style="font-size: 10px; color: var(--text-secondary);">до x48</span></div>
-            <div class="diff-btn" data-diff="hard" onclick="setDiff(this)">Тяжелый<br><span style="font-size: 10px; color: var(--gold);">до x8.11</span></div>
-            <div class="diff-btn" data-diff="hardcore" onclick="setDiff(this)">Хардкор<br><span style="font-size: 10px; color: var(--text-secondary);">до x3.98</span></div>
+            <div class="diff-btn active" data-diff="easy" onclick="setDiff(this)">Лёгкий<br><span style="font-size: 10px; color: var(--text-secondary);">до x16.54</span></div>
+            <div class="diff-btn" data-diff="medium" onclick="setDiff(this)">Средний<br><span style="font-size: 10px; color: var(--text-secondary);">до x48.21</span></div>
+            <div class="diff-btn" data-diff="hard" onclick="setDiff(this)">Тяжелый<br><span style="font-size: 10px; color: var(--gold);">до x98.39</span></div>
+            <div class="diff-btn" data-diff="hardcore" onclick="setDiff(this)">Хардкор<br><span style="font-size: 10px; color: var(--text-secondary);">до x98.39</span></div>
         </div>
 
         <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 5px;">Ставка</div>
@@ -249,500 +285,540 @@
     <div class="header">
         <div class="logo-text" style="font-size: 20px;">ПРОФИЛЬ</div>
         <div class="balance-badge" onclick="openModal('modal-topup')">
-            <span class="star">⭐</span> <span id="balance-display-4">0</span>
-            <span class="topup-btn-small">+ Пополнить</span>
+                            <span class="star">⭐</span> <span id="balance-display-4">0</span>
+                <span class="topup-btn-small">+ Пополнить</span>
+            </div>
+        </div>
+        <div class="profile-card">
+            <div class="avatar">👤</div>
+            <div style="font-size: 20px; font-weight: 800;" id="profile-name">Игрок</div>
+            <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;" id="profile-id">ID: 000000</div>
+            <div style="font-size: 24px; font-weight: 800; color: var(--gold);"><span class="balance-val">0</span> ⭐</div>
+            
+            <div class="profile-actions">
+                <button class="profile-btn" onclick="openModal('modal-topup')">💳 Пополнить</button>
+                <button class="profile-btn" onclick="openModal('modal-withdraw')">📤 Вывести</button>
+                <button class="profile-btn" style="grid-column: span 2;" onclick="openModal('modal-promo')">🎁 Ввести промокод</button>
+            </div>
         </div>
     </div>
-    <div class="profile-card">
-        <div class="avatar">👤</div>
-        <div style="font-size: 20px; font-weight: 800;" id="profile-name">Игрок</div>
-        <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;" id="profile-id">ID: 000000</div>
-        <div style="font-size: 24px; font-weight: 800; color: var(--gold);"><span class="balance-val">0</span> ⭐</div>
-        
-        <div class="profile-actions">
-            <button class="profile-btn" onclick="openModal('modal-topup')">💳 Пополнить</button>
-            <button class="profile-btn" onclick="openModal('modal-withdraw')">📤 Вывести</button>
-            <button class="profile-btn" style="grid-column: span 2;" onclick="openModal('modal-promo')">🎁 Ввести промокод</button>
-        </div>
-    </div>
-</div>
 
-<!-- НИЖНЯЯ НАВИГАЦИЯ -->
-<div class="bottom-nav">
-    <button class="nav-btn active" data-screen="cases"><span class="icon">🎁</span><span>Кейсы</span></button>
-    <button class="nav-btn" data-screen="upgrade"><span class="icon">🚀</span><span>Апгрейд</span></button>
+    <!-- НИЖНЯЯ НАВИГАЦИЯ -->
+    <div class="bottom-nav">
+        <button class="nav-btn active" data-screen="cases"><span class="icon">🎁</span><span>Кейсы</span></button>
+        <button class="nav-btn" data-screen="upgrade"><span class="icon">🚀</span><span>Апгрейд</span></button>
         <button class="nav-btn" data-screen="chicken"><span class="icon">🐔</span><span>Курочка</span></button>
-    <button class="nav-btn" data-screen="profile"><span class="icon">👤</span><span>Профиль</span></button>
-</div>
+        <button class="nav-btn" data-screen="profile"><span class="icon">👤</span><span>Профиль</span></button>
+    </div>
 
-<!-- МОДАЛКИ -->
-<div class="modal-overlay" id="modal-case-anim" style="background: rgba(0,0,0,0.9);">
-    <div class="modal" style="max-width: 360px; padding: 20px 10px;">
-        <h3 id="case-anim-title">Открываем...</h3>
-        <div class="reel-window">
-            <div class="reel-center-line"></div>
-            <div class="reel-track" id="case-reel-track"></div>
+    <!-- МОДАЛКИ -->
+    <div class="modal-overlay" id="modal-case-anim" style="background: rgba(0,0,0,0.9);">
+        <div class="modal" style="max-width: 360px; padding: 20px 10px;">
+            <h3 id="case-anim-title">Открываем...</h3>
+            <div class="reel-window">
+                <div class="reel-center-line"></div>
+                <div class="reel-track" id="case-reel-track"></div>
+            </div>
+            <div style="text-align:center; color:var(--text-secondary); font-size:14px; margin-top:10px;">Удача решает всё...</div>
         </div>
-        <div style="text-align:center; color:var(--text-secondary); font-size:14px; margin-top:10px;">Удача решает всё...</div>
     </div>
-</div>
 
-<div class="modal-overlay" id="modal-case-info">
-    <div class="modal" style="padding: 20px;">
-        <h3 id="case-info-title">Содержимое</h3>
-        <div class="case-items-grid" id="case-info-grid"></div>
-        <button class="modal-btn secondary" style="margin-top: 15px;" onclick="closeModal('modal-case-info')">Закрыть</button>
+    <div class="modal-overlay" id="modal-case-info">
+        <div class="modal" style="padding: 20px;">
+            <h3 id="case-info-title">Содержимое</h3>
+            <div class="case-items-grid" id="case-info-grid"></div>
+            <button class="modal-btn secondary" style="margin-top: 15px;" onclick="closeModal('modal-case-info')">Закрыть</button>
+        </div>
     </div>
-</div>
 
-<!-- Пополнение (Мин. 1) -->
-<div class="modal-overlay" id="modal-topup">
-    <div class="modal">
-        <h3>Пополнение</h3>
-        <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 10px;">Минимум 1 звезда</p>
-        <input type="number" id="topup-amount" placeholder="Сумма" min="1" value="100">
-        <button class="modal-btn" id="topup-stars-btn">⭐ Оплатить звёздами</button>
-        <button class="modal-btn secondary" onclick="closeModal('modal-topup')">Отмена</button>
+    <!-- Пополнение (Мин. 1) -->
+    <div class="modal-overlay" id="modal-topup">
+        <div class="modal">
+            <h3>Пополнение</h3>
+            <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 10px;">Минимум 1 звезда</p>
+            <input type="number" id="topup-amount" placeholder="Сумма" min="1" value="100">
+            <button class="modal-btn" id="topup-stars-btn">⭐ Оплатить звёздами</button>
+            <button class="modal-btn secondary" onclick="closeModal('modal-topup')">Отмена</button>
+        </div>
     </div>
-</div>
 
-<!-- Вывод -->
-<div class="modal-overlay" id="modal-withdraw">
-    <div class="modal">
-        <h3>Вывод средств</h3>
-        <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 10px;">Мин. сумма — <b>150 ⭐</b>, комиссия — <b>25 ⭐</b></p>
-        <input type="number" id="withdraw-amount" placeholder="Сумма (мин. 150 ⭐)" min="150">
-        <button class="modal-btn" id="withdraw-confirm">Вывести (-25⭐)</button>
-        <button class="modal-btn secondary" onclick="closeModal('modal-withdraw')">Отмена</button>
+    <!-- Вывод -->
+    <div class="modal-overlay" id="modal-withdraw">
+        <div class="modal">
+            <h3>Вывод средств</h3>
+            <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 10px;">Мин. сумма — <b>150 ⭐</b>, комиссия — <b>25 ⭐</b></p>
+            <input type="number" id="withdraw-amount" placeholder="Сумма (мин. 150 ⭐)" min="150">
+            <button class="modal-btn" id="withdraw-confirm">Вывести (-25⭐)</button>
+            <button class="modal-btn secondary" onclick="closeModal('modal-withdraw')">Отмена</button>
+        </div>
     </div>
-</div>
 
-<!-- Промокод -->
-<div class="modal-overlay" id="modal-promo">
-    <div class="modal">
-        <h3>Промокод</h3>
-        <input type="text" id="promo-input" placeholder="Введите код" style="text-transform: uppercase;">
-        <button class="modal-btn" id="promo-confirm">Активировать</button>
-        <button class="modal-btn secondary" onclick="closeModal('modal-promo')">Отмена</button>
+    <!-- Промокод -->
+    <div class="modal-overlay" id="modal-promo">
+        <div class="modal">
+            <h3>Промокод</h3>
+            <input type="text" id="promo-input" placeholder="Введите код" style="text-transform: uppercase;">
+            <button class="modal-btn" id="promo-confirm">Активировать</button>
+            <button class="modal-btn secondary" onclick="closeModal('modal-promo')">Отмена</button>
+        </div>
     </div>
-</div>
 
-<!-- Выигрыш -->
-<div class="modal-overlay" id="modal-win">
-    <div class="modal win-modal">
-        <div style="font-size: 16px; color: var(--text-secondary);">🎉 Результат</div>
-        <div class="win-amount" id="win-amount">+0 ⭐</div>
-        <button class="modal-btn" onclick="closeModal('modal-win')">Забрать</button>
+    <!-- Выигрыш -->
+    <div class="modal-overlay" id="modal-win">
+        <div class="modal win-modal">
+            <div style="font-size: 16px; color: var(--text-secondary);">🎉 Результат</div>
+            <div class="win-amount" id="win-amount">+0 ⭐</div>
+            <button class="modal-btn" onclick="closeModal('modal-win')">Забрать</button>
+        </div>
     </div>
-</div>
 
-<script>
-    const CONFIG = { API_URL: 'https://boomup-backend.onrender.com', MIN_WITHDRAW: 150, GIFT_FEE: 25 };
-    const PROMO_CODES = {
-        'BOOM': 10, 'STAR': 10, 'GOLD': 10, 'RICH': 10, 'LUCK': 10,
-        'PLAY': 10, 'LOOK': 100, 'FAST': 10, 'FIRE': 10, 'MOON': 10,
-        'KING': 10, 'BOSS': 10, 'DEMO': 10, 'TEST': 800, 'CASH': 10,
-        'MEGA': 10, 'VIPS': 10, 'WINS': 10, 'BETS': 10, 'SPIN': 10,
-        'DROP': 10, 'COIN': 10, 'GIFT': 10, 'FREE': 10, 'SANTA': 50
-    };
+    <script>
+        const CONFIG = { API_URL: 'https://boomup-backend.onrender.com', MIN_WITHDRAW: 150, GIFT_FEE: 25 };
+        const PROMO_CODES = {
+            'BOOM': 10, 'STAR': 10, 'GOLD': 10, 'RICH': 10, 'LUCK': 10,
+            'PLAY': 10, 'LOOK': 100, 'FAST': 10, 'FIRE': 10, 'MOON': 10,
+            'KING': 10, 'BOSS': 10, 'DEMO': 10, 'TEST': 800, 'CASH': 10,
+            'MEGA': 10, 'VIPS': 10, 'WINS': 10, 'BETS': 10, 'SPIN': 10,
+            'DROP': 10, 'COIN': 10, 'GIFT': 10, 'FREE': 10, 'SANTA': 50
+        };
 
-    let state = { balance: 0, bet: 1, multiplier: 2, speed: 6000, userId: null, userName: 'Игрок', isAnimating: false };
-    let upState = { chance: 48, multiplier: 2, isAnimating: false };
-    let chState = { playing: false, step: 0, bet: 0, maxStep: 18, mult: 1.0, hiddenCrash: 0 };
-    let currentDiff = 'easy';
-
-    function initTelegram() {
-        if (window.Telegram && window.Telegram.WebApp) {
-            const tg = window.Telegram.WebApp;
-            tg.ready(); tg.expand();
-            if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-                state.userId = tg.initDataUnsafe.user.id;
-                state.userName = tg.initDataUnsafe.user.first_name || 'Игрок';
-            }
-        }
-        const saved = localStorage.getItem('cashup_bal_v1');
-        if (saved) state.balance = parseInt(saved);
+        let state = { balance: 0, userId: null, userName: 'Игрок', isAnimating: false };
         
-        updateAllBalances();
-        renderCases();
-        renderChickenTrack();
-        document.getElementById('profile-name').textContent = state.userName;
-        document.getElementById('profile-id').textContent = 'ID: ' + (state.userId || '000000');
+        // Апгрейд
+        let upState = { chance: 48, multiplier: 2, speed: 6000, isAnimating: false, totalBet: 0, totalWon: 0 };
         
-        startOnlineSimulation();
-    }
+        let chState = { playing: false, step: 0, bet: 0, maxStep: 18, mult: 1.0, hiddenCrash: 0 };
+        let currentDiff = 'easy';
 
-    function saveState() { localStorage.setItem('cashup_bal_v1', state.balance); }
-
-    function updateAllBalances() {
-        ['balance-display','balance-display-2','balance-display-3','balance-display-4'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.textContent = state.balance;
-        });
-    }
-
-    // Живой онлайн
-    function startOnlineSimulation() {
-        let currentOnline = 728;
-        const onlineElements = ['online-count-cases', 'online-count-upgrade', 'online-count-chicken'];
-        setInterval(() => {
-            currentOnline += Math.floor(Math.random() * 20) - 7;
-            if (currentOnline < 500) currentOnline = 500 + Math.floor(Math.random() * 20);
-            if (currentOnline > 900) currentOnline = 900 - Math.floor(Math.random() * 20);
-            onlineElements.forEach(id => {
-                const el = document.getElementById(id);
-                if (el) {
-                    el.textContent = currentOnline;
-                    el.parentElement.style.opacity = '0.7';
-                    setTimeout(() => el.parentElement.style.opacity = '1', 200);
+        function initTelegram() {
+            if (window.Telegram && window.Telegram.WebApp) {
+                const tg = window.Telegram.WebApp;
+                tg.ready(); tg.expand();
+                if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+                    state.userId = tg.initDataUnsafe.user.id;
+                    state.userName = tg.initDataUnsafe.user.first_name || 'Игрок';
                 }
-            });
-        }, 4000); 
-    }
-
-    // --- КЕЙСЫ ---
-    const cases = [
-        { id: 'case1', name: 'Стартовый', icon: '🎁', price: 10, items: [
-            { name: 'Ракета', icon: '🚀', price: 5, chance: 0.90 },
-            { name: 'Шампанское', icon: '🍾', price: 10, chance: 0.08 },
-            { name: 'Кубок', icon: '🏆', price: 15, chance: 0.019 },
-            { name: 'Алмаз', icon: '💎', price: 50, chance: 0.001 }
-        ]},
-        { id: 'case2', name: 'Охотник', icon: '🏹', price: 50, items: [
-            { name: 'Jester Hat', icon: '🃏', price: 20, chance: 0.90 },
-            { name: 'Mousse Cake', icon: '🍰', price: 50, chance: 0.08 },
-            { name: 'Bow Tie', icon: '🎀', price: 100, chance: 0.019 },
-            { name: 'Snow Globe', icon: '🔮', price: 250, chance: 0.0009 },
-            { name: 'Evil Eye', icon: '🧿', price: 500, chance: 0.0001 }
-        ]},
-        { id: 'case3', name: 'Santa', icon: '👑', price: 75, items: [
-            { name: 'Snow Mittens', icon: '🧤', price: 30, chance: 0.90 },
-            { name: 'Hanging Star', icon: '🌟', price: 70, chance: 0.08 },
-            { name: 'Myth Mask', icon: '🎭', price: 150, chance: 0.019 },
-            { name: 'Berry Box', icon: '🍓', price: 350, chance: 0.0009 },
-            { name: 'Jelly Bunny', icon: '🍮', price: 700, chance: 0.0001 }
-        ]},
-        { id: 'case4', name: 'Мифический', icon: '💎', price: 125, items: [
-            { name: 'Fine Pen', icon: '🖊️', price: 50, chance: 0.90 },
-            { name: 'Lush Bouquet', icon: '💐', price: 120, chance: 0.08 },
-            { name: 'Jingle Bells', icon: '🔔', price: 250, chance: 0.019 },
-            { name: 'Sakura Flower', icon: '🌸', price: 500, chance: 0.0009 },
-            { name: 'Top Hat', icon: '🎩', price: 1000, chance: 0.0001 }
-        ]},
-        { id: 'case5', name: 'Божественный', icon: '🔥', price: 150, items: [
-            { name: 'Spy Agaric', icon: '🍄', price: 60, chance: 0.90 },
-            { name: 'Jolly Chimp', icon: '🐒', price: 150, chance: 0.08 },
-            { name: 'Santa Hat', icon: '🎅', price: 300, chance: 0.019 },
-            { name: 'Swag Bag', icon: '🛍️', price: 600, chance: 0.0009 },
-            { name: 'Light Sword', icon: '⚔️', price: 1200, chance: 0.0001 }
-        ]}
-    ];
-
-    function renderCases() {
-        const container = document.getElementById('cases-container');
-        container.innerHTML = '';
-        cases.forEach(c => {
-            const card = document.createElement('div');
-            card.className = `case-card`;
-            card.innerHTML = `
-                <div class="case-icon">${c.icon}</div>
-                <div class="case-info">
-                    <div class="case-name">${c.name}</div>
-                    <div class="case-price"><span class="star">⭐</span> ${c.price}</div>
-                </div>
-                <button class="case-buy" data-case-id="${c.id}">Открыть</button>
-            `;
-            card.addEventListener('click', (e) => {
-                if (e.target.classList.contains('case-buy')) return;
-                showCaseInfo(c.id);
-            });
-            container.appendChild(card);
-        });
-        container.querySelectorAll('.case-buy').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                openCase(btn.dataset.caseId);
-            });
-        });
-    }
-
-    function showCaseInfo(caseId) {
-        if (state.isAnimating) return;
-        const c = cases.find(x => x.id === caseId);
-        if (!c) return;
-        document.getElementById('case-info-title').textContent = `Что может выпасть: ${c.name}`;
-        const grid = document.getElementById('case-info-grid');
-        grid.innerHTML = '';
-        c.items.forEach(item => {
-            grid.innerHTML += `
-                <div class="case-item-card">
-                    <div class="item-icon">${item.icon}</div>
-                    <div class="item-name">${item.name}</div>
-                    <div class="val">${item.price} ⭐</div>
-                </div>
-            `;
-        });
-        openModal('modal-case-info');
-    }
-
-    function openCase(caseId) {
-        if (state.isAnimating) return;
-        const c = cases.find(x => x.id === caseId);
-        if (!c) return;
-        if (state.balance < c.price) { showWin('Недостаточно звёзд!', 0); return; }
-
-        state.balance -= c.price;
-        updateAllBalances(); saveState();
-
-        const rand = Math.random();
-        let cumulative = 0, winItem = c.items[0];
-        for (let i = 0; i < c.items.length; i++) {
-            cumulative += c.items[i].chance;
-            if (rand <= cumulative) { winItem = c.items[i]; break; }
-        }
-
-        state.isAnimating = true;
-        const track = document.getElementById('case-reel-track');
-        document.getElementById('case-anim-title').textContent = `Открываем: ${c.name}`;
-        
-        track.innerHTML = '';
-        const itemWidth = 100; 
-        const winIndex = 45;
-
-        for (let i = 0; i < 50; i++) {
-            let randomItem = c.items[Math.floor(Math.random() * c.items.length)];
-            if (i === winIndex) randomItem = winItem;
-            
-            const itemEl = document.createElement('div');
-            itemEl.className = 'reel-item';
-            itemEl.innerHTML = `<div class="reel-icon">${randomItem.icon}</div>`;
-            track.appendChild(itemEl);
-        }
-
-        track.style.transition = 'none';
-        track.style.transform = 'translateX(0)';
-        openModal('modal-case-anim');
-
-        setTimeout(() => {
-            track.style.transition = 'transform 4s cubic-bezier(0.1, 0.7, 0.1, 1)';
-            const offset = (winIndex * itemWidth) - 150 + (itemWidth / 2); 
-            track.style.transform = `translateX(-${offset}px)`;
-        }, 50);
-
-        setTimeout(() => {
-            state.balance += winItem.price;
-            updateAllBalances(); saveState();
-            state.isAnimating = false;
-            closeModal('modal-case-anim');
-            showWin(`${winItem.icon} ${winItem.name} (+${winItem.price} ⭐)`, winItem.price);
-        }, 4200);
-    }
-
-    // --- АПГРЕЙД ---
-    function setUpChance(chance, multiplier) {
-        document.getElementById('upgrade-chance-input').value = chance;
-        upState.chance = chance;
-        upState.multiplier = multiplier;
-        document.getElementById('wheel-chance').textContent = chance + '%';
-    }
-
-    function setCustomUpgrade() {
-        let input = parseInt(document.getElementById('upgrade-chance-input').value);
-        if (input >= 5 && input <= 70) {
-            upState.chance = input;
-            upState.multiplier = 100 / input;
-            document.getElementById('wheel-chance').textContent = input + '%';
-        } else {
-            alert('Шанс от 5% до 70%!');
-            document.getElementById('upgrade-chance-input').value = upState.chance;
-        }
-    }
-
-    function setUpSpeed(btn, ms) {
-        document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.speed = ms;
-        document.getElementById('wheel-needle').style.transition = `transform ${ms}ms cubic-bezier(0.1, 0.8, 0.2, 1)`;
-    }
-
-    document.getElementById('btn-do-upgrade').addEventListener('click', () => {
-        if (upState.isAnimating) return;
-        let bet = parseInt(document.getElementById('upgrade-bet').value);
-        if (!bet || bet > state.balance) return showWin('Недостаточно средств!', 0);
-        if (bet < 1) return;
-
-        state.balance -= bet;
-        updateAllBalances(); saveState();
-        upState.isAnimating = true;
-
-        // ПОДКРУТКА (15% на выигрыш)
-        let isWin = (Math.random() * 100) <= 15; 
-
-        let needle = document.getElementById('wheel-needle');
-        let spins = 360 * 10; 
-        let targetAngle = spins + (isWin ? (Math.random() * 170) : (180 + Math.random() * 170));
-        
-        needle.style.transform = `rotate(${targetAngle}deg)`;
-
-        setTimeout(() => {
-            upState.isAnimating = false;
-            if (isWin) {
-                // Выплата строго по множителю
-                let winAmt = Math.floor(bet * upState.multiplier);
-                state.balance += winAmt;
-                updateAllBalances(); saveState();
-                showWin(`Апгрейд успешен! +${winAmt} ⭐`, winAmt);
-            } else {
-                showWin('Апгрейд не удался :(', 0);
             }
-            setTimeout(() => {
-                needle.style.transition = 'none';
-                needle.style.transform = 'rotate(0deg)';
-            }, 500);
-        }, state.speed + 100);
-    });
+            const saved = localStorage.getItem('cashup_bal_v1');
+            if (saved) state.balance = parseInt(saved);
+            
+            updateAllBalances();
+            renderCases();
+            renderChickenTrack();
+            updateWheelVisual(); // Инициализация визуала колеса
+            document.getElementById('profile-name').textContent = state.userName;
+            document.getElementById('profile-id').textContent = 'ID: ' + (state.userId || '000000');
+            
+            startOnlineSimulation();
+        }
 
-    // --- КУРОЧКА ---
-    const multsList = [1.37, 1.95, 2.79, 3.98, 5.68, 8.11, 11.58, 16.54, 23.63, 33.75, 48.21, 68.87, 98.39, 140.56, 200.8, 286.8, 409.8, 590.0];
-    
-    function renderChickenTrack(bet = 50) {
-        const inner = document.getElementById('chicken-track-inner');
-        Array.from(inner.children).forEach(c => {
-            if (!c.classList.contains('chicken')) c.remove();
+        function saveState() { localStorage.setItem('cashup_bal_v1', state.balance); }
+
+        function updateAllBalances() {
+            ['balance-display','balance-display-2','balance-display-3','balance-display-4'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = state.balance;
+            });
+        }
+
+        // Живой онлайн
+        function startOnlineSimulation() {
+            let currentOnline = 728;
+            const onlineElements = ['online-count-cases', 'online-count-upgrade', 'online-count-chicken'];
+            setInterval(() => {
+                currentOnline += Math.floor(Math.random() * 20) - 7;
+                if (currentOnline < 500) currentOnline = 500 + Math.floor(Math.random() * 20);
+                if (currentOnline > 900) currentOnline = 900 - Math.floor(Math.random() * 20);
+                onlineElements.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.textContent = currentOnline;
+                        el.parentElement.style.opacity = '0.7';
+                        setTimeout(() => el.parentElement.style.opacity = '1', 200);
+                    }
+                });
+            }, 4000); 
+        }
+
+        // --- КЕЙСЫ ---
+        const cases = [
+            { id: 'case1', name: 'Стартовый', icon: '🎁', price: 10, items: [
+                { name: 'Ракета', icon: '🚀', price: 5, chance: 0.90 },
+                { name: 'Шампанское', icon: '🍾', price: 10, chance: 0.08 },
+                { name: 'Кубок', icon: '🏆', price: 15, chance: 0.019 },
+                { name: 'Алмаз', icon: '💎', price: 50, chance: 0.001 }
+            ]},
+            { id: 'case2', name: 'Охотник', icon: '🏹', price: 50, items: [
+                { name: 'Jester Hat', icon: '🃏', price: 20, chance: 0.90 },
+                { name: 'Mousse Cake', icon: '🍰', price: 50, chance: 0.08 },
+                { name: 'Bow Tie', icon: '🎀', price: 100, chance: 0.019 },
+                { name: 'Snow Globe', icon: '🔮', price: 250, chance: 0.0009 },
+                { name: 'Evil Eye', icon: '🧿', price: 500, chance: 0.0001 }
+            ]},
+            { id: 'case3', name: 'Santa', icon: '👑', price: 75, items: [
+                { name: 'Snow Mittens', icon: '🧤', price: 30, chance: 0.90 },
+                { name: 'Hanging Star', icon: '🌟', price: 70, chance: 0.08 },
+                { name: 'Myth Mask', icon: '🎭', price: 150, chance: 0.019 },
+                { name: 'Berry Box', icon: '🍓', price: 350, chance: 0.0009 },
+                { name: 'Jelly Bunny', icon: '🍮', price: 700, chance: 0.0001 }
+            ]},
+            { id: 'case4', name: 'Мифический', icon: '💎', price: 125, items: [
+                { name: 'Fine Pen', icon: '🖊️', price: 50, chance: 0.90 },
+                { name: 'Lush Bouquet', icon: '💐', price: 120, chance: 0.08 },
+                { name: 'Jingle Bells', icon: '🔔', price: 250, chance: 0.019 },
+                { name: 'Sakura Flower', icon: '🌸', price: 500, chance: 0.0009 },
+                { name: 'Top Hat', icon: '🎩', price: 1000, chance: 0.0001 }
+            ]},
+            { id: 'case5', name: 'Божественный', icon: '🔥', price: 150, items: [
+                { name: 'Spy Agaric', icon: '🍄', price: 60, chance: 0.90 },
+                { name: 'Jolly Chimp', icon: '🐒', price: 150, chance: 0.08 },
+                { name: 'Santa Hat', icon: '🎅', price: 300, chance: 0.019 },
+                { name: 'Swag Bag', icon: '🛍️', price: 600, chance: 0.0009 },
+                { name: 'Light Sword', icon: '⚔️', price: 1200, chance: 0.0001 }
+            ]}
+        ];
+
+        function renderCases() {
+            const container = document.getElementById('cases-container');
+            container.innerHTML = '';
+            cases.forEach(c => {
+                const card = document.createElement('div');
+                card.className = `case-card`;
+                card.innerHTML = `
+                    <div class="case-icon">${c.icon}</div>
+                    <div class="case-info">
+                        <div class="case-name">${c.name}</div>
+                        <div class="case-price"><span class="star">⭐</span> ${c.price}</div>
+                    </div>
+                    <button class="case-buy" data-case-id="${c.id}">Открыть</button>
+                `;
+                card.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('case-buy')) return;
+                    showCaseInfo(c.id);
+                });
+                container.appendChild(card);
+            });
+            container.querySelectorAll('.case-buy').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openCase(btn.dataset.caseId);
+                });
+            });
+        }
+
+        function showCaseInfo(caseId) {
+            if (state.isAnimating) return;
+            const c = cases.find(x => x.id === caseId);
+            if (!c) return;
+            document.getElementById('case-info-title').textContent = `Что может выпасть: ${c.name}`;
+            const grid = document.getElementById('case-info-grid');
+            grid.innerHTML = '';
+            c.items.forEach(item => {
+                grid.innerHTML += `
+                    <div class="case-item-card">
+                        <div class="item-icon">${item.icon}</div>
+                        <div class="item-name">${item.name}</div>
+                        <div class="val">${item.price} ⭐</div>
+                    </div>
+                `;
+            });
+            openModal('modal-case-info');
+        }
+
+        function openCase(caseId) {
+            if (state.isAnimating) return;
+            const c = cases.find(x => x.id === caseId);
+            if (!c) return;
+            if (state.balance < c.price) { showWin('Недостаточно звёзд!', 0); return; }
+
+            state.balance -= c.price;
+            updateAllBalances(); saveState();
+
+            const rand = Math.random();
+            let cumulative = 0, winItem = c.items[0];
+            for (let i = 0; i < c.items.length; i++) {
+                cumulative += c.items[i].chance;
+                if (rand <= cumulative) { winItem = c.items[i]; break; }
+            }
+
+            state.isAnimating = true;
+            const track = document.getElementById('case-reel-track');
+            document.getElementById('case-anim-title').textContent = `Открываем: ${c.name}`;
+            
+            track.innerHTML = '';
+            const itemWidth = 100; 
+            const winIndex = 45;
+
+            for (let i = 0; i < 50; i++) {
+                let randomItem = c.items[Math.floor(Math.random() * c.items.length)];
+                if (i === winIndex) randomItem = winItem;
+                
+                const itemEl = document.createElement('div');
+                itemEl.className = 'reel-item';
+                itemEl.innerHTML = `<div class="reel-icon">${randomItem.icon}</div>`;
+                track.appendChild(itemEl);
+            }
+
+            track.style.transition = 'none';
+            track.style.transform = 'translateX(0)';
+            openModal('modal-case-anim');
+
+            setTimeout(() => {
+                track.style.transition = 'transform 4s cubic-bezier(0.1, 0.7, 0.1, 1)';
+                const offset = (winIndex * itemWidth) - 150 + (itemWidth / 2); 
+                track.style.transform = `translateX(-${offset}px)`;
+            }, 50);
+
+            setTimeout(() => {
+                state.balance += winItem.price;
+                updateAllBalances(); saveState();
+                state.isAnimating = false;
+                closeModal('modal-case-anim');
+                showWin(`${winItem.icon} ${winItem.name} (+${winItem.price} ⭐)`, winItem.price);
+            }, 4200);
+        }
+
+        // --- АПГРЕЙД ---
+        function updateWheelVisual() {
+            const wheel = document.getElementById('wheel-visual');
+            const label = document.getElementById('wheel-chance-text');
+            
+            let degrees = (upState.chance / 100) * 360;
+            wheel.style.background = `conic-gradient(var(--orange) ${degrees}deg, #2b2b45 ${degrees}deg)`;
+            
+            label.textContent = upState.chance + '%';
+        }
+
+        function setUpChance(chance, multiplier) {
+            document.getElementById('upgrade-chance-input').value = chance;
+            upState.chance = chance;
+            upState.multiplier = multiplier;
+            updateWheelVisual();
+        }
+
+        function setCustomUpgrade() {
+            let input = parseInt(document.getElementById('upgrade-chance-input').value);
+            if (input >= 5 && input <= 70) {
+                upState.chance = input;
+                upState.multiplier = 100 / input;
+                updateWheelVisual();
+            } else {
+                alert('Шанс от 5% до 70%!');
+                document.getElementById('upgrade-chance-input').value = upState.chance;
+            }
+        }
+
+        function setUpSpeed(btn, ms) {
+            document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            upState.speed = ms;
+        }
+
+        document.getElementById('btn-do-upgrade').addEventListener('click', () => {
+            if (upState.isAnimating) return;
+            let bet = parseInt(document.getElementById('upgrade-bet').value);
+            if (!bet || bet > state.balance) return showWin('Недостаточно средств!', 0);
+            if (bet < 1) return;
+
+            state.balance -= bet;
+            upState.totalBet += bet;
+            updateAllBalances(); saveState();
+            
+            upState.isAnimating = true;
+            document.getElementById('btn-do-upgrade').disabled = true;
+
+            // УМНАЯ ПОДКРУТКА (Динамический House Edge)
+            let baseWinChance = 15; 
+            if (upState.totalWon > upState.totalBet) {
+                baseWinChance = 2; // Если игрок в плюсе, шанс победы душится до 2%
+            }
+            
+            let isWin = (Math.random() * 100) <= baseWinChance; 
+
+            let needle = document.getElementById('wheel-needle');
+            needle.style.transition = 'none';
+            needle.style.transform = 'rotate(0deg)';
+            void needle.offsetWidth; 
+
+            let spins = 360 * 6; 
+            let targetAngle = 0;
+            let winDegrees = (upState.chance / 100) * 360;
+
+            if (isWin) {
+                let randomInWinSector = (Math.random() * (winDegrees - 20)) + 10;
+                targetAngle = spins + randomInWinSector;
+            } else {
+                let randomInLoseSector = winDegrees + (Math.random() * (360 - winDegrees - 10)) + 5;
+                targetAngle = spins + randomInLoseSector;
+            }
+
+            needle.style.transition = `transform ${upState.speed}ms cubic-bezier(0.1, 0.8, 0.2, 1)`;
+            needle.style.transform = `rotate(${targetAngle}deg)`;
+
+            setTimeout(() => {
+                upState.isAnimating = false;
+                document.getElementById('btn-do-upgrade').disabled = false;
+                
+                if (isWin) {
+                    let winAmt = Math.floor(bet * upState.multiplier);
+                    state.balance += winAmt;
+                    upState.totalWon += winAmt;
+                    updateAllBalances(); saveState();
+                    showWin(`Апгрейд успешен! +${winAmt} ⭐`, winAmt);
+                } else {
+                    showWin('Апгрейд не удался :(', 0);
+                }
+                
+                setTimeout(() => {
+                    needle.style.transition = 'none';
+                    needle.style.transform = 'rotate(0deg)';
+                }, 500);
+
+            }, upState.speed + 100);
         });
 
-        multsList.forEach((m, i) => {
-            let lane = document.createElement('div');
-            lane.className = 'lane';
-            
-            let multLabel = document.createElement('div');
-            multLabel.className = 'lane-mult';
-            multLabel.textContent = 'x' + m;
-            
-            let priceLabel = document.createElement('div');
-            priceLabel.className = 'lane-price';
-            priceLabel.innerHTML = Math.floor(bet * m) + ' ⭐';
+        // --- КУРОЧКА ---
+        const multsList = [1.37, 1.95, 2.79, 3.98, 5.68, 8.11, 11.58, 16.54, 23.63, 33.75, 48.21, 68.87, 98.39, 140.56, 200.8, 286.8, 409.8, 590.0];
+        
+        function renderChickenTrack(bet = 50) {
+            const inner = document.getElementById('chicken-track-inner');
+            Array.from(inner.children).forEach(c => {
+                if (!c.classList.contains('chicken')) c.remove();
+            });
 
-            lane.appendChild(multLabel);
-            lane.appendChild(priceLabel);
-            inner.appendChild(lane);
+            multsList.forEach((m, i) => {
+                let lane = document.createElement('div');
+                lane.className = 'lane';
+                
+                let multLabel = document.createElement('div');
+                multLabel.className = 'lane-mult';
+                multLabel.textContent = 'x' + m;
+                
+                let priceLabel = document.createElement('div');
+                priceLabel.className = 'lane-price';
+                priceLabel.innerHTML = Math.floor(bet * m) + ' ⭐';
+
+                lane.appendChild(multLabel);
+                lane.appendChild(priceLabel);
+                inner.appendChild(lane);
+            });
+        }
+
+        document.getElementById('chicken-bet').addEventListener('input', (e) => {
+            let b = parseInt(e.target.value) || 0;
+            renderChickenTrack(b);
         });
-    }
 
-    document.getElementById('chicken-bet').addEventListener('input', (e) => {
-        let b = parseInt(e.target.value) || 0;
-        renderChickenTrack(b);
-    });
-
-    function setDiff(el) {
-        document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
-        el.classList.add('active');
-        currentDiff = el.dataset.diff;
-    }
-
-    function setChickenBet(mult) {
-        let input = document.getElementById('chicken-bet');
-        if (mult === 'max') {
-            input.value = state.balance;
-        } else {
-            input.value = Math.floor((parseInt(input.value) || 0) * mult) || 1;
-        }
-        renderChickenTrack(parseInt(input.value));
-    }
-
-    document.getElementById('btn-chicken-start').addEventListener('click', () => {
-        let bet = parseInt(document.getElementById('chicken-bet').value);
-        if (!bet || bet > state.balance) return showWin('Недостаточно средств!', 0);
-        
-        state.balance -= bet;
-        updateAllBalances(); saveState();
-
-        let rand = Math.random();
-        let crashStep = 1;
-
-        if (currentDiff === 'easy') {
-            crashStep = Math.floor(Math.random() * 14) + 1;
-        } else if (currentDiff === 'medium') {
-            crashStep = Math.floor(Math.random() * 11) + 1;
-        } else if (currentDiff === 'hard') {
-            crashStep = Math.floor(Math.random() * 6) + 1;
-        } else if (currentDiff === 'hardcore') {
-            crashStep = Math.floor(Math.random() * 4) + 1;
+        function setDiff(el) {
+            document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+            currentDiff = el.dataset.diff;
         }
 
-        chState = { playing: true, step: 0, bet: bet, maxStep: 18, mult: 1.0, hiddenCrash: crashStep };
+        function setChickenBet(mult) {
+            let input = document.getElementById('chicken-bet');
+            if (mult === 'max') {
+                input.value = state.balance;
+            } else {
+                                    Math.floor((parseInt(input.value) || 0) * mult) || 1;
+            }
+            renderChickenTrack(parseInt(input.value));
+        }
 
-        document.getElementById('game-overlay').style.display = 'none';
-        document.getElementById('chicken-play-controls').style.display = 'flex';
-        document.getElementById('chicken-char').style.left = '10px';
-        document.getElementById('chicken-char').textContent = '🐔';
-        document.getElementById('current-mult').textContent = 'x1.00';
-        
-        document.getElementById('chicken-track').scrollLeft = 0;
-        document.querySelectorAll('.car-crash').forEach(c => c.remove());
-    });
-
-    function chickenGo() {
-        if (!chState.playing) return;
-        chState.step++;
-
-        let trackWrapper = document.getElementById('chicken-track');
-        let trackInner = document.getElementById('chicken-track-inner');
-
-        if (chState.step >= chState.hiddenCrash) {
-            let car = document.createElement('div');
-            car.className = 'car-crash';
-            car.textContent = '🚗';
-            car.style.left = (chState.step * 60 + 10) + 'px'; 
-            trackInner.appendChild(car);
+        document.getElementById('btn-chicken-start').addEventListener('click', () => {
+            let bet = parseInt(document.getElementById('chicken-bet').value);
+            if (!bet || bet > state.balance) return showWin('Недостаточно средств!', 0);
             
-            document.getElementById('chicken-char').textContent = '💥';
+            state.balance -= bet;
+            updateAllBalances(); saveState();
+
+            let rand = Math.random();
+            let crashStep = 1;
+
+            // ЖЕСТКАЯ ПОДКРУТКА
+            if (currentDiff === 'easy') {
+                crashStep = (rand < 0.95) ? Math.floor(Math.random() * 3) + 1 : Math.floor(Math.random() * 5) + 4;
+            } else if (currentDiff === 'medium') {
+                crashStep = (rand < 0.95) ? Math.floor(Math.random() * 4) + 1 : Math.floor(Math.random() * 7) + 5;
+            } else if (currentDiff === 'hard') {
+                crashStep = (rand < 0.98) ? Math.floor(Math.random() * 5) + 1 : Math.floor(Math.random() * 8) + 6;
+            } else if (currentDiff === 'hardcore') {
+                crashStep = (rand < 0.99) ? Math.floor(Math.random() * 4) + 1 : Math.floor(Math.random() * 9) + 5;
+            }
+
+            chState = { playing: true, step: 0, bet: bet, maxStep: 18, mult: 1.0, hiddenCrash: crashStep };
+
+            document.getElementById('game-overlay').style.display = 'none';
+            document.getElementById('chicken-play-controls').style.display = 'flex';
+            document.getElementById('chicken-char').style.left = '10px';
+            document.getElementById('chicken-char').textContent = '🐔';
+            document.getElementById('current-mult').textContent = 'x1.00';
             
-            setTimeout(() => {
-                showWin('Курочку сбили! Вы проиграли.', 0);
-                resetChickenGame();
-            }, 500);
-            return;
+            document.getElementById('chicken-track').scrollLeft = 0;
+            document.querySelectorAll('.car-crash').forEach(c => c.remove());
+        });
+
+        function chickenGo() {
+            if (!chState.playing) return;
+            chState.step++;
+
+            let trackWrapper = document.getElementById('chicken-track');
+            let trackInner = document.getElementById('chicken-track-inner');
+
+            if (chState.step >= chState.hiddenCrash) {
+                let car = document.createElement('div');
+                car.className = 'car-crash';
+                car.textContent = '🚗';
+                car.style.left = (chState.step * 60 + 10) + 'px'; 
+                trackInner.appendChild(car);
+                
+                document.getElementById('chicken-char').textContent = '💥';
+                
+                setTimeout(() => {
+                    showWin('Курочку сбили! Вы проиграли.', 0);
+                    resetChickenGame();
+                }, 500);
+                return;
+            }
+
+            chState.mult = multsList[chState.step - 1];
+            let cashout = Math.floor(chState.bet * chState.mult);
+            
+            document.getElementById('chicken-cashout-val').textContent = cashout;
+            document.getElementById('current-mult').textContent = 'x' + chState.mult.toFixed(2);
+
+            let newLeft = (chState.step * 60) + 10;
+            document.getElementById('chicken-char').style.left = newLeft + 'px';
+            
+            trackWrapper.scrollTo({ left: newLeft - 100, behavior: 'smooth' });
         }
 
-        chState.mult = multsList[chState.step - 1];
-        let cashout = Math.floor(chState.bet * chState.mult);
-        
-        document.getElementById('chicken-cashout-val').textContent = cashout;
-        document.getElementById('current-mult').textContent = 'x' + chState.mult.toFixed(2);
+        function chickenCashout() {
+            if (!chState.playing) return;
+            let cashout = Math.floor(chState.bet * chState.mult);
+            state.balance += cashout;
+            updateAllBalances(); saveState();
+            showWin(`Вы забрали ${cashout} ⭐`, cashout);
+            
+            resetChickenGame();
+        }
 
-        let newLeft = (chState.step * 60) + 10;
-        document.getElementById('chicken-char').style.left = newLeft + 'px';
-        
-        trackWrapper.scrollTo({ left: newLeft - 100, behavior: 'smooth' });
-    }
+        function resetChickenGame() {
+            document.getElementById('chicken-char').textContent = '🐔';
+            document.getElementById('chicken-char').style.left = '10px';
+            document.getElementById('game-overlay').style.display = 'flex';
+            document.getElementById('chicken-play-controls').style.display = 'none';
+            document.getElementById('current-mult').textContent = 'x1.00';
+            document.querySelectorAll('.car-crash').forEach(c => c.remove());
+            chState.playing = false;
+        }
 
-    function chickenCashout() {
-        if (!chState.playing) return;
-        let cashout = Math.floor(chState.bet * chState.mult);
-        state.balance += cashout;
-        updateAllBalances(); saveState();
-        showWin(`Вы забрали ${cashout} ⭐`, cashout);
-        
-        resetChickenGame();
-    }
-
-    function resetChickenGame() {
-        document.getElementById('chicken-char').textContent = '🐔';
-        document.getElementById('chicken-char').style.left = '10px';
-        document.getElementById('game-overlay').style.display = 'flex';
-        document.getElementById('chicken-play-controls').style.display = 'none';
-        document.getElementById('current-mult').textContent = 'x1.00';
-        document.querySelectorAll('.car-crash').forEach(c => c.remove());
-        chState.playing = false;
-    }
-
-    // --- ПРОМОКОДЫ И ВЫВОД ---
-    document.getElementById('promo-confirm').addEventListener('click', () => {
-        const code = document.getElementById('promo-input').value.trim().toUpperCase();
-        if (!code) return;
-        let usedPromos = JSON.parse(localStorage.getItem('used_promos') || '[]');
-                    if (usedPromos.includes(code)) { alert('Вы уже активировали этот промокод!'); return; }
+        // --- ПРОМОКОДЫ И ВЫВОД ---
+        document.getElementById('promo-confirm').addEventListener('click', () => {
+            const code = document.getElementById('promo-input').value.trim().toUpperCase();
+            if (!code) return;
+            let usedPromos = JSON.parse(localStorage.getItem('used_promos') || '[]');
+            if (usedPromos.includes(code)) { alert('Вы уже активировали этот промокод!'); return; }
             if (PROMO_CODES[code]) {
                 const reward = PROMO_CODES[code];
                 state.balance += reward;
